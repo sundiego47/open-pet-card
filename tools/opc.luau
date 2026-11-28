@@ -280,7 +280,7 @@ end
 
 ---------------------------------------------------------------- JSON with stable key order
 local function esc(s: string): string
-	s = string.gsub(s, '[%c"\\]', function(ch)
+	s = string.gsub(s, '[%z\001-\031"\\]', function(ch)
 		local map = { ['"'] = '\\"', ["\\"] = "\\\\", ["\n"] = "\\n", ["\r"] = "\\r", ["\t"] = "\\t" }
 		return map[ch] or string.format("\\u%04x", string.byte(ch))
 	end)
@@ -291,7 +291,8 @@ local function num(n: number): string
 	if n % 1 == 0 and math.abs(n) < 2 ^ 53 then
 		return string.format("%d", n)
 	end
-	return (string.gsub(string.format("%.4f", n), "%.?0+$", ""))
+	local rounded = string.gsub(string.format("%.4f", n), "%.?0+$", "")
+	return if tonumber(rounded) == n then rounded else string.format("%.17g", n)
 end
 
 -- order: which key list (OPC.ORDER) orders this object's keys; children pick theirs by key name
@@ -304,7 +305,7 @@ local function encode(v: any, ind: string, order: string?): string
 		return num(v)
 	elseif t == "boolean" then
 		return tostring(v)
-	elseif v == nil then
+	elseif v == nil or v == OPC.null then
 		return "null"
 	end
 	local inner = ind .. "  "
@@ -346,7 +347,8 @@ local function encode(v: any, ind: string, order: string?): string
 	end
 	local parts = {}
 	for _, k in keys do
-		table.insert(parts, esc(k) .. ": " .. encode(v[k], inner, if order == "x" then "extension" else CHILD[k]))
+		local childOrder = if order == "x" then "extension" elseif order == "extension" or not order then nil else CHILD[k]
+		table.insert(parts, esc(k) .. ": " .. encode(v[k], inner, childOrder))
 	end
 	if #parts == 0 then
 		return "{}"

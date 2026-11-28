@@ -25,6 +25,7 @@ Every Roblox pet game keeps its pets in its own Lua table, its own models and it
 | [`schema/pet-card.schema.json`](schema/pet-card.schema.json) | JSON Schema (2020-12) for a card. |
 | [`tools/check.luau`](tools/check.luau) | Checker for your own cards. Prints every problem, exits 1 if any. |
 | [`tools/opc.luau`](tools/opc.luau) | The rules as one plain-Luau module. Works in [Lune](https://lune-org.github.io/docs) or inside a Roblox game. |
+| [`playground/`](playground/) | A Roblox Studio playground for browsing, validating and trying pet cards. |
 | [`examples/querb.json`](examples/querb.json) | One card: Querb, a legendary event pet whose ownership is proved by a badge. |
 | [`examples/pennyfriends.cards.json`](examples/pennyfriends.cards.json) | A whole game's catalog (104 cards). |
 
@@ -35,6 +36,16 @@ lune run tools/check.luau my-pets.json
 ```
 
 A file can hold one card, a list of cards, or `{ "cards": [...] }`. Any JSON Schema validator works too.
+
+## Play with the cards
+
+Run `python3 playground/build.py`, open `playground/OpenPetPlayground.rbxlx` in Roblox Studio, and press **Play**. The playground starts on Querb and includes the full sample catalog.
+
+- **Cards** searches by name, species, or ID.
+- **Try pet** previews the declared wear slots and dye slots. Use the stage controls to orbit, run, jump, and spin. The visiting-pet simulation lets you try both proof outcomes.
+- **JSON** validates pasted cards with the same Luau checker as the CLI. **Edit current** fills in a starting card. **Check & load** accepts a single card, an array, or a catalog with a `cards` array.
+
+The preview uses shapes made in Studio. The proof controls simulate a visiting game's decision locally. Run the build command again to embed the latest checker and catalog.
 
 ## Feedback wanted
 
