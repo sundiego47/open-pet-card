@@ -18,17 +18,8 @@ for _, path in process.args do
 		bad += 1
 		continue
 	end
-	if type(data) == "table" and data.cards ~= nil then
-		if not OPC.isArray(data.cards) then
-			print(`✗ {path}: cards must be an array`)
-			bad += 1
-			continue
-		end
-		data = data.cards
-	end
-	local cards = if OPC.isArray(data) then data else { data }
-	local errs = OPC.checkAll(cards)
-	total += #cards
+	local cards, errs = OPC.document(data)
+	total += if cards then #cards else 0
 	for _, e in errs do
 		print(`✗ {path}: {e}`)
 	end

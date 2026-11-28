@@ -1,0 +1,116 @@
+{
+  "opc": "0.1",
+  "id": "demo/pet",
+  "name": "猫🐈",
+  "species": "cat",
+  "body": "quad",
+  "colors": {
+    "coat": "#ffffff"
+  },
+  "wear": [],
+  "acquire": "free",
+  "portable": "cosmetic",
+  "proof": {
+    "kind": "none"
+  },
+  "source": {
+    "creator": "demo",
+    "game": "Cat café"
+  },
+  "moves": [
+    {
+      "id": "sit",
+      "name": "Sit",
+      "kind": "common"
+    },
+    {
+      "id": "hello",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "wave",
+      "show": {
+        "durationMs": 8000,
+        "cues": [
+          {
+            "kind": "burst",
+            "atMs": 7999,
+            "forMs": 1,
+            "color": "coat"
+          }
+        ],
+        "scope": "world",
+        "sound": 9007199254740991,
+        "frames": [
+          {
+            "atMs": 123,
+            "bone": "Head",
+            "angles": [
+              0,
+              15,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "origin": {
+    "universe": 1,
+    "place": 2,
+    "game": "Cat café",
+    "creator": {
+      "kind": "group",
+      "id": 3
+    },
+    "createdAt": "2024-02-29T12:30:00Z",
+    "revision": 1,
+    "home": "https://www.roblox.com/games/2",
+    "art": {
+      "credit": "Cat café",
+      "license": "CC0-1.0"
+    },
+    "overrides": [
+      {
+        "host": 1234,
+        "scope": "area"
+      }
+    ]
+  },
+  "behaviour": {
+    "carry": {
+      "mode": "backpack",
+      "point": "back",
+      "offset": [
+        0,
+        0.25,
+        0
+      ],
+      "scale": 0.5
+    },
+    "reactions": {
+      "greet": {
+        "base": "wave",
+        "show": {
+          "durationMs": 8000,
+          "cues": [
+            {
+              "kind": "burst",
+              "atMs": 7999,
+              "forMs": 1,
+              "color": "coat"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "pack": {
+    "url": "https://example.org/pet.json",
+    "sha256": "82260bbdda3e0e7f1b06498152a1b2e02649c4c0388ec3a52cb52565ab027cfa",
+    "ttlSeconds": 30
+  },
+  "model": {
+    "rig": "opc-quad-0",
+    "mesh": 0
+  }
+}

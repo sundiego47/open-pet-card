@@ -7,14 +7,26 @@
   "body": "quad",
   "rarity": "legendary",
   "blurb": "Querb the Aurora Alien: a legendary four-legged visitor who wears the northern lights, glows wherever he walks and can catch a falling star.",
-  "origin": "the Northern Lights",
+  "origin": {
+    "art": {
+      "credit": "Penny & Friends",
+      "license": "Use host-created stand-ins. Separate permission required for original assets."
+    },
+    "createdAt": "2026-11-28T01:55:51Z",
+    "creator": {
+      "id": 7948966365,
+      "kind": "user"
+    },
+    "game": "Penny & Friends Pet Adventures",
+    "home": "https://www.roblox.com/games/79578472307836",
+    "place": 79578472307836,
+    "revision": 1,
+    "universe": 10775431255
+  },
   "colors": {
     "coat": "#4af7c9",
     "accent": "#5fcfff",
-    "extra": [
-      "#917dff",
-      "#f590e4"
-    ]
+    "extra": ["#917dff", "#f590e4"]
   },
   "size": {
     "length": 1.34,
@@ -24,42 +36,394 @@
   "moves": [
     {
       "id": "dialhome",
+      "kind": "signature",
       "name": "Dial Home",
-      "icon": "📡"
+      "base": "speak",
+      "icon": "📡",
+      "group": "Signature",
+      "order": 1,
+      "show": {
+        "cues": [
+          {
+            "atMs": 0,
+            "color": "coat",
+            "forMs": 900,
+            "kind": "glow"
+          },
+          {
+            "atMs": 550,
+            "color": "accent",
+            "forMs": 450,
+            "kind": "burst"
+          },
+          {
+            "atMs": 1500,
+            "color": "extra1",
+            "forMs": 700,
+            "kind": "light"
+          }
+        ],
+        "durationMs": 2400,
+        "frames": [
+          {
+            "angles": [0, 28, 0],
+            "atMs": 800,
+            "bone": "Head"
+          },
+          {
+            "angles": [0, 0, 0],
+            "atMs": 2400,
+            "bone": "Head"
+          }
+        ],
+        "scope": "self"
+      }
     },
     {
       "id": "starcatch",
+      "kind": "signature",
       "name": "Star Catch",
-      "icon": "🌟"
+      "base": "jump",
+      "icon": "🌟",
+      "group": "Signature",
+      "order": 2,
+      "show": {
+        "cues": [
+          {
+            "atMs": 50,
+            "color": "accent",
+            "forMs": 750,
+            "kind": "sparkle"
+          },
+          {
+            "atMs": 650,
+            "color": "extra2",
+            "forMs": 1400,
+            "kind": "prop"
+          },
+          {
+            "atMs": 2050,
+            "color": "coat",
+            "forMs": 450,
+            "kind": "burst"
+          }
+        ],
+        "durationMs": 2600,
+        "frames": [
+          {
+            "angles": [-65, 0, 0],
+            "atMs": 866,
+            "bone": "ForeUpL"
+          },
+          {
+            "angles": [0, 0, 0],
+            "atMs": 2600,
+            "bone": "ForeUpL"
+          }
+        ],
+        "scope": "self"
+      }
     },
     {
       "id": "moonwalk",
+      "kind": "signature",
       "name": "Moonwalk",
-      "icon": "🌙"
+      "base": "dance",
+      "icon": "🌙",
+      "group": "Signature",
+      "order": 3,
+      "show": {
+        "cues": [
+          {
+            "atMs": 0,
+            "color": "extra1",
+            "forMs": 2500,
+            "kind": "trail"
+          },
+          {
+            "atMs": 900,
+            "color": "coat",
+            "forMs": 1450,
+            "kind": "glow"
+          }
+        ],
+        "durationMs": 3000,
+        "frames": [
+          {
+            "angles": [0, 0, 14],
+            "atMs": 1000,
+            "bone": "Hips"
+          },
+          {
+            "angles": [0, 0, 0],
+            "atMs": 3000,
+            "bone": "Hips"
+          }
+        ],
+        "scope": "self"
+      }
     },
     {
       "id": "gravityglitch",
+      "kind": "signature",
       "name": "Gravity Glitch",
-      "icon": "🪐"
+      "base": "flip",
+      "icon": "🪐",
+      "group": "Signature",
+      "order": 4,
+      "show": {
+        "cues": [
+          {
+            "atMs": 100,
+            "color": "extra1",
+            "forMs": 1200,
+            "kind": "light"
+          },
+          {
+            "atMs": 650,
+            "color": "accent",
+            "forMs": 1250,
+            "kind": "ribbon"
+          },
+          {
+            "atMs": 1850,
+            "color": "extra2",
+            "forMs": 350,
+            "kind": "burst"
+          }
+        ],
+        "durationMs": 2300,
+        "frames": [
+          {
+            "angles": [0, 0, 42],
+            "atMs": 766,
+            "bone": "Chest"
+          },
+          {
+            "angles": [0, 0, 0],
+            "atMs": 2300,
+            "bone": "Chest"
+          }
+        ],
+        "scope": "self"
+      }
     },
     {
       "id": "ribbonwrap",
+      "kind": "signature",
       "name": "Ribbon Wrap",
-      "icon": "🧣"
+      "base": "spin",
+      "icon": "🧣",
+      "group": "Signature",
+      "order": 5,
+      "show": {
+        "cues": [
+          {
+            "atMs": 0,
+            "color": "extra2",
+            "forMs": 2800,
+            "kind": "ribbon"
+          },
+          {
+            "atMs": 600,
+            "color": "coat",
+            "forMs": 2300,
+            "kind": "aura"
+          }
+        ],
+        "durationMs": 3200,
+        "frames": [
+          {
+            "angles": [0, 50, 0],
+            "atMs": 1066,
+            "bone": "Tail1"
+          },
+          {
+            "angles": [0, 0, 0],
+            "atMs": 3200,
+            "bone": "Tail1"
+          }
+        ],
+        "scope": "self"
+      }
     },
     {
       "id": "skypaint",
+      "kind": "signature",
       "name": "Paint the Sky",
+      "base": "beg",
       "icon": "🌌",
-      "legendary": true
+      "group": "Signature",
+      "order": 6,
+      "rarity": "legendary",
+      "legendary": true,
+      "show": {
+        "cues": [
+          {
+            "atMs": 0,
+            "color": "coat",
+            "forMs": 1400,
+            "kind": "glow"
+          },
+          {
+            "atMs": 900,
+            "color": "accent",
+            "forMs": 5000,
+            "kind": "ribbon"
+          },
+          {
+            "atMs": 1400,
+            "color": "extra1",
+            "forMs": 4800,
+            "kind": "ribbon"
+          },
+          {
+            "atMs": 5100,
+            "color": "extra2",
+            "forMs": 1700,
+            "kind": "sparkle"
+          }
+        ],
+        "durationMs": 7000,
+        "frames": [
+          {
+            "angles": [-35, 25, 0],
+            "atMs": 2333,
+            "bone": "Head"
+          },
+          {
+            "angles": [0, 0, 0],
+            "atMs": 7000,
+            "bone": "Head"
+          }
+        ],
+        "scope": "world"
+      }
     },
     {
       "id": "cometride",
+      "kind": "signature",
       "name": "Comet Ride",
+      "base": "jump",
       "icon": "☄️",
-      "legendary": true
+      "group": "Signature",
+      "order": 7,
+      "rarity": "legendary",
+      "legendary": true,
+      "show": {
+        "cues": [
+          {
+            "atMs": 0,
+            "color": "accent",
+            "forMs": 4800,
+            "kind": "prop"
+          },
+          {
+            "atMs": 400,
+            "color": "extra1",
+            "forMs": 4500,
+            "kind": "trail"
+          },
+          {
+            "atMs": 4550,
+            "color": "coat",
+            "forMs": 850,
+            "kind": "burst"
+          }
+        ],
+        "durationMs": 5600,
+        "frames": [
+          {
+            "angles": [20, 0, 0],
+            "atMs": 1866,
+            "bone": "Spine"
+          },
+          {
+            "angles": [0, 0, 0],
+            "atMs": 5600,
+            "bone": "Spine"
+          }
+        ],
+        "scope": "area"
+      }
     }
   ],
+  "habitat": "the Northern Lights",
+  "behaviour": {
+    "carry": {
+      "fallback": "follow",
+      "mode": "hover",
+      "point": "ground"
+    },
+    "reactions": {
+      "afterMove": {
+        "base": "dance",
+        "show": {
+          "cues": [
+            {
+              "atMs": 0,
+              "color": "coat",
+              "forMs": 850,
+              "kind": "glow"
+            }
+          ],
+          "durationMs": 900,
+          "scope": "self"
+        }
+      },
+      "night": {
+        "base": "beg",
+        "show": {
+          "cues": [
+            {
+              "atMs": 350,
+              "color": "extra2",
+              "forMs": 1900,
+              "kind": "sparkle"
+            }
+          ],
+          "durationMs": 2600,
+          "scope": "self"
+        }
+      },
+      "petNearby": {
+        "base": "wave",
+        "show": {
+          "cues": [
+            {
+              "atMs": 0,
+              "color": "coat",
+              "forMs": 900,
+              "kind": "sparkle"
+            },
+            {
+              "atMs": 450,
+              "color": "accent",
+              "forMs": 850,
+              "kind": "light"
+            }
+          ],
+          "durationMs": 1400,
+          "scope": "self"
+        }
+      },
+      "playerIdle": {
+        "base": "sleep",
+        "show": {
+          "cues": [
+            {
+              "atMs": 150,
+              "color": "extra1",
+              "forMs": 2100,
+              "kind": "aura"
+            }
+          ],
+          "durationMs": 2400,
+          "scope": "self"
+        }
+      }
+    }
+  },
   "model": {
     "rig": "opc-quad-0"
   },
@@ -81,17 +445,6 @@
   "source": {
     "creator": "pennyfriends",
     "game": "Penny & Friends Pet Adventures",
-    "universes": [
-      10775431255,
-      10774468435
-    ]
-  },
-  "x": {
-    "pennyfriends": {
-      "habitat": "event",
-      "key": "auroraalien",
-      "plan": "aurora",
-      "skin": "kit:auroraalien"
-    }
+    "universes": [10775431255, 10774468435]
   }
 }

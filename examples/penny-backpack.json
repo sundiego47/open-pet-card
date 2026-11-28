@@ -1,0 +1,173 @@
+{
+  "opc": "0.1",
+  "id": "pennyfriends/penny-backpack",
+  "name": "Penny Backpack",
+  "species": "poodle",
+  "body": "quad",
+  "origin": {
+    "art": {
+      "credit": "Penny & Friends",
+      "license": "Use host-created stand-ins. Separate permission required for original assets."
+    },
+    "createdAt": "2026-11-28T07:29:28Z",
+    "creator": {
+      "id": 7948966365,
+      "kind": "user"
+    },
+    "game": "Penny & Friends Pet Adventures",
+    "home": "https://www.roblox.com/games/79578472307836",
+    "parent": {
+      "id": "pennyfriends/penny",
+      "revision": 1
+    },
+    "place": 79578472307836,
+    "revision": 1,
+    "universe": 10775431255
+  },
+  "colors": {
+    "coat": "#9e5434",
+    "accent": "#ff78aa"
+  },
+  "wear": ["head", "face", "neck", "back", "body", "paws"],
+  "moves": [
+    {
+      "id": "scratch",
+      "kind": "signature",
+      "name": "Ear Scratch",
+      "base": "wave",
+      "icon": "🦶"
+    },
+    {
+      "id": "shakeoff",
+      "kind": "signature",
+      "name": "Shake Off",
+      "base": "rollover",
+      "icon": "💦"
+    },
+    {
+      "id": "playbow",
+      "kind": "common",
+      "name": "Play Bow",
+      "icon": "🙇"
+    },
+    {
+      "id": "rollover",
+      "kind": "common",
+      "name": "Belly Up",
+      "icon": "🙃"
+    },
+    {
+      "id": "dig",
+      "kind": "signature",
+      "name": "Dig",
+      "base": "playbow",
+      "icon": "🕳️"
+    }
+  ],
+  "behaviour": {
+    "carry": {
+      "fallback": "follow",
+      "mode": "backpack",
+      "offset": [0, 0.3, 0.15],
+      "point": "back",
+      "scale": 0.6
+    },
+    "reactions": {
+      "playerEmotes": {
+        "base": "beg",
+        "during": "attached",
+        "show": {
+          "cues": [
+            {
+              "atMs": 160,
+              "color": "coat",
+              "forMs": 400,
+              "kind": "sparkle"
+            }
+          ],
+          "durationMs": 1200,
+          "frames": [
+            {
+              "angles": [-25, 15, 0],
+              "atMs": 350,
+              "bone": "Head"
+            },
+            {
+              "angles": [0, 0, 0],
+              "atMs": 1200,
+              "bone": "Head"
+            }
+          ]
+        }
+      },
+      "playerIdle": {
+        "base": "jump",
+        "during": "follow",
+        "show": {
+          "cues": [
+            {
+              "atMs": 160,
+              "color": "coat",
+              "forMs": 400,
+              "kind": "burst"
+            }
+          ],
+          "durationMs": 1200,
+          "frames": [
+            {
+              "angles": [14, 0, 0],
+              "atMs": 350,
+              "bone": "Hips"
+            },
+            {
+              "angles": [0, 0, 0],
+              "atMs": 1200,
+              "bone": "Hips"
+            }
+          ]
+        }
+      },
+      "playerJumps": {
+        "base": "wave",
+        "during": "attached",
+        "show": {
+          "cues": [
+            {
+              "atMs": 160,
+              "color": "coat",
+              "forMs": 400,
+              "kind": "trail"
+            }
+          ],
+          "durationMs": 1200,
+          "frames": [
+            {
+              "angles": [-55, 0, 0],
+              "atMs": 350,
+              "bone": "ForeUpR"
+            },
+            {
+              "angles": [0, 0, 0],
+              "atMs": 1200,
+              "bone": "ForeUpR"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "model": {
+    "rig": "opc-quad-0"
+  },
+  "acquire": "free",
+  "portable": "cosmetic",
+  "proof": {
+    "kind": "wearable",
+    "assets": [82066034791148]
+  },
+  "source": {
+    "creator": "pennyfriends",
+    "game": "Penny & Friends Pet Adventures",
+    "universes": [10775431255, 10774468435]
+  }
+}

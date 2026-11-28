@@ -1,0 +1,80 @@
+{
+  "format": "opc-pack-1",
+  "moves": [
+    {
+      "id": "sit",
+      "name": "Sit",
+      "kind": "common"
+    },
+    {
+      "id": "hello",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "wave",
+      "show": {
+        "durationMs": 8000,
+        "cues": [
+          {
+            "kind": "burst",
+            "atMs": 7999,
+            "forMs": 1,
+            "color": "coat"
+          },
+          {
+            "kind": "futureCue",
+            "color": "coat",
+            "atMs": 0,
+            "forMs": 10
+          }
+        ],
+        "scope": "world",
+        "sound": 9007199254740991,
+        "frames": [
+          {
+            "atMs": 123,
+            "bone": "Head",
+            "angles": [
+              0,
+              15,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "behaviour": {
+    "carry": {
+      "mode": "backpack",
+      "point": "back",
+      "offset": [
+        0,
+        0.25,
+        0
+      ],
+      "scale": 0.5
+    },
+    "reactions": {
+      "greet": {
+        "base": "wave",
+        "show": {
+          "durationMs": 8000,
+          "cues": [
+            {
+              "kind": "burst",
+              "atMs": 7999,
+              "forMs": 1,
+              "color": "coat"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      "host": 1234,
+      "scope": "area"
+    }
+  ]
+}
