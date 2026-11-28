@@ -15,7 +15,8 @@
     "acquire",
     "portable",
     "proof",
-    "source"
+    "source",
+    "origin"
   ],
   "additionalProperties": false,
   "properties": {
@@ -73,9 +74,7 @@
       "maxLength": 300
     },
     "origin": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 60
+      "$ref": "#/$defs/origin"
     },
     "colors": {
       "type": "object",
@@ -243,6 +242,12 @@
         },
         "asset": {
           "$ref": "#/$defs/assetId"
+        },
+        "mesh": {
+          "$ref": "#/$defs/assetId"
+        },
+        "texture": {
+          "$ref": "#/$defs/assetId"
         }
       }
     },
@@ -342,6 +347,28 @@
               "maxLength": 256
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "wearable"
+            },
+            "assets": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/assetId"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "kind",
+            "assets"
+          ]
         }
       ]
     },
@@ -386,24 +413,16 @@
         "maxLength": 40
       }
     },
-    "persona": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "greet": {
-          "$ref": "#/$defs/show"
-        },
-        "nap": {
-          "$ref": "#/$defs/show"
-        },
-        "stargaze": {
-          "$ref": "#/$defs/show"
-        },
-        "afterMove": {
-          "$ref": "#/$defs/show"
-        }
-      },
-      "required": []
+    "habitat": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "behaviour": {
+      "$ref": "#/$defs/behaviour"
+    },
+    "pack": {
+      "$ref": "#/$defs/remote"
     }
   },
   "allOf": [
@@ -460,6 +479,19 @@
             }
           }
         }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "pack"
+        ]
+      },
+      "then": {
+        "required": [
+          "behaviour",
+          "moves"
+        ]
       }
     }
   ],
@@ -552,11 +584,567 @@
           "items": {
             "$ref": "#/$defs/cue"
           }
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/frame"
+          },
+          "maxItems": 32,
+          "minItems": 1
         }
       },
       "required": [
         "durationMs",
         "cues"
+      ]
+    },
+    "override": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "$ref": "#/$defs/assetId"
+        },
+        "scope": {
+          "enum": [
+            "self",
+            "area",
+            "world"
+          ]
+        }
+      },
+      "required": [
+        "host",
+        "scope"
+      ]
+    },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "universe": {
+          "$ref": "#/$defs/assetId"
+        },
+        "place": {
+          "$ref": "#/$defs/assetId"
+        },
+        "game": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "creator": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "user",
+                "group"
+              ]
+            },
+            "id": {
+              "$ref": "#/$defs/assetId"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z(?![\\s\\S])"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "home": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^https://www[.]roblox[.]com/games/[1-9][0-9]*(?![\\s\\S])"
+        },
+        "art": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "credit": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "required": [
+            "credit",
+            "license"
+          ]
+        },
+        "parent": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*(?![\\s\\S])",
+              "description": "creator/pet. Permanent: it is what saves and other games key on. The prefix must equal source.creator."
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "id",
+            "revision"
+          ]
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/override"
+          },
+          "maxItems": 8,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "universe",
+        "place",
+        "game",
+        "creator",
+        "createdAt",
+        "revision",
+        "home",
+        "art"
+      ]
+    },
+    "carry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "follow",
+            "backpack",
+            "shoulder",
+            "perch",
+            "hover",
+            "swim",
+            "hand"
+          ]
+        },
+        "point": {
+          "enum": [
+            "ground",
+            "back",
+            "shoulderL",
+            "shoulderR",
+            "headTop",
+            "handL",
+            "handR"
+          ]
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -2,
+            "maximum": 2
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 2
+        },
+        "fallback": {
+          "const": "follow"
+        }
+      },
+      "required": [
+        "mode",
+        "point"
+      ]
+    },
+    "reaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base": {
+          "$ref": "#/$defs/common"
+        },
+        "show": {
+          "$ref": "#/$defs/show"
+        },
+        "during": {
+          "enum": [
+            "follow",
+            "attached"
+          ]
+        }
+      },
+      "required": [
+        "base",
+        "show"
+      ]
+    },
+    "behaviour": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "carry": {
+          "$ref": "#/$defs/carry"
+        },
+        "reactions": {
+          "type": "object",
+          "maxProperties": 16,
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "^[A-Za-z][A-Za-z0-9]*(?![\\s\\S])"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/reaction"
+          }
+        }
+      },
+      "required": [
+        "carry",
+        "reactions"
+      ]
+    },
+    "remote": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^https://[A-Za-z0-9.-]+/[A-Za-z0-9._~/-]+(?![\\s\\S])"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
+        },
+        "ttlSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        }
+      },
+      "required": [
+        "url",
+        "sha256",
+        "ttlSeconds"
+      ]
+    },
+    "bone": {
+      "enum": [
+        "Head",
+        "Neck",
+        "Chest",
+        "Spine",
+        "Hips",
+        "Jaw",
+        "Tail1",
+        "Tail2",
+        "EarL",
+        "EarR",
+        "ForeUpL",
+        "ForeUpR",
+        "ForeLoL",
+        "ForeLoR",
+        "ForePawL",
+        "ForePawR",
+        "HindUpL",
+        "HindUpR",
+        "HindLoL",
+        "HindLoR",
+        "HindPawL",
+        "HindPawR"
+      ]
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "atMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8000
+        },
+        "bone": {
+          "$ref": "#/$defs/bone"
+        },
+        "angles": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "maxItems": 3,
+          "minItems": 3
+        }
+      },
+      "required": [
+        "atMs",
+        "bone",
+        "angles"
+      ]
+    },
+    "packDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "opc-pack-1"
+        },
+        "moves": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "kind"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]+(?![\\s\\S])",
+                "maxLength": 64
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "icon": {
+                "type": "string",
+                "maxLength": 16
+              },
+              "legendary": {
+                "type": "boolean"
+              },
+              "kind": {
+                "enum": [
+                  "common",
+                  "signature"
+                ]
+              },
+              "base": {
+                "$ref": "#/$defs/common"
+              },
+              "show": {
+                "$ref": "#/$defs/remoteShow"
+              },
+              "group": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 24
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "rarity": {
+                "enum": [
+                  "common",
+                  "uncommon",
+                  "rare",
+                  "epic",
+                  "legendary"
+                ]
+              }
+            },
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "common"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/common"
+                },
+                "base": false
+              }
+            },
+            "else": {
+              "required": [
+                "base"
+              ],
+              "properties": {
+                "id": {
+                  "not": {
+                    "$ref": "#/$defs/common"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "behaviour": {
+          "$ref": "#/$defs/remoteBehaviour"
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/override"
+          },
+          "maxItems": 8,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "format",
+        "moves",
+        "behaviour"
+      ]
+    },
+    "remoteCue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z][A-Za-z0-9]*(?![\\s\\S])"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^(coat|accent|extra[1-8])(?![\\s\\S])"
+        },
+        "atMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7999
+        },
+        "forMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000
+        }
+      },
+      "required": [
+        "kind",
+        "color",
+        "atMs",
+        "forMs"
+      ]
+    },
+    "remoteShow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000
+        },
+        "scope": {
+          "enum": [
+            "self",
+            "area",
+            "world"
+          ]
+        },
+        "sound": {
+          "$ref": "#/$defs/assetId"
+        },
+        "cues": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/remoteCue"
+          }
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/frame"
+          },
+          "maxItems": 32,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "durationMs",
+        "cues"
+      ]
+    },
+    "remoteReaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base": {
+          "$ref": "#/$defs/common"
+        },
+        "show": {
+          "$ref": "#/$defs/remoteShow"
+        },
+        "during": {
+          "enum": [
+            "follow",
+            "attached"
+          ]
+        }
+      },
+      "required": [
+        "base",
+        "show"
+      ]
+    },
+    "remoteBehaviour": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "carry": {
+          "$ref": "#/$defs/carry"
+        },
+        "reactions": {
+          "type": "object",
+          "maxProperties": 16,
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "^[A-Za-z][A-Za-z0-9]*(?![\\s\\S])"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/remoteReaction"
+          }
+        }
+      },
+      "required": [
+        "carry",
+        "reactions"
       ]
     }
   }

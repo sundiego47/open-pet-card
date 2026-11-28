@@ -7,14 +7,26 @@
   "body": "quad",
   "rarity": "legendary",
   "blurb": "Querb the Aurora Alien: a legendary four-legged visitor who wears the northern lights, glows wherever he walks and can catch a falling star.",
-  "origin": "the Northern Lights",
+  "origin": {
+    "art": {
+      "credit": "Penny & Friends",
+      "license": "Use host-created stand-ins. Separate permission required for original assets."
+    },
+    "createdAt": "2026-11-28T01:55:51Z",
+    "creator": {
+      "id": 7948966365,
+      "kind": "user"
+    },
+    "game": "Penny & Friends Pet Adventures",
+    "home": "https://www.roblox.com/games/79578472307836",
+    "place": 79578472307836,
+    "revision": 1,
+    "universe": 10775431255
+  },
   "colors": {
     "coat": "#4af7c9",
     "accent": "#5fcfff",
-    "extra": [
-      "#917dff",
-      "#f590e4"
-    ]
+    "extra": ["#917dff", "#f590e4"]
   },
   "size": {
     "length": 1.34,
@@ -52,6 +64,18 @@
           }
         ],
         "durationMs": 2400,
+        "frames": [
+          {
+            "angles": [0, 28, 0],
+            "atMs": 800,
+            "bone": "Head"
+          },
+          {
+            "angles": [0, 0, 0],
+            "atMs": 2400,
+            "bone": "Head"
+          }
+        ],
         "scope": "self"
       }
     },
@@ -85,6 +109,18 @@
           }
         ],
         "durationMs": 2600,
+        "frames": [
+          {
+            "angles": [-65, 0, 0],
+            "atMs": 866,
+            "bone": "ForeUpL"
+          },
+          {
+            "angles": [0, 0, 0],
+            "atMs": 2600,
+            "bone": "ForeUpL"
+          }
+        ],
         "scope": "self"
       }
     },
@@ -112,6 +148,18 @@
           }
         ],
         "durationMs": 3000,
+        "frames": [
+          {
+            "angles": [0, 0, 14],
+            "atMs": 1000,
+            "bone": "Hips"
+          },
+          {
+            "angles": [0, 0, 0],
+            "atMs": 3000,
+            "bone": "Hips"
+          }
+        ],
         "scope": "self"
       }
     },
@@ -145,6 +193,18 @@
           }
         ],
         "durationMs": 2300,
+        "frames": [
+          {
+            "angles": [0, 0, 42],
+            "atMs": 766,
+            "bone": "Chest"
+          },
+          {
+            "angles": [0, 0, 0],
+            "atMs": 2300,
+            "bone": "Chest"
+          }
+        ],
         "scope": "self"
       }
     },
@@ -172,6 +232,18 @@
           }
         ],
         "durationMs": 3200,
+        "frames": [
+          {
+            "angles": [0, 50, 0],
+            "atMs": 1066,
+            "bone": "Tail1"
+          },
+          {
+            "angles": [0, 0, 0],
+            "atMs": 3200,
+            "bone": "Tail1"
+          }
+        ],
         "scope": "self"
       }
     },
@@ -213,6 +285,18 @@
           }
         ],
         "durationMs": 7000,
+        "frames": [
+          {
+            "angles": [-35, 25, 0],
+            "atMs": 2333,
+            "bone": "Head"
+          },
+          {
+            "angles": [0, 0, 0],
+            "atMs": 7000,
+            "bone": "Head"
+          }
+        ],
         "scope": "world"
       }
     },
@@ -248,64 +332,96 @@
           }
         ],
         "durationMs": 5600,
+        "frames": [
+          {
+            "angles": [20, 0, 0],
+            "atMs": 1866,
+            "bone": "Spine"
+          },
+          {
+            "angles": [0, 0, 0],
+            "atMs": 5600,
+            "bone": "Spine"
+          }
+        ],
         "scope": "area"
       }
     }
   ],
-  "persona": {
-    "afterMove": {
-      "cues": [
-        {
-          "atMs": 0,
-          "color": "coat",
-          "forMs": 850,
-          "kind": "glow"
-        }
-      ],
-      "durationMs": 900,
-      "scope": "self"
+  "habitat": "the Northern Lights",
+  "behaviour": {
+    "carry": {
+      "fallback": "follow",
+      "mode": "hover",
+      "point": "ground"
     },
-    "greet": {
-      "cues": [
-        {
-          "atMs": 0,
-          "color": "coat",
-          "forMs": 900,
-          "kind": "sparkle"
-        },
-        {
-          "atMs": 450,
-          "color": "accent",
-          "forMs": 850,
-          "kind": "light"
+    "reactions": {
+      "afterMove": {
+        "base": "dance",
+        "show": {
+          "cues": [
+            {
+              "atMs": 0,
+              "color": "coat",
+              "forMs": 850,
+              "kind": "glow"
+            }
+          ],
+          "durationMs": 900,
+          "scope": "self"
         }
-      ],
-      "durationMs": 1400,
-      "scope": "self"
-    },
-    "nap": {
-      "cues": [
-        {
-          "atMs": 150,
-          "color": "extra1",
-          "forMs": 2100,
-          "kind": "aura"
+      },
+      "night": {
+        "base": "beg",
+        "show": {
+          "cues": [
+            {
+              "atMs": 350,
+              "color": "extra2",
+              "forMs": 1900,
+              "kind": "sparkle"
+            }
+          ],
+          "durationMs": 2600,
+          "scope": "self"
         }
-      ],
-      "durationMs": 2400,
-      "scope": "self"
-    },
-    "stargaze": {
-      "cues": [
-        {
-          "atMs": 350,
-          "color": "extra2",
-          "forMs": 1900,
-          "kind": "sparkle"
+      },
+      "petNearby": {
+        "base": "wave",
+        "show": {
+          "cues": [
+            {
+              "atMs": 0,
+              "color": "coat",
+              "forMs": 900,
+              "kind": "sparkle"
+            },
+            {
+              "atMs": 450,
+              "color": "accent",
+              "forMs": 850,
+              "kind": "light"
+            }
+          ],
+          "durationMs": 1400,
+          "scope": "self"
         }
-      ],
-      "durationMs": 2600,
-      "scope": "self"
+      },
+      "playerIdle": {
+        "base": "sleep",
+        "show": {
+          "cues": [
+            {
+              "atMs": 150,
+              "color": "extra1",
+              "forMs": 2100,
+              "kind": "aura"
+            }
+          ],
+          "durationMs": 2400,
+          "scope": "self"
+        }
+      }
     }
   },
   "model": {
@@ -329,9 +445,6 @@
   "source": {
     "creator": "pennyfriends",
     "game": "Penny & Friends Pet Adventures",
-    "universes": [
-      10775431255,
-      10774468435
-    ]
+    "universes": [10775431255, 10774468435]
   }
 }

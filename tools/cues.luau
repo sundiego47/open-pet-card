@@ -54,6 +54,67 @@ local function effect(root, cue, color, radius)
 	end
 end
 
+-- Each curve starts from the neutral pose. Euler components interpolate linearly.
+local function posePlayer(show, bones)
+	if not (show and show.frames and bones) then return nil end
+	local tracks, saved = {}, {}
+	for _, frame in show.frames do
+		local bone = bones[frame.bone]
+		if bone then
+			if not tracks[bone] then
+				tracks[bone] = { { t = 0, angles = Vector3.zero } }
+				saved[bone] = bone.Transform
+			end
+			table.insert(tracks[bone], { t = frame.atMs, angles = Vector3.new(table.unpack(frame.angles)) })
+		end
+	end
+	if not next(tracks) then return nil end
+	local started = os.clock()
+	local function update()
+		local t = (os.clock() - started) * 1000
+		for bone, keys in tracks do
+			local angles = keys[#keys].angles
+			for i = 2, #keys do
+				local previous, key = keys[i-1], keys[i]
+				if t < key.t then
+					angles = previous.angles:Lerp(key.angles, (t - previous.t) / (key.t - previous.t))
+					break
+				end
+			end
+			bone.Transform = CFrame.fromEulerAnglesXYZ(math.rad(angles.X), math.rad(angles.Y), math.rad(angles.Z))
+		end
+	end
+	local connection = game:GetService("RunService").PreSimulation:Connect(update)
+	update()
+	return function()
+		connection:Disconnect()
+		for bone, transform in saved do
+			if bone.Parent then bone.Transform = transform end
+		end
+	end
+end
+
+local attachments = {
+	back = {"UpperTorso", "BodyBackAttachment"}, headTop = {"Head", "HatAttachment"},
+	shoulderL = {"LeftUpperArm", "LeftShoulderAttachment"}, shoulderR = {"RightUpperArm", "RightShoulderAttachment"},
+	handL = {"LeftHand", "LeftGripAttachment"}, handR = {"RightHand", "RightGripAttachment"},
+}
+-- The caller moves only a cosmetic rig to this frame and supplies the ground anchor.
+function Player.carry(card, avatar, ground, supported, during)
+	local carry = card.behaviour and card.behaviour.carry
+	if not carry or during == "follow" or not supported[carry.mode] then return ground, 1, "follow" end
+	local frame = ground
+	if carry.point ~= "ground" then
+		local path = attachments[carry.point]
+		local part = avatar:FindFirstChild(path[1])
+		local point = part and part:FindFirstChild(path[2])
+		if not (point and point:IsA("Attachment")) then return ground, 1, "follow" end
+		frame = point.WorldCFrame
+	end
+	local offset = carry.offset or {0,0,0}
+	return frame * CFrame.new(table.unpack(offset)), carry.scale or 1, carry.mode
+end
+
 -- The host starts an approved local animation (or its generic common move)
 -- and returns a cleanup function. It can decline a pack clip by returning nil.
 local function start(root, card, move, show, host)
@@ -81,7 +142,9 @@ local function start(root, card, move, show, host)
 		return true
 	end
 	if move then
-		if not play(host.pack, "opc_move_" .. move.id) and not play(host.base, move.base or move.id) then
+		if not (move.id and play(host.pack, "opc_move_" .. move.id))
+			and not play(posePlayer, show, host.bones)
+			and not play(host.base, move.base or move.id) then
 			stop()
 			return nil, "chip"
 		end
@@ -93,6 +156,7 @@ local function start(root, card, move, show, host)
 	keep(function() connection:Disconnect() end)
 	task.delay(duration, stop)
 	if show then
+		if move and move.during then play(host.during, move.during) end
 		if show.sound and host.sounds and host.sounds[show.sound] == true then
 			local sound = Instance.new("Sound")
 			sound.SoundId = "rbxassetid://" .. string.format("%.0f", show.sound)
@@ -122,11 +186,12 @@ function Player.play(root, card, id, host)
 	return nil, "unknown"
 end
 
-function Player.ambient(root, card, event, sounds)
+function Player.ambient(root, card, event, host)
 	if #OPC.check(card) > 0 then return nil, "invalid" end
-	local show = card.persona and card.persona[event]
-	if not show then return nil, "unknown" end
-	return start(root, card, nil, show, { sounds = sounds })
+	if not (host.events and host.events[event]) then return nil, "ignored" end
+	local reaction = card.behaviour and card.behaviour.reactions[event]
+	if not reaction then return nil, "ignored" end
+	return start(root, card, reaction, reaction.show, host)
 end
 
 return Player

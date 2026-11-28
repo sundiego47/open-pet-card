@@ -5,6 +5,22 @@
     "name": "Penny",
     "species": "poodle",
     "body": "quad",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#9e5434",
       "accent": "#ff78aa"
@@ -45,6 +61,98 @@
         "icon": "🕳️"
       }
     ],
+    "behaviour": {
+      "carry": {
+        "fallback": "follow",
+        "mode": "backpack",
+        "offset": [0, 0.3, 0.15],
+        "point": "back",
+        "scale": 0.6
+      },
+      "reactions": {
+        "playerEmotes": {
+          "base": "beg",
+          "during": "attached",
+          "show": {
+            "cues": [
+              {
+                "atMs": 160,
+                "color": "coat",
+                "forMs": 400,
+                "kind": "sparkle"
+              }
+            ],
+            "durationMs": 1200,
+            "frames": [
+              {
+                "angles": [-25, 15, 0],
+                "atMs": 350,
+                "bone": "Head"
+              },
+              {
+                "angles": [0, 0, 0],
+                "atMs": 1200,
+                "bone": "Head"
+              }
+            ]
+          }
+        },
+        "playerIdle": {
+          "base": "jump",
+          "during": "follow",
+          "show": {
+            "cues": [
+              {
+                "atMs": 160,
+                "color": "coat",
+                "forMs": 400,
+                "kind": "burst"
+              }
+            ],
+            "durationMs": 1200,
+            "frames": [
+              {
+                "angles": [14, 0, 0],
+                "atMs": 350,
+                "bone": "Hips"
+              },
+              {
+                "angles": [0, 0, 0],
+                "atMs": 1200,
+                "bone": "Hips"
+              }
+            ]
+          }
+        },
+        "playerJumps": {
+          "base": "wave",
+          "during": "attached",
+          "show": {
+            "cues": [
+              {
+                "atMs": 160,
+                "color": "coat",
+                "forMs": 400,
+                "kind": "trail"
+              }
+            ],
+            "durationMs": 1200,
+            "frames": [
+              {
+                "angles": [-55, 0, 0],
+                "atMs": 350,
+                "bone": "ForeUpR"
+              },
+              {
+                "angles": [0, 0, 0],
+                "atMs": 1200,
+                "bone": "ForeUpR"
+              }
+            ]
+          }
+        }
+      }
+    },
     "model": {
       "rig": "opc-quad-0"
     },
@@ -65,6 +173,22 @@
     "name": "Snowball (Run-as)",
     "species": "cat",
     "body": "quad",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#faf9f6",
       "accent": "#5aa0eb"
@@ -127,6 +251,22 @@
     "name": "Pepper",
     "species": "poodle",
     "body": "quad",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#2d2a2e",
       "accent": "#ffd250"
@@ -187,6 +327,22 @@
     "name": "Chicken",
     "species": "cat",
     "body": "quad",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#807060",
       "accent": "#5ac88c"
@@ -249,6 +405,22 @@
     "name": "Snowball (Shop Friend)",
     "species": "cat",
     "body": "quad",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T07:01:10Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#faf9f6"
     },
@@ -271,7 +443,22 @@
     "species": "corgi",
     "body": "quad",
     "blurb": "Short legs, big ears, bigger heart. Wiggles its loaf of a bottom.",
-    "origin": "Wales",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#e1823c",
       "accent": "#faf8f4"
@@ -316,6 +503,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "Wales",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -337,7 +525,22 @@
     "species": "shiba inu",
     "body": "quad",
     "blurb": "Fox-faced, proud and very sure it's the main character.",
-    "origin": "Japan",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#dc8c46",
       "accent": "#f0e1c3"
@@ -382,6 +585,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "Japan",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -403,7 +607,22 @@
     "species": "dachshund",
     "body": "quad",
     "blurb": "A hot dog with legs. Fits under everything.",
-    "origin": "Germany",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#783c23",
       "accent": "#aa693c"
@@ -448,6 +667,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "Germany",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -469,7 +689,22 @@
     "species": "chihuahua",
     "body": "quad",
     "blurb": "Tiny body, giant ears, absolutely zero fear.",
-    "origin": "Mexico",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#e1b97d",
       "accent": "#f0e1c3"
@@ -514,6 +749,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "Mexico",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -535,7 +771,22 @@
     "species": "pug",
     "body": "quad",
     "blurb": "Squishy face, curly tail, snores like a tractor.",
-    "origin": "China",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#e1c396",
       "accent": "#faf8f4"
@@ -580,6 +831,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "China",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -601,7 +853,22 @@
     "species": "french bulldog",
     "body": "quad",
     "blurb": "Bat ears and a little swagger. Très chic.",
-    "origin": "France",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#6e6e78",
       "accent": "#e6e1dc"
@@ -646,6 +913,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "France",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -667,7 +935,22 @@
     "species": "husky pup",
     "body": "quad",
     "blurb": "Ice-blue eyes and a dramatic howl for every occasion.",
-    "origin": "Siberia",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#5f6473",
       "accent": "#faf8f4"
@@ -712,6 +995,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "Siberia",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -733,7 +1017,22 @@
     "species": "dalmatian pup",
     "body": "quad",
     "blurb": "Spots on spots. Loves fire trucks.",
-    "origin": "Croatia",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#faf8f4",
       "accent": "#faf8f4"
@@ -778,6 +1077,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "Croatia",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -799,7 +1099,22 @@
     "species": "beagle",
     "body": "quad",
     "blurb": "Follows its nose first and you second.",
-    "origin": "England",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#faf8f4",
       "accent": "#faf8f4"
@@ -845,6 +1160,7 @@
         "icon": "🙇"
       }
     ],
+    "habitat": "England",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -866,7 +1182,22 @@
     "species": "golden retriever pup",
     "body": "quad",
     "blurb": "Golden smile, golden heart. Carries your shoe everywhere, proudly.",
-    "origin": "Scotland",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#e1a555",
       "accent": "#f0cd8c"
@@ -911,6 +1242,7 @@
         "icon": "🕳️"
       }
     ],
+    "habitat": "Scotland",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -932,7 +1264,22 @@
     "species": "chocolate lab",
     "body": "quad",
     "blurb": "Fetch? Fetch. FETCH. One more fetch?",
-    "origin": "Canada",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#694128",
       "accent": "#3c2319"
@@ -977,6 +1324,7 @@
         "icon": "🕳️"
       }
     ],
+    "habitat": "Canada",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -998,7 +1346,22 @@
     "species": "german shepherd pup",
     "body": "quad",
     "blurb": "Huge ears, brave heart. In training to be a hero.",
-    "origin": "Germany",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#c38746",
       "accent": "#faf8f4"
@@ -1043,6 +1406,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "Germany",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -1064,7 +1428,22 @@
     "species": "border collie",
     "body": "quad",
     "blurb": "The smartest dog in the room. Herds the other pets for fun.",
-    "origin": "Scotland",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#1e1c20",
       "accent": "#faf8f4"
@@ -1109,6 +1488,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "Scotland",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -1130,7 +1510,22 @@
     "species": "pomeranian",
     "body": "quad",
     "blurb": "A walking cotton ball with a big-dog attitude.",
-    "origin": "Germany",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#f0963c",
       "accent": "#fabe6e"
@@ -1175,6 +1570,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "Germany",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -1196,7 +1592,22 @@
     "species": "yorkshire terrier",
     "body": "quad",
     "blurb": "Tiny, silky and fierce. Wears a bow and means business.",
-    "origin": "England",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#465069",
       "accent": "#faf8f4"
@@ -1240,6 +1651,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "England",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -1261,7 +1673,22 @@
     "species": "cavalier king charles",
     "body": "quad",
     "blurb": "A royal lapdog with velvet ears and the biggest eyes.",
-    "origin": "England",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#faf8f4",
       "accent": "#faf8f4"
@@ -1306,6 +1733,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "England",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -1327,7 +1755,22 @@
     "species": "bernese mountain pup",
     "body": "quad",
     "blurb": "A big fluffy mountain pup. Three colours and all hugs.",
-    "origin": "Switzerland",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#1c1a1e",
       "accent": "#faf8f4"
@@ -1372,6 +1815,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "Switzerland",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -1393,7 +1837,22 @@
     "species": "samoyed",
     "body": "quad",
     "blurb": "A cloud with a smile. Leaves a little fur on everything.",
-    "origin": "Siberia",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#faf8f4",
       "accent": "#faf8f4"
@@ -1438,6 +1897,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "Siberia",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -1459,7 +1919,22 @@
     "species": "boston terrier",
     "body": "quad",
     "blurb": "The little gentleman in a tuxedo. Snorts politely.",
-    "origin": "USA",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#1e1c20",
       "accent": "#faf8f4"
@@ -1504,6 +1979,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "USA",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -1525,7 +2001,22 @@
     "species": "mini schnauzer",
     "body": "quad",
     "blurb": "Bushy eyebrows, a grand moustache and a very serious face.",
-    "origin": "Germany",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#7d7d82",
       "accent": "#faf8f4"
@@ -1570,6 +2061,7 @@
         "icon": "🕳️"
       }
     ],
+    "habitat": "Germany",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -1591,7 +2083,22 @@
     "species": "shih tzu",
     "body": "quad",
     "blurb": "The palace lion dog. Hair to the floor, bow on top.",
-    "origin": "Tibet",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#faf8f4",
       "accent": "#faf8f4"
@@ -1636,6 +2143,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "Tibet",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -1657,7 +2165,22 @@
     "species": "akita pup",
     "body": "quad",
     "blurb": "Loyal to the very end. Bear-faced and curly-tailed.",
-    "origin": "Japan",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#cd7841",
       "accent": "#faf8f4"
@@ -1702,6 +2225,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "Japan",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -1723,7 +2247,22 @@
     "species": "english bulldog",
     "body": "quad",
     "blurb": "Wrinkly, wide and wonderfully lazy. A professional napper.",
-    "origin": "England",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#faf8f4",
       "accent": "#faf8f4"
@@ -1768,6 +2307,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "England",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -1789,7 +2329,22 @@
     "species": "italian greyhound",
     "body": "quad",
     "blurb": "Slim, speedy and shivery. Needs a tiny sweater.",
-    "origin": "Italy",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#8c91a0",
       "accent": "#faf8f4"
@@ -1834,6 +2389,7 @@
         "icon": "🙇"
       }
     ],
+    "habitat": "Italy",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -1855,7 +2411,22 @@
     "species": "basset hound",
     "body": "quad",
     "blurb": "Ears that drag on the floor and the saddest happy face.",
-    "origin": "France",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#faf8f4",
       "accent": "#faf8f4"
@@ -1900,6 +2471,7 @@
         "icon": "🙃"
       }
     ],
+    "habitat": "France",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -1921,7 +2493,22 @@
     "species": "australian shepherd",
     "body": "quad",
     "blurb": "Blue merle, one-of-a-kind spots and sky-blue eyes.",
-    "origin": "USA",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#a0a5af",
       "accent": "#faf8f4"
@@ -1967,6 +2554,7 @@
         "icon": "🙇"
       }
     ],
+    "habitat": "USA",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -1988,7 +2576,22 @@
     "species": "siamese cat",
     "body": "quad",
     "blurb": "Blue eyes, dark points and a lot to say about it.",
-    "origin": "Thailand",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#f0e1c8",
       "accent": "#faf8f4"
@@ -2035,6 +2638,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "Thailand",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -2056,7 +2660,22 @@
     "species": "maine coon",
     "body": "quad",
     "blurb": "A gentle giant with a lion's ruff and ear tufts.",
-    "origin": "USA",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#8c6446",
       "accent": "#f0e1c3"
@@ -2103,6 +2722,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "USA",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -2124,7 +2744,22 @@
     "species": "sphynx cat",
     "body": "quad",
     "blurb": "No fur, all charm. Wears a sweater in winter.",
-    "origin": "Canada",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#e1b4af",
       "accent": "#f0c8c3"
@@ -2171,6 +2806,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "Canada",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -2192,7 +2828,22 @@
     "species": "calico cat",
     "body": "quad",
     "blurb": "Three colours, nine lives, and a lucky paw for good measure.",
-    "origin": "Japan",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#faf8f4",
       "accent": "#faf8f4"
@@ -2239,6 +2890,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "Japan",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -2260,7 +2912,22 @@
     "species": "domino",
     "body": "quad",
     "blurb": "A blue-eyed calico, friendly but shy. Comes running for the sound of a can opening and a soft pspspsps.",
-    "origin": "San Diego",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#faf8f4",
       "accent": "#faf8f4"
@@ -2307,6 +2974,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "San Diego",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -2328,7 +2996,22 @@
     "species": "black cat",
     "body": "quad",
     "blurb": "Sleek, mysterious and secretly a big cuddle bug.",
-    "origin": "Scotland",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#1e1c22",
       "accent": "#3c3237"
@@ -2375,6 +3058,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "Scotland",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -2396,7 +3080,22 @@
     "species": "orange tabby",
     "body": "quad",
     "blurb": "One brain cell, shared by all orange cats. Today it's his turn.",
-    "origin": "Everywhere",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#f0963c",
       "accent": "#f0e1c3"
@@ -2443,6 +3142,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "Everywhere",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -2464,7 +3164,22 @@
     "species": "persian cat",
     "body": "quad",
     "blurb": "Flat face, fluffy everything. Royalty, and knows it.",
-    "origin": "Iran",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#f5eee6",
       "accent": "#eb8ca0"
@@ -2510,6 +3225,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "Iran",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -2531,7 +3247,22 @@
     "species": "bengal cat",
     "body": "quad",
     "blurb": "A mini leopard that loves water and zooms at 3am.",
-    "origin": "USA",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#dca050",
       "accent": "#f0e1c3"
@@ -2578,6 +3309,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "USA",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -2599,7 +3331,22 @@
     "species": "ragdoll cat",
     "body": "quad",
     "blurb": "Goes floppy when you pick it up. Blue eyes, big cuddles.",
-    "origin": "USA",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#f5ebdc",
       "accent": "#faf8f4"
@@ -2645,6 +3392,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "USA",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -2666,7 +3414,22 @@
     "species": "scottish fold",
     "body": "quad",
     "blurb": "Folded ears, owl face. Sits on the sofa like a person.",
-    "origin": "Scotland",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#a0a5af",
       "accent": "#dcdce1"
@@ -2713,6 +3476,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "Scotland",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -2734,7 +3498,22 @@
     "species": "russian blue",
     "body": "quad",
     "blurb": "Silver-blue velvet and emerald eyes. Shy, then your best friend.",
-    "origin": "Russia",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#788296",
       "accent": "#505564"
@@ -2781,6 +3560,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "Russia",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -2802,7 +3582,22 @@
     "species": "british shorthair",
     "body": "quad",
     "blurb": "A round grey teddy bear. Smiles like it knows a secret.",
-    "origin": "Britain",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#8c919e",
       "accent": "#faf8f4"
@@ -2849,6 +3644,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "Britain",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -2870,7 +3666,22 @@
     "species": "tuxedo cat",
     "body": "quad",
     "blurb": "Dressed for a party at all times. White socks included.",
-    "origin": "Everywhere",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#1e1c22",
       "accent": "#faf8f4"
@@ -2917,6 +3728,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "Everywhere",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -2938,7 +3750,22 @@
     "species": "abyssinian",
     "body": "quad",
     "blurb": "Ancient, athletic and curious about every single shelf.",
-    "origin": "Ethiopia",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#b96e3c",
       "accent": "#dca06e"
@@ -2984,6 +3811,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "Ethiopia",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -3005,7 +3833,22 @@
     "species": "norwegian forest cat",
     "body": "quad",
     "blurb": "A Viking cat with a mane, ear tufts and a huge plume of a tail.",
-    "origin": "Norway",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#826950",
       "accent": "#f0e1c3"
@@ -3052,6 +3895,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "Norway",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -3073,7 +3917,22 @@
     "species": "munchkin cat",
     "body": "quad",
     "blurb": "Little legs, big zoomies. A sausage of a cat.",
-    "origin": "USA",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#f5d7aa",
       "accent": "#faf8f4"
@@ -3119,6 +3978,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "USA",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -3140,7 +4000,22 @@
     "species": "egyptian mau",
     "body": "quad",
     "blurb": "The spotted cat of the pharaohs. Fastest house cat there is.",
-    "origin": "Egypt",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#c8c8cd",
       "accent": "#faf8f4"
@@ -3187,6 +4062,7 @@
         "icon": "🍞"
       }
     ],
+    "habitat": "Egypt",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -3208,7 +4084,22 @@
     "species": "koala",
     "body": "upright",
     "blurb": "Fluffy ears, big nose, eucalyptus breath. Sleeps 20 hours a day.",
-    "origin": "Australia",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#a0a0a8",
       "accent": "#e6e4e1"
@@ -3255,6 +4146,7 @@
         "icon": "👀"
       }
     ],
+    "habitat": "Australia",
     "model": {
       "rig": "opc-upright-0"
     },
@@ -3276,7 +4168,22 @@
     "species": "kangaroo joey",
     "body": "upright",
     "blurb": "Boing! A baby roo with big feet and a bigger hop.",
-    "origin": "Australia",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#c88755",
       "accent": "#f0d7b4"
@@ -3323,6 +4230,7 @@
         "icon": "👀"
       }
     ],
+    "habitat": "Australia",
     "model": {
       "rig": "opc-upright-0"
     },
@@ -3344,7 +4252,22 @@
     "species": "wombat",
     "body": "quad",
     "blurb": "A furry barrel that bulldozes through anything.",
-    "origin": "Australia",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#826955",
       "accent": "#faf8f4"
@@ -3391,6 +4314,7 @@
         "icon": "👃"
       }
     ],
+    "habitat": "Australia",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -3412,7 +4336,22 @@
     "species": "quokka",
     "body": "upright",
     "blurb": "The happiest animal on Earth. Smiles for every selfie.",
-    "origin": "Australia",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#a57d5a",
       "accent": "#d2b496"
@@ -3459,6 +4398,7 @@
         "icon": "🤗"
       }
     ],
+    "habitat": "Australia",
     "model": {
       "rig": "opc-upright-0"
     },
@@ -3480,7 +4420,22 @@
     "species": "platypus",
     "body": "quad",
     "blurb": "Duck bill, beaver tail, otter feet. Nature was having fun.",
-    "origin": "Australia",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#825a3c",
       "accent": "#faf8f4"
@@ -3527,6 +4482,7 @@
         "icon": "👃"
       }
     ],
+    "habitat": "Australia",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -3548,7 +4504,22 @@
     "species": "sugar glider",
     "body": "quad",
     "blurb": "Pocket-sized, saucer-eyed and glides between branches.",
-    "origin": "Australia",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#a0a0aa",
       "accent": "#f0ebe1"
@@ -3595,6 +4566,7 @@
         "icon": "🦶"
       }
     ],
+    "habitat": "Australia",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -3616,7 +4588,22 @@
     "species": "bunny",
     "body": "quad",
     "blurb": "Soft, twitchy-nosed and powered by carrots. Hops after you.",
-    "origin": "Holland",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#f5f0eb",
       "accent": "#eb8ca0"
@@ -3662,6 +4649,7 @@
         "icon": "🥜"
       }
     ],
+    "habitat": "Holland",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -3683,7 +4671,22 @@
     "species": "lop bunny",
     "body": "quad",
     "blurb": "Floppy ears and a nose that never stops wiggling.",
-    "origin": "England",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#d7b48c",
       "accent": "#eb8ca0"
@@ -3729,6 +4732,7 @@
         "icon": "🥜"
       }
     ],
+    "habitat": "England",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -3750,7 +4754,22 @@
     "species": "hamster",
     "body": "quad",
     "blurb": "Cheeks full of snacks, wheels for days.",
-    "origin": "Syria",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#e1a050",
       "accent": "#faf8f4"
@@ -3797,6 +4816,7 @@
         "icon": "🦶"
       }
     ],
+    "habitat": "Syria",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -3818,7 +4838,22 @@
     "species": "guinea pig",
     "body": "quad",
     "blurb": "Wheeks for veggies. A potato with feet.",
-    "origin": "Peru",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#faf8f4",
       "accent": "#faf8f4"
@@ -3865,6 +4900,7 @@
         "icon": "👃"
       }
     ],
+    "habitat": "Peru",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -3886,7 +4922,22 @@
     "species": "chinchilla",
     "body": "quad",
     "blurb": "The softest fur on the planet and dust baths daily.",
-    "origin": "Chile",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#afafb9",
       "accent": "#faf8f4"
@@ -3933,6 +4984,7 @@
         "icon": "👃"
       }
     ],
+    "habitat": "Chile",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -3954,7 +5006,22 @@
     "species": "hedgehog",
     "body": "quad",
     "blurb": "A pincushion with a button nose. Curls up when shy.",
-    "origin": "Europe",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#6e5541",
       "accent": "#ebd7b9"
@@ -4001,6 +5068,7 @@
         "icon": "🦶"
       }
     ],
+    "habitat": "Europe",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -4022,7 +5090,22 @@
     "species": "ferret",
     "body": "quad",
     "blurb": "A noodle with a bandit mask. Steals your socks.",
-    "origin": "Europe",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#af8c69",
       "accent": "#faf8f4"
@@ -4068,6 +5151,7 @@
         "icon": "👃"
       }
     ],
+    "habitat": "Europe",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -4089,7 +5173,22 @@
     "species": "red squirrel",
     "body": "upright",
     "blurb": "Tufty ears and a tail like a feather duster. Hides your nuts.",
-    "origin": "Britain",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#c85f2d",
       "accent": "#faf8f4"
@@ -4136,6 +5235,7 @@
         "icon": "👀"
       }
     ],
+    "habitat": "Britain",
     "model": {
       "rig": "opc-upright-0"
     },
@@ -4157,7 +5257,22 @@
     "species": "chipmunk",
     "body": "quad",
     "blurb": "Stripes, stuffed cheeks and endless energy.",
-    "origin": "Canada",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#b47846",
       "accent": "#f0e1c3"
@@ -4204,6 +5319,7 @@
         "icon": "🦶"
       }
     ],
+    "habitat": "Canada",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -4225,7 +5341,22 @@
     "species": "badger",
     "body": "quad",
     "blurb": "Stripy-faced digger. Grumpy, but loyal to the end.",
-    "origin": "England",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#8c8c91",
       "accent": "#faf8f4"
@@ -4272,6 +5403,7 @@
         "icon": "👃"
       }
     ],
+    "habitat": "England",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -4293,7 +5425,22 @@
     "species": "fennec fox",
     "body": "quad",
     "blurb": "The biggest ears for the smallest fox. Hears you open a snack.",
-    "origin": "Sahara",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#f0d2a0",
       "accent": "#f0e1c3"
@@ -4340,6 +5487,7 @@
         "icon": "👃"
       }
     ],
+    "habitat": "Sahara",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -4361,7 +5509,22 @@
     "species": "meerkat",
     "body": "upright",
     "blurb": "Always on lookout duty. Stands up to check on you.",
-    "origin": "Kalahari",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#c8aa7d",
       "accent": "#e6d2af"
@@ -4408,6 +5571,7 @@
         "icon": "🥜"
       }
     ],
+    "habitat": "Kalahari",
     "model": {
       "rig": "opc-upright-0"
     },
@@ -4429,7 +5593,22 @@
     "species": "otter",
     "body": "quad",
     "blurb": "Holds hands while it sleeps. Juggles pebbles for fun.",
-    "origin": "Scotland",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#6e4b32",
       "accent": "#d7bea0"
@@ -4476,6 +5655,7 @@
         "icon": "🌀"
       }
     ],
+    "habitat": "Scotland",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -4497,7 +5677,22 @@
     "species": "armadillo",
     "body": "quad",
     "blurb": "A tiny tank in armour. Rolls into a ball when it's shy.",
-    "origin": "Argentina",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#c8aaa5",
       "accent": "#967873"
@@ -4544,6 +5739,7 @@
         "icon": "🥜"
       }
     ],
+    "habitat": "Argentina",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -4565,7 +5761,22 @@
     "species": "red panda",
     "body": "quad",
     "blurb": "Rusty red, ringed tail, and a stand-up-tall surprise move.",
-    "origin": "Nepal",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#c85528",
       "accent": "#faf8f4"
@@ -4612,6 +5823,7 @@
         "icon": "🦶"
       }
     ],
+    "habitat": "Nepal",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -4633,7 +5845,22 @@
     "species": "sloth",
     "body": "sloth",
     "blurb": "Too slow to walk, so it rides a skateboard. Smiling, always.",
-    "origin": "Costa Rica",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#a58c6e",
       "accent": "#dccdb4"
@@ -4676,6 +5903,7 @@
         "icon": "🌀"
       }
     ],
+    "habitat": "Costa Rica",
     "model": {
       "rig": "opc-sloth-0"
     },
@@ -4697,7 +5925,22 @@
     "species": "ring-tailed lemur",
     "body": "quad",
     "blurb": "A huge stripy tail held high like a flag. Sunbathes in yoga pose.",
-    "origin": "Madagascar",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#96969b",
       "accent": "#faf8f4"
@@ -4744,6 +5987,7 @@
         "icon": "👃"
       }
     ],
+    "habitat": "Madagascar",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -4765,7 +6009,22 @@
     "species": "capybara",
     "body": "quad",
     "blurb": "The chillest friend there is. Wears an orange as a hat.",
-    "origin": "Brazil",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#a07346",
       "accent": "#faf8f4"
@@ -4812,6 +6071,7 @@
         "icon": "🥜"
       }
     ],
+    "habitat": "Brazil",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -4833,7 +6093,22 @@
     "species": "panda cub",
     "body": "quad",
     "blurb": "A roly-poly bamboo-muncher. Falls over on purpose.",
-    "origin": "China",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#faf8f4",
       "accent": "#faf8f4"
@@ -4880,6 +6155,7 @@
         "icon": "🦶"
       }
     ],
+    "habitat": "China",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -4901,7 +6177,22 @@
     "species": "mini piglet",
     "body": "quad",
     "blurb": "Pink, curly-tailed and smarter than your homework.",
-    "origin": "Vietnam",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#fab4b9",
       "accent": "#f08c96"
@@ -4947,6 +6238,7 @@
         "icon": "👃"
       }
     ],
+    "habitat": "Vietnam",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -4968,7 +6260,22 @@
     "species": "lamb",
     "body": "quad",
     "blurb": "A fluffy cloud on four little black legs. Baa!",
-    "origin": "New Zealand",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#faf8f0",
       "accent": "#faf8f4"
@@ -5015,6 +6322,7 @@
         "icon": "🥜"
       }
     ],
+    "habitat": "New Zealand",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -5036,7 +6344,22 @@
     "species": "alpaca",
     "body": "quad",
     "blurb": "A long neck, a fluffy hairdo and a very judgy face.",
-    "origin": "Peru",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#f0e1c8",
       "accent": "#faf8f4"
@@ -5083,6 +6406,7 @@
         "icon": "🥜"
       }
     ],
+    "habitat": "Peru",
     "model": {
       "rig": "opc-quad-0"
     },
@@ -5104,7 +6428,22 @@
     "species": "corn snake",
     "body": "snake",
     "blurb": "Orange and red like candy corn. Slithers after you.",
-    "origin": "USA",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#ffaacd",
       "accent": "#faf8f4"
@@ -5147,6 +6486,7 @@
         "icon": "⚡"
       }
     ],
+    "habitat": "USA",
     "model": {
       "rig": "opc-snake-0"
     },
@@ -5168,7 +6508,22 @@
     "species": "ball python",
     "body": "snake",
     "blurb": "Shy and sweet. Curls into a ball when it gets nervous.",
-    "origin": "Ghana",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#ffaacd",
       "accent": "#faf8f4"
@@ -5211,6 +6566,7 @@
         "icon": "⚡"
       }
     ],
+    "habitat": "Ghana",
     "model": {
       "rig": "opc-snake-0"
     },
@@ -5232,7 +6588,22 @@
     "species": "green tree python",
     "body": "snake",
     "blurb": "Emerald green with white freckles down its back.",
-    "origin": "New Guinea",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#ffaacd",
       "accent": "#faf8f4"
@@ -5275,6 +6646,7 @@
         "icon": "😮"
       }
     ],
+    "habitat": "New Guinea",
     "model": {
       "rig": "opc-snake-0"
     },
@@ -5296,7 +6668,22 @@
     "species": "bearded dragon",
     "body": "lizard",
     "blurb": "A spiky beard and a slow, royal wave.",
-    "origin": "Australia",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#d2aa6e",
       "accent": "#ebd2a0"
@@ -5343,6 +6730,7 @@
         "icon": "〰️"
       }
     ],
+    "habitat": "Australia",
     "model": {
       "rig": "opc-lizard-0"
     },
@@ -5364,7 +6752,22 @@
     "species": "leopard gecko",
     "body": "lizard",
     "blurb": "Spotty, smiley and licks its own eyeballs.",
-    "origin": "Pakistan",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#f5d25a",
       "accent": "#faf0dc"
@@ -5411,6 +6814,7 @@
         "icon": "👅"
       }
     ],
+    "habitat": "Pakistan",
     "model": {
       "rig": "opc-lizard-0"
     },
@@ -5432,7 +6836,22 @@
     "species": "chameleon",
     "body": "lizard",
     "blurb": "Eyes that look two ways and colours that change while you watch.",
-    "origin": "Madagascar",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#50c86e",
       "accent": "#dce682"
@@ -5479,6 +6898,7 @@
         "icon": "☀️"
       }
     ],
+    "habitat": "Madagascar",
     "model": {
       "rig": "opc-lizard-0"
     },
@@ -5500,7 +6920,22 @@
     "species": "green iguana",
     "body": "lizard",
     "blurb": "Spines down its back and a dewlap for showing off.",
-    "origin": "Mexico",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#6eaa50",
       "accent": "#a0c878"
@@ -5547,6 +6982,7 @@
         "icon": "〰️"
       }
     ],
+    "habitat": "Mexico",
     "model": {
       "rig": "opc-lizard-0"
     },
@@ -5568,7 +7004,22 @@
     "species": "galápagos tortoise",
     "body": "turtle",
     "blurb": "A tiny tortoise with a 100-year plan. In no hurry at all.",
-    "origin": "Ecuador",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#645a46",
       "accent": "#96825f"
@@ -5615,6 +7066,7 @@
         "icon": "🥬"
       }
     ],
+    "habitat": "Ecuador",
     "model": {
       "rig": "opc-turtle-0"
     },
@@ -5636,7 +7088,22 @@
     "species": "box turtle",
     "body": "turtle",
     "blurb": "Orange-patterned shell, tucks in for naps.",
-    "origin": "USA",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#463723",
       "accent": "#c8a046"
@@ -5683,6 +7150,7 @@
         "icon": "🦒"
       }
     ],
+    "habitat": "USA",
     "model": {
       "rig": "opc-turtle-0"
     },
@@ -5704,7 +7172,22 @@
     "species": "poison dart frog",
     "body": "frog",
     "blurb": "Electric blue with black spots. Look, don't lick!",
-    "origin": "Costa Rica",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#2878e6",
       "accent": "#1e5abe"
@@ -5747,6 +7230,7 @@
         "icon": "😋"
       }
     ],
+    "habitat": "Costa Rica",
     "model": {
       "rig": "opc-frog-0"
     },
@@ -5768,7 +7252,22 @@
     "species": "scarlet macaw",
     "body": "bird",
     "blurb": "Red, yellow and blue, loud and proud. Flies alongside you.",
-    "origin": "Brazil",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#dc2328",
       "accent": "#e6c828"
@@ -5815,6 +7314,7 @@
         "icon": "🦅"
       }
     ],
+    "habitat": "Brazil",
     "model": {
       "rig": "opc-bird-0"
     },
@@ -5836,7 +7336,22 @@
     "species": "cockatiel",
     "body": "bird",
     "blurb": "Orange cheeks, a crest that pops up and a whistle it learned from you.",
-    "origin": "Australia",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#b4b4b9",
       "accent": "#a0a0aa"
@@ -5883,6 +7398,7 @@
         "icon": "🦅"
       }
     ],
+    "habitat": "Australia",
     "model": {
       "rig": "opc-bird-0"
     },
@@ -5904,7 +7420,22 @@
     "species": "budgie",
     "body": "bird",
     "blurb": "A green chatterbox with a sunny face.",
-    "origin": "Australia",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#6ed246",
       "accent": "#8cd25a"
@@ -5951,6 +7482,7 @@
         "icon": "🦅"
       }
     ],
+    "habitat": "Australia",
     "model": {
       "rig": "opc-bird-0"
     },
@@ -5972,7 +7504,22 @@
     "species": "snowy owl",
     "body": "bird",
     "blurb": "Big golden eyes and silent wings. Turns its head way round.",
-    "origin": "Arctic",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#faf8f4",
       "accent": "#f0eee6"
@@ -6019,6 +7566,7 @@
         "icon": "🦅"
       }
     ],
+    "habitat": "Arctic",
     "model": {
       "rig": "opc-bird-0"
     },
@@ -6040,7 +7588,22 @@
     "species": "kiwi",
     "body": "bird",
     "blurb": "A fuzzy brown egg with a long nose. Can't fly, doesn't care.",
-    "origin": "New Zealand",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#825f41",
       "accent": "#faf8f4"
@@ -6087,6 +7650,7 @@
         "icon": "💨"
       }
     ],
+    "habitat": "New Zealand",
     "model": {
       "rig": "opc-bird-0"
     },
@@ -6108,7 +7672,22 @@
     "species": "duckling",
     "body": "bird",
     "blurb": "A yellow fluffball that waddles exactly where you go.",
-    "origin": "Everywhere",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#ffe146",
       "accent": "#fad23c"
@@ -6155,6 +7734,7 @@
         "icon": "🦅"
       }
     ],
+    "habitat": "Everywhere",
     "model": {
       "rig": "opc-bird-0"
     },
@@ -6176,7 +7756,22 @@
     "species": "penguin chick",
     "body": "bird",
     "blurb": "A tuxedo baby that slides on its belly when you run.",
-    "origin": "Antarctica",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#23232d",
       "accent": "#faf8f4"
@@ -6223,6 +7818,7 @@
         "icon": "💨"
       }
     ],
+    "habitat": "Antarctica",
     "model": {
       "rig": "opc-bird-0"
     },
@@ -6244,7 +7840,22 @@
     "species": "flamingo",
     "body": "bird",
     "blurb": "Pink, leggy and balances on one foot for fun.",
-    "origin": "Chile",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#fa8caa",
       "accent": "#f5789b"
@@ -6291,6 +7902,7 @@
         "icon": "🦅"
       }
     ],
+    "habitat": "Chile",
     "model": {
       "rig": "opc-bird-0"
     },
@@ -6312,7 +7924,22 @@
     "species": "clownfish",
     "body": "fish",
     "blurb": "Orange and white and lives in a bowl on wheels. Just keep swimming.",
-    "origin": "Great Barrier Reef",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#ffaacd",
       "accent": "#faf8f4"
@@ -6355,6 +7982,7 @@
         "icon": "🐠"
       }
     ],
+    "habitat": "Great Barrier Reef",
     "model": {
       "rig": "opc-fish-0"
     },
@@ -6376,7 +8004,22 @@
     "species": "goldfish",
     "body": "fish",
     "blurb": "The classic. Fancy fan tail, three-second memory, endless love.",
-    "origin": "China",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#ffaacd",
       "accent": "#faf8f4"
@@ -6419,6 +8062,7 @@
         "icon": "🐠"
       }
     ],
+    "habitat": "China",
     "model": {
       "rig": "opc-fish-0"
     },
@@ -6440,7 +8084,22 @@
     "species": "betta fish",
     "body": "fish",
     "blurb": "A fish in a ballgown. Flowing fins in blue and magenta.",
-    "origin": "Thailand",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#ffaacd",
       "accent": "#faf8f4"
@@ -6483,6 +8142,7 @@
         "icon": "🐠"
       }
     ],
+    "habitat": "Thailand",
     "model": {
       "rig": "opc-fish-0"
     },
@@ -6504,7 +8164,22 @@
     "species": "pufferfish",
     "body": "fish",
     "blurb": "Puffs up when it's surprised. Very easily surprised.",
-    "origin": "Japan",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#ffaacd",
       "accent": "#faf8f4"
@@ -6547,6 +8222,7 @@
         "icon": "💨"
       }
     ],
+    "habitat": "Japan",
     "model": {
       "rig": "opc-fish-0"
     },
@@ -6568,7 +8244,22 @@
     "species": "axolotl",
     "body": "fish",
     "blurb": "A pink smiling salamander with feathery gills. Forever a baby.",
-    "origin": "Mexico",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#ffaacd",
       "accent": "#faf8f4"
@@ -6611,6 +8302,7 @@
         "icon": "🐠"
       }
     ],
+    "habitat": "Mexico",
     "model": {
       "rig": "opc-fish-0"
     },
@@ -6632,7 +8324,22 @@
     "species": "seahorse",
     "body": "fish",
     "blurb": "Bobs upright and curls its tail around the plant.",
-    "origin": "Mediterranean",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#ffaacd",
       "accent": "#faf8f4"
@@ -6675,6 +8382,7 @@
         "icon": "💨"
       }
     ],
+    "habitat": "Mediterranean",
     "model": {
       "rig": "opc-fish-0"
     },
@@ -6696,7 +8404,22 @@
     "species": "baby octopus",
     "body": "fish",
     "blurb": "Eight arms, three hearts, and it's figured out the lid already.",
-    "origin": "Pacific",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#ffaacd",
       "accent": "#faf8f4"
@@ -6739,6 +8462,7 @@
         "icon": "💨"
       }
     ],
+    "habitat": "Pacific",
     "model": {
       "rig": "opc-fish-0"
     },
@@ -6760,7 +8484,22 @@
     "species": "hermit crab",
     "body": "crab",
     "blurb": "Carries its house on its back and scuttles sideways after you.",
-    "origin": "Caribbean",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#e65a3c",
       "accent": "#faf8f4"
@@ -6803,6 +8542,7 @@
         "icon": "👋"
       }
     ],
+    "habitat": "Caribbean",
     "model": {
       "rig": "opc-crab-0"
     },
@@ -6826,7 +8566,22 @@
     "body": "quad",
     "rarity": "legendary",
     "blurb": "Querb the Aurora Alien: a legendary four-legged visitor who wears the northern lights, glows wherever he walks and can catch a falling star.",
-    "origin": "the Northern Lights",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T01:55:51Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
     "colors": {
       "coat": "#4af7c9",
       "accent": "#5fcfff",
@@ -6868,6 +8623,18 @@
             }
           ],
           "durationMs": 2400,
+          "frames": [
+            {
+              "angles": [0, 28, 0],
+              "atMs": 800,
+              "bone": "Head"
+            },
+            {
+              "angles": [0, 0, 0],
+              "atMs": 2400,
+              "bone": "Head"
+            }
+          ],
           "scope": "self"
         }
       },
@@ -6901,6 +8668,18 @@
             }
           ],
           "durationMs": 2600,
+          "frames": [
+            {
+              "angles": [-65, 0, 0],
+              "atMs": 866,
+              "bone": "ForeUpL"
+            },
+            {
+              "angles": [0, 0, 0],
+              "atMs": 2600,
+              "bone": "ForeUpL"
+            }
+          ],
           "scope": "self"
         }
       },
@@ -6928,6 +8707,18 @@
             }
           ],
           "durationMs": 3000,
+          "frames": [
+            {
+              "angles": [0, 0, 14],
+              "atMs": 1000,
+              "bone": "Hips"
+            },
+            {
+              "angles": [0, 0, 0],
+              "atMs": 3000,
+              "bone": "Hips"
+            }
+          ],
           "scope": "self"
         }
       },
@@ -6961,6 +8752,18 @@
             }
           ],
           "durationMs": 2300,
+          "frames": [
+            {
+              "angles": [0, 0, 42],
+              "atMs": 766,
+              "bone": "Chest"
+            },
+            {
+              "angles": [0, 0, 0],
+              "atMs": 2300,
+              "bone": "Chest"
+            }
+          ],
           "scope": "self"
         }
       },
@@ -6988,6 +8791,18 @@
             }
           ],
           "durationMs": 3200,
+          "frames": [
+            {
+              "angles": [0, 50, 0],
+              "atMs": 1066,
+              "bone": "Tail1"
+            },
+            {
+              "angles": [0, 0, 0],
+              "atMs": 3200,
+              "bone": "Tail1"
+            }
+          ],
           "scope": "self"
         }
       },
@@ -7029,6 +8844,18 @@
             }
           ],
           "durationMs": 7000,
+          "frames": [
+            {
+              "angles": [-35, 25, 0],
+              "atMs": 2333,
+              "bone": "Head"
+            },
+            {
+              "angles": [0, 0, 0],
+              "atMs": 7000,
+              "bone": "Head"
+            }
+          ],
           "scope": "world"
         }
       },
@@ -7064,64 +8891,96 @@
             }
           ],
           "durationMs": 5600,
+          "frames": [
+            {
+              "angles": [20, 0, 0],
+              "atMs": 1866,
+              "bone": "Spine"
+            },
+            {
+              "angles": [0, 0, 0],
+              "atMs": 5600,
+              "bone": "Spine"
+            }
+          ],
           "scope": "area"
         }
       }
     ],
-    "persona": {
-      "afterMove": {
-        "cues": [
-          {
-            "atMs": 0,
-            "color": "coat",
-            "forMs": 850,
-            "kind": "glow"
-          }
-        ],
-        "durationMs": 900,
-        "scope": "self"
+    "habitat": "the Northern Lights",
+    "behaviour": {
+      "carry": {
+        "fallback": "follow",
+        "mode": "hover",
+        "point": "ground"
       },
-      "greet": {
-        "cues": [
-          {
-            "atMs": 0,
-            "color": "coat",
-            "forMs": 900,
-            "kind": "sparkle"
-          },
-          {
-            "atMs": 450,
-            "color": "accent",
-            "forMs": 850,
-            "kind": "light"
+      "reactions": {
+        "afterMove": {
+          "base": "dance",
+          "show": {
+            "cues": [
+              {
+                "atMs": 0,
+                "color": "coat",
+                "forMs": 850,
+                "kind": "glow"
+              }
+            ],
+            "durationMs": 900,
+            "scope": "self"
           }
-        ],
-        "durationMs": 1400,
-        "scope": "self"
-      },
-      "nap": {
-        "cues": [
-          {
-            "atMs": 150,
-            "color": "extra1",
-            "forMs": 2100,
-            "kind": "aura"
+        },
+        "night": {
+          "base": "beg",
+          "show": {
+            "cues": [
+              {
+                "atMs": 350,
+                "color": "extra2",
+                "forMs": 1900,
+                "kind": "sparkle"
+              }
+            ],
+            "durationMs": 2600,
+            "scope": "self"
           }
-        ],
-        "durationMs": 2400,
-        "scope": "self"
-      },
-      "stargaze": {
-        "cues": [
-          {
-            "atMs": 350,
-            "color": "extra2",
-            "forMs": 1900,
-            "kind": "sparkle"
+        },
+        "petNearby": {
+          "base": "wave",
+          "show": {
+            "cues": [
+              {
+                "atMs": 0,
+                "color": "coat",
+                "forMs": 900,
+                "kind": "sparkle"
+              },
+              {
+                "atMs": 450,
+                "color": "accent",
+                "forMs": 850,
+                "kind": "light"
+              }
+            ],
+            "durationMs": 1400,
+            "scope": "self"
           }
-        ],
-        "durationMs": 2600,
-        "scope": "self"
+        },
+        "playerIdle": {
+          "base": "sleep",
+          "show": {
+            "cues": [
+              {
+                "atMs": 150,
+                "color": "extra1",
+                "forMs": 2100,
+                "kind": "aura"
+              }
+            ],
+            "durationMs": 2400,
+            "scope": "self"
+          }
+        }
       }
     },
     "model": {
@@ -7141,6 +9000,179 @@
           "badge": 3232743144201515
         }
       ]
+    },
+    "source": {
+      "creator": "pennyfriends",
+      "game": "Penny & Friends Pet Adventures",
+      "universes": [10775431255, 10774468435]
+    }
+  },
+  {
+    "opc": "0.1",
+    "id": "pennyfriends/penny-backpack",
+    "name": "Penny Backpack",
+    "species": "poodle",
+    "body": "quad",
+    "origin": {
+      "art": {
+        "credit": "Penny & Friends",
+        "license": "Use host-created stand-ins. Separate permission required for original assets."
+      },
+      "createdAt": "2026-11-28T07:29:28Z",
+      "creator": {
+        "id": 7948966365,
+        "kind": "user"
+      },
+      "game": "Penny & Friends Pet Adventures",
+      "home": "https://www.roblox.com/games/79578472307836",
+      "parent": {
+        "id": "pennyfriends/penny",
+        "revision": 1
+      },
+      "place": 79578472307836,
+      "revision": 1,
+      "universe": 10775431255
+    },
+    "colors": {
+      "coat": "#9e5434",
+      "accent": "#ff78aa"
+    },
+    "wear": ["head", "face", "neck", "back", "body", "paws"],
+    "moves": [
+      {
+        "id": "scratch",
+        "kind": "signature",
+        "name": "Ear Scratch",
+        "base": "wave",
+        "icon": "🦶"
+      },
+      {
+        "id": "shakeoff",
+        "kind": "signature",
+        "name": "Shake Off",
+        "base": "rollover",
+        "icon": "💦"
+      },
+      {
+        "id": "playbow",
+        "kind": "common",
+        "name": "Play Bow",
+        "icon": "🙇"
+      },
+      {
+        "id": "rollover",
+        "kind": "common",
+        "name": "Belly Up",
+        "icon": "🙃"
+      },
+      {
+        "id": "dig",
+        "kind": "signature",
+        "name": "Dig",
+        "base": "playbow",
+        "icon": "🕳️"
+      }
+    ],
+    "behaviour": {
+      "carry": {
+        "fallback": "follow",
+        "mode": "backpack",
+        "offset": [0, 0.3, 0.15],
+        "point": "back",
+        "scale": 0.6
+      },
+      "reactions": {
+        "playerEmotes": {
+          "base": "beg",
+          "during": "attached",
+          "show": {
+            "cues": [
+              {
+                "atMs": 160,
+                "color": "coat",
+                "forMs": 400,
+                "kind": "sparkle"
+              }
+            ],
+            "durationMs": 1200,
+            "frames": [
+              {
+                "angles": [-25, 15, 0],
+                "atMs": 350,
+                "bone": "Head"
+              },
+              {
+                "angles": [0, 0, 0],
+                "atMs": 1200,
+                "bone": "Head"
+              }
+            ]
+          }
+        },
+        "playerIdle": {
+          "base": "jump",
+          "during": "follow",
+          "show": {
+            "cues": [
+              {
+                "atMs": 160,
+                "color": "coat",
+                "forMs": 400,
+                "kind": "burst"
+              }
+            ],
+            "durationMs": 1200,
+            "frames": [
+              {
+                "angles": [14, 0, 0],
+                "atMs": 350,
+                "bone": "Hips"
+              },
+              {
+                "angles": [0, 0, 0],
+                "atMs": 1200,
+                "bone": "Hips"
+              }
+            ]
+          }
+        },
+        "playerJumps": {
+          "base": "wave",
+          "during": "attached",
+          "show": {
+            "cues": [
+              {
+                "atMs": 160,
+                "color": "coat",
+                "forMs": 400,
+                "kind": "trail"
+              }
+            ],
+            "durationMs": 1200,
+            "frames": [
+              {
+                "angles": [-55, 0, 0],
+                "atMs": 350,
+                "bone": "ForeUpR"
+              },
+              {
+                "angles": [0, 0, 0],
+                "atMs": 1200,
+                "bone": "ForeUpR"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "model": {
+      "rig": "opc-quad-0"
+    },
+    "acquire": "free",
+    "portable": "cosmetic",
+    "proof": {
+      "kind": "wearable",
+      "assets": [82066034791148]
     },
     "source": {
       "creator": "pennyfriends",

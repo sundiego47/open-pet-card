@@ -1,0 +1,9 @@
+# Governance
+
+Scott Jenkins (@sundiego47) is the initial editor. Anyone can implement, report a problem, propose text or ask to co-edit. The public repository is the source of the specification, schemas, vectors and reader. Catalog generators submit their output by PR like any other contributor.
+
+Open a “Request for comments” in Discussions or a public issue to describe a use case. A normative PR includes proposals/OPC-NNNN-short-title.md with motivation, alternatives, security, privacy, migration, tests and unresolved questions. Use the next free number. Label PRs normative or editorial, plus api and breaking where applicable. Include a CHANGELOG entry for every spec/API change. The minimum normative window is seven calendar days from the complete public proposal and PR. Material normative revisions restart it. Editorial changes have no minimum window. Authors put the opening date and earliest decision in the PR.
+
+Editors record the decision and rationale in the PR after addressing substantive objections. Seek independent implementation feedback before freezing a profile. If consensus fails, record the competing positions and defer or publish the editor's reasoned decision. Anyone can request reconsideration with evidence. A contributor with sustained reviews may be nominated as editor through the same seven-day process.
+
+To list a game, PR its name, home place, universe, issuer slug, contact, public catalog or reader details, proof methods, display level, events, carry modes and actual rollout. Demonstrate control via an official creator page or a challenge posted to a creator-controlled catalog. Editors verify place and owner, check slug collisions and reserve retired names. Listing is descriptive. Each host verifies its own trust bindings. Initial reservation and edition IDs appear in §2. [Versioned specification](spec/0.1/README.md)

@@ -11,10 +11,10 @@ OPC.RARITIES = { "common", "uncommon", "rare", "epic", "legendary" }
 OPC.SLOTS = { "head", "face", "neck", "back", "body", "paws" }
 OPC.ACQUIRE = { "free", "earned", "event", "softCurrency", "robux" }
 OPC.PORTABLE = { "none", "cosmetic" }
-OPC.PROOFS = { "none", "badge", "ugc", "token" }
+OPC.PROOFS = { "none", "badge", "ugc", "token", "wearable" }
 -- top-level fields a v0.1 writer may use (extension data belongs under "x")
 OPC.FIELDS = { "opc", "id", "name", "title", "species", "body", "rarity", "blurb", "origin", "colors", "dyeSlots", "size",
-	"wear", "moves", "persona", "model", "acquire", "portable", "proof", "source", "x" }
+	"wear", "moves", "habitat", "behaviour", "pack", "model", "acquire", "portable", "proof", "source", "x" }
 -- field order when writing a card, so exports diff cleanly
 OPC.ORDER = {
 	card = OPC.FIELDS,
@@ -26,21 +26,6 @@ OPC.ORDER = {
 	badge = { "universe", "badge" },
 	source = { "creator", "game", "universes" },
 }
-
-local ID = "^[a-z0-9][a-z0-9%-]*/[a-z0-9][a-z0-9%-]*$"
-local HEX = "^#%x%x%x%x%x%x$"
-
-local function platformId(v)
-	return type(v) == "number" and v >= 1 and v <= 9007199254740991 and v % 1 == 0
-end
-
-local function has(list: { string }, v: any): boolean
-	return type(v) == "string" and table.find(list, v) ~= nil
-end
-
-local function str(v: any, max: number): boolean
-	return type(v) == "string" and (utf8.len(v) or 0) > 0 and utf8.len(v) <= max
-end
 
 local function isArray(v: any): boolean
 	if type(v) ~= "table" or getmetatable(v) == OPC.object then
@@ -64,247 +49,164 @@ local function isObject(v)
 	return true
 end
 OPC.isArray = isArray
-local proofFields = { none = { "kind" }, badge = { "kind", "badges" }, ugc = { "kind", "assetId" }, token = { "kind", "issuer" } }
-
-OPC.COMMON = { "sit", "beg", "lie", "rollover", "spin", "flip", "playbow", "jump", "speak", "wave", "dance", "sleep" }
-local cueKinds = { "glow", "aura", "trail", "burst", "sparkle", "ribbon", "prop", "light" }
-local events = { "greet", "nap", "stargaze", "afterMove" }
-
-local function integer(v, low, high)
-	return type(v) == "number" and v % 1 == 0 and v >= low and v <= high
+-- This evaluator implements the keywords used by the bundled 2020-12 schema.
+-- Each regex is anchored to the entire string. Translate the few ECMA-only forms.
+local schema = if script then require(script.Parent.schema) else require("./schema")
+local defs = schema["$defs"]
+OPC.COMMON = defs.common.enum
+local function matches(value, pattern)
+	local body = pattern:sub(1, -#"(?![\\s\\S])" - 1) -- strip the final negative lookahead
+	if body:find("coat|accent", 1, true) then
+		return value == "coat" or value == "accent" or value:match("^extra[1-8]$") ~= nil
+	elseif body:find("]*)?", 1, true) then
+		return value:match("^https://[A-Za-z0-9.%-]+$") or value:match("^https://[A-Za-z0-9.%-]+/[A-Za-z0-9._~/%-]*$")
+	end
+	body = body:gsub("(%b[])%{(%d+)%}", function(class, n) return class:rep(tonumber(n)) end)
+	local parts, pos = {}, 1
+	while pos <= #body do
+		local class = body:match("^%b[]", pos)
+		if class then table.insert(parts, class) pos += #class
+		else
+			local ch = body:sub(pos, pos)
+			table.insert(parts, if ch == "-" then "%-" else ch)
+			pos += 1
+		end
+	end
+	return value:match(table.concat(parts) .. "$") ~= nil
 end
 
-local function checkShow(show, colors, bad, keys)
-	if not isObject(show) then bad("show must be an object") return end
-	keys(show, { "durationMs", "scope", "sound", "cues" }, "show")
-	if not integer(show.durationMs, 1, 8000) then bad("durationMs outside 1..8000") return end
-	if show.scope ~= nil and not has({ "self", "area", "world" }, show.scope) then bad("invalid scope") end
-	if show.sound ~= nil and not platformId(show.sound) then bad("invalid sound id") end
-	if not isArray(show.cues) or #show.cues > 8 then bad("expected at most eight cues") return end
+local function validate(rule, value, path)
+	local function fail(message) return path .. " " .. message end
+	if rule == false then return fail("is forbidden") end
+	if rule["$ref"] then return validate(defs[rule["$ref"]:match("([^/]+)$")], value, path) end
+	local kind = rule.type
+	if kind == "object" then
+		if not isObject(value) then return fail("must be an object") end
+	elseif kind == "array" then
+		if not isArray(value) then return fail("must be an array") end
+	elseif kind == "integer" then
+		if type(value) ~= "number" or value % 1 ~= 0 then return fail("must be an integer") end
+	elseif kind and type(value) ~= kind then return fail("must be " .. kind) end
+	if rule.const ~= nil and value ~= rule.const then return fail("unexpected value") end
+	if rule.enum and not table.find(rule.enum, value) then return fail("unknown value") end
+	if rule["not"] and not validate(rule["not"], value, path) then return fail("is reserved") end
+	if rule.oneOf then
+		local count = 0
+		for _, choice in rule.oneOf do
+			if not validate(choice, value, path) then count += 1 end
+		end
+		if count ~= 1 then return fail("does not match a recognized proof shape") end
+	end
+	if type(value) == "string" then
+		local length = utf8.len(value)
+		if not length or length < (rule.minLength or 0) or length > (rule.maxLength or math.huge)
+			or (rule.pattern and not matches(value, rule.pattern)) then return fail("invalid text") end
+	elseif type(value) == "number" then
+		if value ~= value or math.abs(value) == math.huge or value < (rule.minimum or -math.huge)
+			or value > (rule.maximum or math.huge) or (rule.exclusiveMinimum and value <= rule.exclusiveMinimum) then
+			return fail("number outside range")
+		end
+	end
+	if rule.required then
+		for _, key in rule.required do
+			if value[key] == nil then return fail("requires " .. key) end
+		end
+	end
+	if rule.properties or rule.additionalProperties ~= nil then
+		local n = 0
+		for key, child in value do
+			n += 1
+			if rule.propertyNames and validate(rule.propertyNames, key, path) then return fail("invalid member name") end
+			local sub = rule.properties and rule.properties[key]
+			if sub == nil then sub = rule.additionalProperties end
+			if sub ~= nil then
+				local err = validate(sub, child, path .. "." .. key)
+				if err then return err end
+			end
+		end
+		if rule.maxProperties and n > rule.maxProperties then return fail("too many members") end
+	end
+	if rule.items then
+		if #value < (rule.minItems or 0) or #value > (rule.maxItems or math.huge) then return fail("wrong list length") end
+		local seen = {}
+		for index, child in value do
+			local err = validate(rule.items, child, path .. "[" .. index .. "]")
+			if err then return err end
+			if rule.uniqueItems and seen[child] then return fail("duplicate item") end
+			seen[child] = true
+		end
+	end
+	for _, sub in rule.allOf or {} do
+		local err = validate(sub, value, path)
+		if err then return err end
+	end
+	if rule["if"] then
+		local branch = if validate(rule["if"], value, path) then rule["else"] else rule["then"]
+		if branch then return validate(branch, value, path) end
+	end
+	return nil
+end
+
+local points = {
+	follow = {"ground"}, swim = {"ground"}, hover = {"ground"}, backpack = {"back"},
+	shoulder = {"shoulderL","shoulderR"}, perch = {"headTop","shoulderL","shoulderR"}, hand = {"handL","handR"}
+}
+local function dateValid(value)
+	local y,m,d,h,min,sec = value:match("^(%d+)%-(%d+)%-(%d+)T(%d+):(%d+):(%d+)Z$")
+	y,m,d,h,min,sec = tonumber(y),tonumber(m),tonumber(d),tonumber(h),tonumber(min),tonumber(sec)
+	local leap = y%4 == 0 and (y%100 ~= 0 or y%400 == 0)
+	local days = {31, if leap then 29 else 28,31,30,31,30,31,31,30,31,30,31}
+	return y > 0 and days[m] and d >= 1 and d <= days[m] and h < 24 and min < 60 and sec < 60
+end
+
+local function checkShow(show, colors, bad)
+	local previous = {}
+	for _, frame in show.frames or {} do
+		if frame.atMs <= (previous[frame.bone] or -1) or frame.atMs > show.durationMs then bad("frames must advance per bone within show") end
+		previous[frame.bone] = frame.atMs
+	end
 	for _, cue in show.cues do
-		if not isObject(cue) then bad("cue must be an object") continue end
-		keys(cue, { "kind", "color", "atMs", "forMs" }, "cue")
-		if not has(cueKinds, cue.kind) then bad("unknown cue kind") end
-		if not integer(cue.atMs, 0, 7999) or not integer(cue.forMs, 1, 8000)
-			or cue.atMs + cue.forMs > show.durationMs then bad("cue outside timeline") end
-		local palette = if isObject(colors) then colors else {}
-		local key = cue.color
-		local index = if type(key) == "string" then tonumber(key:match("^extra([1-8])$")) else nil
-		if not (((key == "coat" or key == "accent") and palette[key])
-			or (index and isArray(palette.extra) and palette.extra[index])) then bad("cue needs a defined palette color") end
+		if cue.atMs + cue.forMs > show.durationMs then bad("cue exceeds duration") end
+		local index = tonumber(cue.color:match("^extra([1-8])$"))
+		if not (colors[cue.color] or (index and colors.extra and colors.extra[index])) then bad("missing palette color") end
 	end
 end
 
--- every problem with one card, as plain sentences ({} = valid)
-function OPC.check(c: any): { string }
-	local e = {}
-	local function bad(msg: string)
-		table.insert(e, msg)
+function OPC.check(c)
+	local err = validate(schema, c, "card")
+	if err then return { err } end
+	local errors = {}
+	local function bad(msg) table.insert(errors, msg) end
+	local origin = c.origin
+	if c.id:match("^([^/]+)") ~= c.source.creator then bad("namespace mismatch") end
+	if origin.game ~= c.source.game or (c.source.universes and not table.find(c.source.universes, origin.universe)) then bad("origin/source mismatch") end
+	if origin.home ~= "https://www.roblox.com/games/" .. string.format("%.0f", origin.place) then bad("home/place mismatch") end
+	if not dateValid(origin.createdAt) then bad("invalid UTC date") end
+	if origin.parent and origin.parent.id == c.id then bad("self parent") end
+	local hosts = {}
+	for _, override in origin.overrides or {} do
+		if hosts[override.host] then bad("duplicate override host") end
+		hosts[override.host] = true
 	end
-	local function keys(obj, allowed, path)
-		if type(obj) == "table" then
-			for k in obj do
-				if not table.find(allowed, k) then bad(`unknown field {path}.{tostring(k)}`) end
-			end
-		end
+	for _, pair in c.proof.badges or {} do
+		if not table.find(c.source.universes or {origin.universe}, pair.universe) then bad("unknown awarding edition") end
 	end
-	if not isObject(c) then
-		return { "a card must be an object" }
+	local ids = {}
+	for _, move in c.moves or {} do
+		if ids[move.id] then bad("duplicate move id") end
+		ids[move.id] = true
+		if move.show then checkShow(move.show, c.colors, bad) end
 	end
-	if c.opc ~= OPC.VERSION then
-		bad(`opc must be "{OPC.VERSION}" (got {tostring(c.opc)})`)
+	if c.behaviour then
+		local carry = c.behaviour.carry
+		if not table.find(points[carry.mode], carry.point) then bad("incompatible attachment") end
+		for _, reaction in c.behaviour.reactions do checkShow(reaction.show, c.colors, bad) end
 	end
-	if type(c.id) ~= "string" or not string.match(c.id, ID) or #c.id > 80 then
-		bad(`id must be "creator/pet" in lowercase letters, digits and dashes (got {tostring(c.id)})`)
-	end
-	if not str(c.name, 40) then
-		bad("name is required (1-40 characters)")
-	end
-	if c.title ~= nil and not str(c.title, 80) then
-		bad("title must be 1-80 characters")
-	end
-	if not str(c.species, 40) then
-		bad("species is required (1-40 characters)")
-	end
-	if not has(OPC.BODIES, c.body) then
-		bad(`body must be one of {table.concat(OPC.BODIES, ", ")}`)
-	end
-	if c.rarity ~= nil and not has(OPC.RARITIES, c.rarity) then
-		bad(`rarity must be one of {table.concat(OPC.RARITIES, ", ")}`)
-	end
-	if c.blurb ~= nil and (type(c.blurb) ~= "string" or (utf8.len(c.blurb) or math.huge) > 300) then
-		bad("blurb must be text up to 300 characters")
-	end
-	if c.origin ~= nil and not str(c.origin, 60) then
-		bad("origin must be 1-60 characters")
-	end
-	for _, field in { "colors", "size", "model", "source" } do
-		keys(c[field], OPC.ORDER[field], field)
-	end
-	-- colors
-	if type(c.colors) ~= "table" or type(c.colors.coat) ~= "string" or not string.match(c.colors.coat, HEX) then
-		bad('colors.coat is required, as "#rrggbb"')
-	elseif c.colors.accent ~= nil and (type(c.colors.accent) ~= "string" or not string.match(c.colors.accent, HEX)) then
-		bad('colors.accent must be "#rrggbb"')
-	elseif c.colors.extra ~= nil then
-		if not isArray(c.colors.extra) or #c.colors.extra > 8 then
-			bad("colors.extra must be a list of up to 8 colors")
-		else
-			for _, h in c.colors.extra do
-				if type(h) ~= "string" or not string.match(h, HEX) then
-					bad('colors.extra entries must be "#rrggbb"')
-					break
-				end
-			end
-		end
-	end
-	if c.dyeSlots ~= nil then
-		if not isArray(c.dyeSlots) then
-			bad("dyeSlots must be a list")
-		else
-			local seen = {}
-			for _, d in c.dyeSlots do
-				if seen[d] then bad("duplicate dye slot") end
-				seen[d] = true
-				if d ~= "coat" and d ~= "accent" then
-					bad('dyeSlots may only name "coat" or "accent"')
-					break
-				end
-			end
-		end
-	end
-	if c.size ~= nil then
-		if type(c.size) ~= "table" or type(c.size.length) ~= "number" or not (c.size.length > 0 and c.size.length <= 100) then
-			bad("size.length must be a number of studs above 0 and at most 100")
-		elseif c.size.unit ~= nil and c.size.unit ~= "studs" then
-			bad('size.unit must be "studs"')
-		end
-	end
-	-- wear: a set of slots, no repeats
-	if not isArray(c.wear) then
-		bad("wear is required: a list of slots (empty if it wears nothing)")
-	else
-		local seen = {}
-		for _, s in c.wear do
-			if not has(OPC.SLOTS, s) then
-				bad(`wear slot "{tostring(s)}" isn't one of {table.concat(OPC.SLOTS, ", ")}`)
-			elseif seen[s] then
-				bad(`wear slot "{s}" is listed twice`)
-			end
-			seen[s] = true
-		end
-	end
-	-- Signature IDs are scoped to a card. Common IDs have shared meanings.
-	if c.moves ~= nil then
-		if not isArray(c.moves) or #c.moves > 16 then
-			bad("moves must be a list of up to 16")
-		else
-			local seen = {}
-			for _, m in c.moves do
-				if not isObject(m) then bad("move must be an object") continue end
-				keys(m, OPC.ORDER.move, "move")
-				if not str(m.id, 64) or not m.id:match("^[a-z0-9_%-]+$") or seen[m.id] then bad("invalid or repeated move id")
-				else seen[m.id] = true end
-				if not str(m.name, 40) then bad("invalid move name") end
-				if m.kind == "signature" then
-					if has(OPC.COMMON, m.id) or not has(OPC.COMMON, m.base) then bad("signature needs its own id and common base") end
-				elseif m.kind ~= "common" or not has(OPC.COMMON, m.id) or m.base ~= nil then bad("invalid common move") end
-				if m.group ~= nil and not str(m.group, 24) then bad("invalid move group") end
-				if m.order ~= nil and not integer(m.order, 0, 255) then bad("invalid move order") end
-				if m.icon ~= nil and (type(m.icon) ~= "string" or (utf8.len(m.icon) or math.huge) > 16) then bad("invalid icon") end
-				if m.legendary ~= nil and type(m.legendary) ~= "boolean" then bad("invalid legendary flag") end
-				if m.rarity ~= nil and not has(OPC.RARITIES, m.rarity) then bad("invalid move rarity") end
-				if m.show ~= nil then checkShow(m.show, c.colors, bad, keys) end
-			end
-		end
-	end
-	if c.persona ~= nil then
-		if isObject(c.persona) then
-			keys(c.persona, events, "persona")
-			for _, show in c.persona do checkShow(show, c.colors, bad, keys) end
-		else bad("persona must be an object") end
-	end
-	if c.model ~= nil then
-		if type(c.model) ~= "table" or type(c.model.rig) ~= "string" or not string.match(c.model.rig, "^opc%-[a-z]+%-%d+$") then
-			bad('model.rig must name a rig template like "opc-quad-0"')
-		elseif c.model.asset ~= nil and (not platformId(c.model.asset)) then
-			bad("model.asset must be a Roblox asset id (a whole number)")
-		end
-	end
-	-- how you get it, whether it may leave its game, and how another game checks you own it
-	if not has(OPC.ACQUIRE, c.acquire) then
-		bad(`acquire must be one of {table.concat(OPC.ACQUIRE, ", ")}`)
-	end
-	if not has(OPC.PORTABLE, c.portable) then
-		bad(`portable must be one of {table.concat(OPC.PORTABLE, ", ")}`)
-	end
-	-- OPC portability policy: anything bought, directly or with a currency
-	-- that Robux can buy, never leaves its own game
-	if (c.acquire == "robux" or c.acquire == "softCurrency") and c.portable ~= "none" then
-		bad(`a pet bought with {c.acquire} must be portable "none": paid pets never move between games`)
-	end
-	local p = c.proof
-	if type(p) ~= "table" or not has(OPC.PROOFS, p.kind) then
-		bad(`proof.kind must be one of {table.concat(OPC.PROOFS, ", ")}`)
-	else
-		keys(p, proofFields[p.kind], "proof")
-		if p.kind == "badge" then
-			if not isArray(p.badges) or #p.badges == 0 or #p.badges > 8 then
-				bad("a badge proof needs 1–8 { universe, badge } entries")
-			else
-				for i, b in p.badges do
-					keys(b, OPC.ORDER.badge, `proof.badges[{i}]`)
-					if type(b) ~= "table" or not platformId(b.badge) or not platformId(b.universe) then
-						bad(`proof.badges[{i}] needs exact positive universe and badge ids`)
-					elseif type(c.source) ~= "table" or not isArray(c.source.universes) or not table.find(c.source.universes, b.universe) then
-						bad("badge awarding universe must appear in source.universes")
-					end
-				end
-			end
-		elseif p.kind == "ugc" then
-			if not platformId(p.assetId) then
-				bad("a ugc proof needs assetId (a whole number)")
-			end
-		elseif p.kind == "token" then
-			if not str(p.issuer, 256) or not (p.issuer:match("^https://[A-Za-z0-9.%-]+$") or p.issuer:match("^https://[A-Za-z0-9.%-]+/[A-Za-z0-9._~/%-]*$")) then
-				bad("a token proof needs issuer (an https:// address)")
-			end
-		end
-		-- a pet that may travel has to be checkable from another game, unless everyone starts with it
-		if c.portable == "cosmetic" and p.kind == "none" and c.acquire ~= "free" then
-			bad('a portable pet needs a proof (badge, ugc or token) unless every player gets it free')
-		end
-	end
-	local s = c.source
-	if type(s) ~= "table" or not str(s.creator, 40) or not s.creator:match("^[a-z0-9][a-z0-9%-]*$") or not str(s.game, 80) then
-		bad("source needs creator and game")
-	elseif type(c.id) == "string" and string.match(c.id, "^([^/]+)/") ~= s.creator then
-		bad(`the id's prefix must match source.creator ("{s.creator}")`)
-	elseif s.universes ~= nil and (not isArray(s.universes) or #s.universes > 8) then
-		bad("source.universes must be a list of universe ids")
-	end
-	if type(s) == "table" and isArray(s.universes) then
-		local seen = {}
-		for _, id in s.universes do
-			if seen[id] then bad("duplicate source universe") end
-			seen[id] = true
-			if not platformId(id) then bad("invalid source universe id") end
-		end
-	end
-	if isObject(c.x) then
-		for namespace, v in c.x do
-			if #namespace > 40 or not namespace:match("^[a-z0-9][a-z0-9%-]*$") then bad("invalid extension namespace") end
-			if not isObject(v) then bad("x entries must be objects") end
-		end
-	elseif c.x ~= nil then
-		bad('x must be an object keyed by creator, e.g. { "pennyfriends": { ... } }')
-	end
-	for k in c do
-		if type(k) ~= "string" or not table.find(OPC.FIELDS, k) then
-			bad(`unknown field "{tostring(k)}": put your own data under x.<creator>`)
-		end
-	end
-	return e
+	return errors
+end
+
+function OPC.checkPackShape(data)
+	return validate(defs.packDocument, data, "pack")
 end
 
 -- every problem with a whole catalog (the cards, plus ids that collide)
@@ -343,8 +245,8 @@ end
 -- awarding-universe metadata. The lookup closure captures the current player.
 function OPC.canVisitBadge(card, trust, hasBadge): boolean
 	if #OPC.check(card) > 0 or card.portable ~= "cosmetic" or card.proof.kind ~= "badge" then return false end
-	if type(trust) ~= "table" or trust.id ~= card.id or trust.acquire ~= card.acquire
-		or type(trust.badges) ~= "table" or type(hasBadge) ~= "function" then return false end
+	if type(trust) ~= "table" or type(trust.card) ~= "table" or type(hasBadge) ~= "function"
+		or type(trust.badges) ~= "table" or OPC.encode(card) ~= OPC.encode(trust.card) then return false end
 	for _, pair in card.proof.badges do
 		if trust.badges[pair.badge] ~= pair.universe then return false end
 	end
@@ -354,6 +256,27 @@ function OPC.canVisitBadge(card, trust, hasBadge): boolean
 		if owned then return true end
 	end
 	return false
+end
+
+-- The host observes the currently worn accessory on the server and pins Roblox creator metadata.
+function OPC.canWear(card, trust, worn)
+	if #OPC.check(card) > 0 or card.portable ~= "cosmetic" or card.proof.kind ~= "wearable"
+		or type(trust) ~= "table" or type(trust.card) ~= "table" or OPC.encode(card) ~= OPC.encode(trust.card)
+		or type(trust.creators) ~= "table" or type(worn) ~= "table" then return false end
+	for _, asset in card.proof.assets do
+		local owner = trust.creators[asset]
+		if not owner or owner.kind ~= card.origin.creator.kind or owner.id ~= card.origin.creator.id then return false end
+	end
+	for _, asset in card.proof.assets do
+		if worn[asset] == true then return true end
+	end
+	return false
+end
+
+function OPC.playerSubject(player)
+	local ok, user = pcall(function() return player.User end)
+	if ok then return user end
+	return player.UserId
 end
 
 ---------------------------------------------------------------- JSON with stable key order

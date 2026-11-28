@@ -17,17 +17,20 @@
     "creator": "demo",
     "game": "Cat café"
   },
-  "persona": {
-    "pay": {
-      "durationMs": 8000,
-      "cues": [
-        {
-          "kind": "burst",
-          "atMs": 7999,
-          "forMs": 1,
-          "color": "coat"
-        }
-      ]
+  "origin": {
+    "universe": 1,
+    "place": 2,
+    "game": "Cat café",
+    "creator": {
+      "kind": "group",
+      "id": 3
+    },
+    "createdAt": "2024-02-29T12:30:00Z",
+    "revision": 0,
+    "home": "https://www.roblox.com/games/2",
+    "art": {
+      "credit": "Cat café",
+      "license": "CC0-1.0"
     }
   }
 }

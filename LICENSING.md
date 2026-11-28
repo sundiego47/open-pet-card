@@ -1,0 +1,3 @@
+# Licensing
+
+Code, schemas, vectors and sample JSON data are available under the MIT license. The launch text remains available under its original MIT grant. New specification prose, proposals and documentation are licensed under Creative Commons Attribution 4.0 International. Credit “Open Pet Card contributors”, identify changes and include the license link when redistributing the documentation. The card's origin.art terms govern referenced artwork. Neither repository license grants rights to third-party Roblox assets. [MIT](LICENSE) · [CC BY 4.0 legal code](https://creativecommons.org/licenses/by/4.0/legalcode)
