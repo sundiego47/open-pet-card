@@ -1,0 +1,323 @@
+-- Open Pet Card (OPC) v0.1: the rules, in one place. SPEC.md is the prose; this is what tools/check.luau runs.
+-- Plain Luau, no Roblox types: a card is just a JSON-shaped table. Usable from Lune or inside a Roblox game.
+local OPC = {}
+
+OPC.VERSION = "0.1"
+OPC.BODIES = { "quad", "upright", "bird", "snake", "lizard", "turtle", "frog", "fish", "crab", "sloth", "other" }
+OPC.RARITIES = { "common", "uncommon", "rare", "epic", "legendary" }
+OPC.SLOTS = { "head", "face", "neck", "back", "body", "paws" }
+OPC.ACQUIRE = { "free", "earned", "event", "softCurrency", "robux" }
+OPC.PORTABLE = { "none", "cosmetic" }
+OPC.PROOFS = { "none", "badge", "ugc", "token" }
+-- top-level fields a v0.1 writer may use (readers ignore anything else; writers put their own data under "x")
+OPC.FIELDS = { "opc", "id", "name", "title", "species", "body", "rarity", "blurb", "origin", "colors", "dyeSlots", "size",
+	"wear", "moves", "model", "acquire", "portable", "proof", "source", "x" }
+-- field order when writing a card, so exports diff cleanly
+OPC.ORDER = {
+	card = OPC.FIELDS,
+	colors = { "coat", "accent", "extra" },
+	size = { "length", "unit" },
+	move = { "id", "name", "icon", "legendary" },
+	model = { "rig", "asset" },
+	proof = { "kind", "badges", "assetId", "issuer" },
+	badge = { "universe", "badge" },
+	source = { "creator", "game", "universes" },
+}
+
+local ID = "^[a-z0-9][a-z0-9%-]*/[a-z0-9][a-z0-9%-]*$"
+local HEX = "^#%x%x%x%x%x%x$"
+
+local function has(list: { string }, v: any): boolean
+	return type(v) == "string" and table.find(list, v) ~= nil
+end
+
+local function str(v: any, max: number): boolean
+	return type(v) == "string" and #v > 0 and #v <= max
+end
+
+local function isArray(v: any): boolean
+	if type(v) ~= "table" then
+		return false
+	end
+	local n = 0
+	for k in v do
+		if type(k) ~= "number" then
+			return false
+		end
+		n += 1
+	end
+	return n == #v
+end
+
+-- every problem with one card, as plain sentences ({} = valid)
+function OPC.check(c: any): { string }
+	local e = {}
+	local function bad(msg: string)
+		table.insert(e, msg)
+	end
+	if type(c) ~= "table" or isArray(c) then
+		return { "a card must be an object" }
+	end
+	if c.opc ~= OPC.VERSION then
+		bad(`opc must be "{OPC.VERSION}" (got {tostring(c.opc)})`)
+	end
+	if type(c.id) ~= "string" or not string.match(c.id, ID) or #c.id > 80 then
+		bad(`id must be "creator/pet" in lowercase letters, digits and dashes (got {tostring(c.id)})`)
+	end
+	if not str(c.name, 40) then
+		bad("name is required (1-40 characters)")
+	end
+	if c.title ~= nil and not str(c.title, 80) then
+		bad("title must be 1-80 characters")
+	end
+	if not str(c.species, 40) then
+		bad("species is required (1-40 characters)")
+	end
+	if not has(OPC.BODIES, c.body) then
+		bad(`body must be one of {table.concat(OPC.BODIES, ", ")}`)
+	end
+	if c.rarity ~= nil and not has(OPC.RARITIES, c.rarity) then
+		bad(`rarity must be one of {table.concat(OPC.RARITIES, ", ")}`)
+	end
+	if c.blurb ~= nil and (type(c.blurb) ~= "string" or #c.blurb > 300) then
+		bad("blurb must be text up to 300 characters")
+	end
+	if c.origin ~= nil and not str(c.origin, 60) then
+		bad("origin must be 1-60 characters")
+	end
+	-- colors
+	if type(c.colors) ~= "table" or type(c.colors.coat) ~= "string" or not string.match(c.colors.coat, HEX) then
+		bad('colors.coat is required, as "#rrggbb"')
+	elseif c.colors.accent ~= nil and (type(c.colors.accent) ~= "string" or not string.match(c.colors.accent, HEX)) then
+		bad('colors.accent must be "#rrggbb"')
+	elseif c.colors.extra ~= nil then
+		if not isArray(c.colors.extra) or #c.colors.extra > 8 then
+			bad("colors.extra must be a list of up to 8 colors")
+		else
+			for _, h in c.colors.extra do
+				if type(h) ~= "string" or not string.match(h, HEX) then
+					bad('colors.extra entries must be "#rrggbb"')
+					break
+				end
+			end
+		end
+	end
+	if c.dyeSlots ~= nil then
+		if not isArray(c.dyeSlots) then
+			bad("dyeSlots must be a list")
+		else
+			for _, d in c.dyeSlots do
+				if d ~= "coat" and d ~= "accent" then
+					bad('dyeSlots may only name "coat" or "accent"')
+					break
+				end
+			end
+		end
+	end
+	if c.size ~= nil then
+		if type(c.size) ~= "table" or type(c.size.length) ~= "number" or c.size.length <= 0 or c.size.length > 100 then
+			bad("size.length must be a number of studs above 0 and at most 100")
+		elseif c.size.unit ~= nil and c.size.unit ~= "studs" then
+			bad('size.unit must be "studs"')
+		end
+	end
+	-- wear: a set of slots, no repeats
+	if not isArray(c.wear) then
+		bad("wear is required: a list of slots (empty if it wears nothing)")
+	else
+		local seen = {}
+		for _, s in c.wear do
+			if not has(OPC.SLOTS, s) then
+				bad(`wear slot "{tostring(s)}" isn't one of {table.concat(OPC.SLOTS, ", ")}`)
+			elseif seen[s] then
+				bad(`wear slot "{s}" is listed twice`)
+			end
+			seen[s] = true
+		end
+	end
+	-- moves: names only, never code
+	if c.moves ~= nil then
+		if not isArray(c.moves) or #c.moves > 16 then
+			bad("moves must be a list of up to 16")
+		else
+			local seen = {}
+			for i, m in c.moves do
+				if type(m) ~= "table" or type(m.id) ~= "string" or not string.match(m.id, "^[a-z0-9_%-]+$") or not str(m.name, 40) then
+					bad(`moves[{i}] needs an id (lowercase, digits, _ or -) and a name`)
+				elseif seen[m.id] then
+					bad(`move "{m.id}" is listed twice`)
+				else
+					seen[m.id] = true
+					if m.legendary ~= nil and type(m.legendary) ~= "boolean" then
+						bad(`moves[{i}].legendary must be true or false`)
+					end
+				end
+			end
+		end
+	end
+	if c.model ~= nil then
+		if type(c.model) ~= "table" or type(c.model.rig) ~= "string" or not string.match(c.model.rig, "^opc%-[a-z]+%-%d+$") then
+			bad('model.rig must name a rig template like "opc-quad-0"')
+		elseif c.model.asset ~= nil and (type(c.model.asset) ~= "number" or c.model.asset <= 0 or c.model.asset % 1 ~= 0) then
+			bad("model.asset must be a Roblox asset id (a whole number)")
+		end
+	end
+	-- how you get it, whether it may leave its game, and how another game checks you own it
+	if not has(OPC.ACQUIRE, c.acquire) then
+		bad(`acquire must be one of {table.concat(OPC.ACQUIRE, ", ")}`)
+	end
+	if not has(OPC.PORTABLE, c.portable) then
+		bad(`portable must be one of {table.concat(OPC.PORTABLE, ", ")}`)
+	end
+	-- the rule that keeps everyone inside Roblox's paid-item policy: anything bought, directly or with a currency
+	-- that Robux can buy, never leaves its own game
+	if (c.acquire == "robux" or c.acquire == "softCurrency") and c.portable ~= "none" then
+		bad(`a pet bought with {c.acquire} must be portable "none": paid pets never move between games`)
+	end
+	local p = c.proof
+	if type(p) ~= "table" or not has(OPC.PROOFS, p.kind) then
+		bad(`proof.kind must be one of {table.concat(OPC.PROOFS, ", ")}`)
+	else
+		if p.kind == "badge" then
+			if not isArray(p.badges) or #p.badges == 0 then
+				bad("a badge proof needs at least one { universe, badge }")
+			else
+				for i, b in p.badges do
+					if type(b) ~= "table" or type(b.badge) ~= "number" or b.badge <= 0 or b.badge % 1 ~= 0
+						or type(b.universe) ~= "number" or b.universe <= 0 or b.universe % 1 ~= 0 then
+						bad(`proof.badges[{i}] needs whole-number universe and badge ids`)
+					end
+				end
+			end
+		elseif p.kind == "ugc" then
+			if type(p.assetId) ~= "number" or p.assetId <= 0 or p.assetId % 1 ~= 0 then
+				bad("a ugc proof needs assetId (a whole number)")
+			end
+		elseif p.kind == "token" then
+			if type(p.issuer) ~= "string" or not string.match(p.issuer, "^https://") then
+				bad("a token proof needs issuer (an https:// address)")
+			end
+		end
+		-- a pet that may travel has to be checkable from another game, unless everyone starts with it
+		if c.portable == "cosmetic" and p.kind == "none" and c.acquire ~= "free" then
+			bad('a portable pet needs a proof (badge, ugc or token) unless every player gets it free')
+		end
+	end
+	local s = c.source
+	if type(s) ~= "table" or not str(s.creator, 40) or not str(s.game, 80) then
+		bad("source needs creator and game")
+	elseif type(c.id) == "string" and string.match(c.id, "^([^/]+)/") ~= s.creator then
+		bad(`the id's prefix must match source.creator ("{s.creator}")`)
+	elseif s.universes ~= nil and not isArray(s.universes) then
+		bad("source.universes must be a list of universe ids")
+	end
+	if c.x ~= nil and (type(c.x) ~= "table" or isArray(c.x)) then
+		bad('x must be an object keyed by creator, e.g. { "pennyfriends": { ... } }')
+	end
+	for k in c do
+		if type(k) ~= "string" or not table.find(OPC.FIELDS, k) then
+			bad(`unknown field "{tostring(k)}": put your own data under x.<creator>`)
+		end
+	end
+	return e
+end
+
+-- every problem with a whole catalog (the cards, plus ids that collide)
+function OPC.checkAll(cards: { any }): { string }
+	local out, ids = {}, {}
+	for i, c in cards do
+		local label = if type(c) == "table" and type(c.id) == "string" then c.id else `card {i}`
+		for _, msg in OPC.check(c) do
+			table.insert(out, `{label}: {msg}`)
+		end
+		if type(c) == "table" and type(c.id) == "string" then
+			if ids[c.id] then
+				table.insert(out, `{c.id}: id used twice (cards {ids[c.id]} and {i})`)
+			end
+			ids[c.id] = i
+		end
+	end
+	return out
+end
+
+---------------------------------------------------------------- JSON with stable key order
+local function esc(s: string): string
+	s = string.gsub(s, '[%c"\\]', function(ch)
+		local map = { ['"'] = '\\"', ["\\"] = "\\\\", ["\n"] = "\\n", ["\r"] = "\\r", ["\t"] = "\\t" }
+		return map[ch] or string.format("\\u%04x", string.byte(ch))
+	end)
+	return '"' .. s .. '"'
+end
+
+local function num(n: number): string
+	if n % 1 == 0 and math.abs(n) < 2 ^ 53 then
+		return string.format("%d", n)
+	end
+	return (string.gsub(string.format("%.4f", n), "%.?0+$", ""))
+end
+
+-- order: which key list (OPC.ORDER) orders this object's keys; children pick theirs by key name
+local CHILD = { colors = "colors", size = "size", moves = "move", model = "model", proof = "proof", badges = "badge", source = "source" }
+local function encode(v: any, ind: string, order: string?): string
+	local t = type(v)
+	if t == "string" then
+		return esc(v)
+	elseif t == "number" then
+		return num(v)
+	elseif t == "boolean" then
+		return tostring(v)
+	elseif v == nil then
+		return "null"
+	end
+	local inner = ind .. "  "
+	if isArray(v) then
+		if #v == 0 then
+			return "[]"
+		end
+		local simple = true
+		for _, x in v do
+			if type(x) == "table" then
+				simple = false
+			end
+		end
+		local parts = {}
+		for _, x in v do
+			table.insert(parts, encode(x, inner, order))
+		end
+		if simple then
+			return "[" .. table.concat(parts, ", ") .. "]"
+		end
+		return "[\n" .. inner .. table.concat(parts, ",\n" .. inner) .. "\n" .. ind .. "]"
+	end
+	local keys, seen = {}, {}
+	for _, k in (order and OPC.ORDER[order]) or {} do
+		if v[k] ~= nil then
+			table.insert(keys, k)
+			seen[k] = true
+		end
+	end
+	local rest = {}
+	for k in v do
+		if not seen[k] then
+			table.insert(rest, tostring(k))
+		end
+	end
+	table.sort(rest)
+	for _, k in rest do
+		table.insert(keys, k)
+	end
+	local parts = {}
+	for _, k in keys do
+		table.insert(parts, esc(k) .. ": " .. encode(v[k], inner, CHILD[k]))
+	end
+	if #parts == 0 then
+		return "{}"
+	end
+	return "{\n" .. inner .. table.concat(parts, ",\n" .. inner) .. "\n" .. ind .. "}"
+end
+
+function OPC.encode(v: any, order: string?): string
+	return encode(v, "", order)
+end
+
+return OPC

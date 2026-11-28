@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sundiego47/pet-course-climb/docs/pet-format/pet-card.schema.json",
+  "title": "Open Pet Card v0.1",
+  "description": "One pet, described so any Roblox game can read it. Prose: SPEC.md. Reference checker: tools/petformat/check.luau. A reader must ignore fields it doesn't know; this schema is strict for writers.",
+  "type": "object",
+  "required": ["opc", "id", "name", "species", "body", "colors", "wear", "acquire", "portable", "proof", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "opc": { "const": "0.1", "description": "Format version." },
+    "id": {
+      "type": "string", "maxLength": 80,
+      "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$",
+      "description": "creator/pet. Permanent: it is what saves and other games key on. The prefix must equal source.creator."
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "species": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "body": { "enum": ["quad", "upright", "bird", "snake", "lizard", "turtle", "frog", "fish", "crab", "sloth", "other"] },
+    "rarity": { "enum": ["common", "uncommon", "rare", "epic", "legendary"] },
+    "blurb": { "type": "string", "maxLength": 300 },
+    "origin": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "colors": {
+      "type": "object", "required": ["coat"], "additionalProperties": false,
+      "properties": {
+        "coat": { "$ref": "#/$defs/hex" },
+        "accent": { "$ref": "#/$defs/hex" },
+        "extra": { "type": "array", "maxItems": 8, "items": { "$ref": "#/$defs/hex" } }
+      }
+    },
+    "dyeSlots": { "type": "array", "uniqueItems": true, "items": { "enum": ["coat", "accent"] } },
+    "size": {
+      "type": "object", "required": ["length"], "additionalProperties": false,
+      "properties": {
+        "length": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+        "unit": { "const": "studs" }
+      }
+    },
+    "wear": {
+      "type": "array", "uniqueItems": true,
+      "items": { "enum": ["head", "face", "neck", "back", "body", "paws"] }
+    },
+    "moves": {
+      "type": "array", "maxItems": 16,
+      "items": {
+        "type": "object", "required": ["id", "name"], "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "icon": { "type": "string" },
+          "legendary": { "type": "boolean" }
+        }
+      }
+    },
+    "model": {
+      "type": "object", "required": ["rig"], "additionalProperties": false,
+      "properties": {
+        "rig": { "type": "string", "pattern": "^opc-[a-z]+-[0-9]+$" },
+        "asset": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "acquire": { "enum": ["free", "earned", "event", "softCurrency", "robux"] },
+    "portable": { "enum": ["none", "cosmetic"] },
+    "proof": {
+      "oneOf": [
+        { "type": "object", "required": ["kind"], "additionalProperties": false, "properties": { "kind": { "const": "none" } } },
+        {
+          "type": "object", "required": ["kind", "badges"], "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "badge" },
+            "badges": {
+              "type": "array", "minItems": 1,
+              "items": {
+                "type": "object", "required": ["universe", "badge"], "additionalProperties": false,
+                "properties": { "universe": { "type": "integer", "minimum": 1 }, "badge": { "type": "integer", "minimum": 1 } }
+              }
+            }
+          }
+        },
+        {
+          "type": "object", "required": ["kind", "assetId"], "additionalProperties": false,
+          "properties": { "kind": { "const": "ugc" }, "assetId": { "type": "integer", "minimum": 1 } }
+        },
+        {
+          "type": "object", "required": ["kind", "issuer"], "additionalProperties": false,
+          "properties": { "kind": { "const": "token" }, "issuer": { "type": "string", "pattern": "^https://" } }
+        }
+      ]
+    },
+    "source": {
+      "type": "object", "required": ["creator", "game"], "additionalProperties": false,
+      "properties": {
+        "creator": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "game": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "universes": { "type": "array", "items": { "type": "integer", "minimum": 1 } }
+      }
+    },
+    "x": {
+      "type": "object",
+      "description": "Each creator's own data, keyed by creator. Other games ignore it.",
+      "additionalProperties": { "type": "object" }
+    }
+  },
+  "allOf": [
+    {
+      "description": "Paid pets never move between games.",
+      "if": { "properties": { "acquire": { "enum": ["softCurrency", "robux"] } }, "required": ["acquire"] },
+      "then": { "properties": { "portable": { "const": "none" } } }
+    },
+    {
+      "description": "A pet that travels must be checkable from another game, unless every player gets it free.",
+      "if": {
+        "properties": { "portable": { "const": "cosmetic" }, "acquire": { "not": { "const": "free" } } },
+        "required": ["portable", "acquire"]
+      },
+      "then": { "properties": { "proof": { "properties": { "kind": { "not": { "const": "none" } } } } } }
+    }
+  ],
+  "$defs": {
+    "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+  }
+}
