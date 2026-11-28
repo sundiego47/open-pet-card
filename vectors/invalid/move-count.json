@@ -1,0 +1,124 @@
+{
+  "opc": "0.1",
+  "id": "demo/pet",
+  "name": "猫🐈",
+  "species": "cat",
+  "body": "quad",
+  "colors": {
+    "coat": "#ffffff"
+  },
+  "wear": [],
+  "acquire": "free",
+  "portable": "cosmetic",
+  "proof": {
+    "kind": "none"
+  },
+  "source": {
+    "creator": "demo",
+    "game": "Cat café"
+  },
+  "moves": [
+    {
+      "id": "a0",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a1",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a2",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a3",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a4",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a5",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a6",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a7",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a8",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a9",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a10",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a11",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a12",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a13",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a14",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a15",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    },
+    {
+      "id": "a16",
+      "name": "Sit",
+      "kind": "signature",
+      "base": "spin"
+    }
+  ]
+}

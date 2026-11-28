@@ -1,0 +1,39 @@
+{
+  "opc": "0.1",
+  "id": "demo/pet",
+  "name": "猫🐈",
+  "species": "cat",
+  "body": "quad",
+  "colors": {
+    "coat": "#ffffff"
+  },
+  "wear": [],
+  "acquire": "free",
+  "portable": "cosmetic",
+  "proof": {
+    "kind": "none"
+  },
+  "source": {
+    "creator": "demo",
+    "game": "Cat café"
+  },
+  "moves": [
+    {
+      "id": "sit",
+      "name": "Sit",
+      "kind": "common",
+      "show": {
+        "durationMs": 8000,
+        "cues": [
+          {
+            "kind": "burst",
+            "atMs": 7999,
+            "forMs": 1,
+            "color": "coat"
+          }
+        ],
+        "sound": 0
+      }
+    }
+  ]
+}

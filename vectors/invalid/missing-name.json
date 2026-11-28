@@ -1,0 +1,19 @@
+{
+  "opc": "0.1",
+  "id": "demo/pet",
+  "species": "cat",
+  "body": "quad",
+  "colors": {
+    "coat": "#ffffff"
+  },
+  "wear": [],
+  "acquire": "free",
+  "portable": "cosmetic",
+  "proof": {
+    "kind": "none"
+  },
+  "source": {
+    "creator": "demo",
+    "game": "Cat café"
+  }
+}

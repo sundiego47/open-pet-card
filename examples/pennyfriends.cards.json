@@ -13,27 +13,35 @@
     "moves": [
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       },
       {
         "id": "dig",
+        "kind": "signature",
         "name": "Dig",
+        "base": "playbow",
         "icon": "🕳️"
       }
     ],
@@ -49,13 +57,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "key": "penny",
-        "scale": 1.5,
-        "skin": "Penny"
-      }
     }
   },
   {
@@ -72,27 +73,37 @@
     "moves": [
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       },
       {
         "id": "stretch",
+        "kind": "signature",
         "name": "Big Stretch",
+        "base": "lie",
         "icon": "🧘"
       }
     ],
@@ -108,13 +119,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "key": "snowball",
-        "scale": 1.5,
-        "skin": "Snowball"
-      }
     }
   },
   {
@@ -131,27 +135,35 @@
     "moves": [
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       },
       {
         "id": "dig",
+        "kind": "signature",
         "name": "Dig",
+        "base": "playbow",
         "icon": "🕳️"
       }
     ],
@@ -167,12 +179,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "key": "pepper",
-        "skin": "pepper"
-      }
     }
   },
   {
@@ -189,27 +195,37 @@
     "moves": [
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Chicken Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       },
       {
         "id": "stretch",
+        "kind": "signature",
         "name": "Big Stretch",
+        "base": "lie",
         "icon": "🧘"
       }
     ],
@@ -225,12 +241,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "key": "chicken",
-        "skin": "chicken"
-      }
     }
   },
   {
@@ -252,12 +262,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "key": "friend_snowball",
-        "skin": "Snowball"
-      }
     }
   },
   {
@@ -280,26 +284,34 @@
     "moves": [
       {
         "id": "sploot",
+        "kind": "signature",
         "name": "Corgi Sploot",
+        "base": "lie",
         "icon": "🐸"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -316,14 +328,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "corgi",
-        "plan": "quad",
-        "skin": "kit:corgi"
-      }
     }
   },
   {
@@ -346,26 +350,34 @@
     "moves": [
       {
         "id": "howl",
+        "kind": "signature",
         "name": "Shiba Scream",
+        "base": "speak",
         "icon": "📢"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -382,14 +394,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "shiba",
-        "plan": "quad",
-        "skin": "kit:shiba"
-      }
     }
   },
   {
@@ -412,26 +416,34 @@
     "moves": [
       {
         "id": "dig",
+        "kind": "signature",
         "name": "Burrow",
+        "base": "playbow",
         "icon": "🕳️"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -448,14 +460,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "dachshund",
-        "plan": "quad",
-        "skin": "kit:dachshund"
-      }
     }
   },
   {
@@ -478,26 +482,34 @@
     "moves": [
       {
         "id": "shiver",
+        "kind": "signature",
         "name": "Shiver",
+        "base": "dance",
         "icon": "🥶"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -514,14 +526,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "chihuahua",
-        "plan": "quad",
-        "skin": "kit:chihuahua"
-      }
     }
   },
   {
@@ -544,26 +548,34 @@
     "moves": [
       {
         "id": "sneeze",
+        "kind": "signature",
         "name": "Snort Sneeze",
+        "base": "speak",
         "icon": "🤧"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -580,14 +592,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "pug",
-        "plan": "quad",
-        "skin": "kit:pug"
-      }
     }
   },
   {
@@ -610,26 +614,34 @@
     "moves": [
       {
         "id": "sploot",
+        "kind": "signature",
         "name": "Frog Sploot",
+        "base": "lie",
         "icon": "🐸"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -646,14 +658,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "frenchie",
-        "plan": "quad",
-        "skin": "kit:frenchie"
-      }
     }
   },
   {
@@ -676,26 +680,34 @@
     "moves": [
       {
         "id": "howl",
+        "kind": "signature",
         "name": "Husky Howl",
+        "base": "speak",
         "icon": "🐺"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -712,14 +724,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "husky",
-        "plan": "quad",
-        "skin": "kit:husky"
-      }
     }
   },
   {
@@ -742,26 +746,34 @@
     "moves": [
       {
         "id": "zoomies",
+        "kind": "signature",
         "name": "Fire Dog Run",
+        "base": "jump",
         "icon": "🚒"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -778,14 +790,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "dalmatian",
-        "plan": "quad",
-        "skin": "kit:dalmatian"
-      }
     }
   },
   {
@@ -808,26 +812,35 @@
     "moves": [
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Nose to the Trail",
+        "base": "speak",
         "icon": "👃"
       },
       {
         "id": "howl",
+        "kind": "signature",
         "name": "Beagle Bay",
+        "base": "speak",
         "icon": "📢"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       }
@@ -844,14 +857,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "beagle",
-        "plan": "quad",
-        "skin": "kit:beagle"
-      }
     }
   },
   {
@@ -874,27 +879,35 @@
     "moves": [
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Grass Roll",
         "icon": "🌱"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "dig",
+        "kind": "signature",
         "name": "Dig",
+        "base": "playbow",
         "icon": "🕳️"
       }
     ],
@@ -910,14 +923,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "golden",
-        "plan": "quad",
-        "skin": "kit:golden"
-      }
     }
   },
   {
@@ -940,27 +945,35 @@
     "moves": [
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Lab Shake",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       },
       {
         "id": "dig",
+        "kind": "signature",
         "name": "Dig",
+        "base": "playbow",
         "icon": "🕳️"
       }
     ],
@@ -976,14 +989,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "chocolab",
-        "plan": "quad",
-        "skin": "kit:chocolab"
-      }
     }
   },
   {
@@ -1006,26 +1011,34 @@
     "moves": [
       {
         "id": "headtilt",
+        "kind": "signature",
         "name": "Head Tilt",
+        "base": "wave",
         "icon": "❓"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -1042,14 +1055,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "shepherd",
-        "plan": "quad",
-        "skin": "kit:shepherd"
-      }
     }
   },
   {
@@ -1072,26 +1077,34 @@
     "moves": [
       {
         "id": "stalk",
+        "kind": "signature",
         "name": "Herding Crouch",
+        "base": "playbow",
         "icon": "🐑"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -1108,14 +1121,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "bordercollie",
-        "plan": "quad",
-        "skin": "kit:bordercollie"
-      }
     }
   },
   {
@@ -1138,26 +1143,34 @@
     "moves": [
       {
         "id": "tailchase",
+        "kind": "signature",
         "name": "Pom Spin",
+        "base": "spin",
         "icon": "🌀"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -1174,14 +1187,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "pomeranian",
-        "plan": "quad",
-        "skin": "kit:pomeranian"
-      }
     }
   },
   {
@@ -1204,26 +1209,33 @@
     "moves": [
       {
         "id": "beg",
+        "kind": "common",
         "name": "Sit Pretty",
         "icon": "🙏"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -1240,14 +1252,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "yorkie",
-        "plan": "quad",
-        "skin": "kit:yorkie"
-      }
     }
   },
   {
@@ -1270,26 +1274,34 @@
     "moves": [
       {
         "id": "headtilt",
+        "kind": "signature",
         "name": "Head Tilt",
+        "base": "wave",
         "icon": "❓"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -1306,14 +1318,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "cavalier",
-        "plan": "quad",
-        "skin": "kit:cavalier"
-      }
     }
   },
   {
@@ -1336,26 +1340,34 @@
     "moves": [
       {
         "id": "lean",
+        "kind": "signature",
         "name": "Bernese Lean",
+        "base": "beg",
         "icon": "🤗"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -1372,14 +1384,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "bernese",
-        "plan": "quad",
-        "skin": "kit:bernese"
-      }
     }
   },
   {
@@ -1402,26 +1406,34 @@
     "moves": [
       {
         "id": "wiggle",
+        "kind": "signature",
         "name": "Sammy Wiggle",
+        "base": "dance",
         "icon": "😁"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -1438,14 +1450,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "samoyed",
-        "plan": "quad",
-        "skin": "kit:samoyed"
-      }
     }
   },
   {
@@ -1468,26 +1472,34 @@
     "moves": [
       {
         "id": "zoomies",
+        "kind": "signature",
         "name": "Zoomies",
+        "base": "jump",
         "icon": "💨"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -1504,14 +1516,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "bostonterrier",
-        "plan": "quad",
-        "skin": "kit:bostonterrier"
-      }
     }
   },
   {
@@ -1534,27 +1538,35 @@
     "moves": [
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Beard Shake",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       },
       {
         "id": "dig",
+        "kind": "signature",
         "name": "Dig",
+        "base": "playbow",
         "icon": "🕳️"
       }
     ],
@@ -1570,14 +1582,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "schnauzer",
-        "plan": "quad",
-        "skin": "kit:schnauzer"
-      }
     }
   },
   {
@@ -1600,26 +1604,34 @@
     "moves": [
       {
         "id": "sneeze",
+        "kind": "signature",
         "name": "Sneeze",
+        "base": "speak",
         "icon": "🤧"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -1636,14 +1648,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "shihtzu",
-        "plan": "quad",
-        "skin": "kit:shihtzu"
-      }
     }
   },
   {
@@ -1666,26 +1670,34 @@
     "moves": [
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Cat-Style Groom",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -1702,14 +1714,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "akita",
-        "plan": "quad",
-        "skin": "kit:akita"
-      }
     }
   },
   {
@@ -1732,26 +1736,34 @@
     "moves": [
       {
         "id": "sploot",
+        "kind": "signature",
         "name": "Belly Flop",
+        "base": "lie",
         "icon": "🐸"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -1768,14 +1780,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "bulldog",
-        "plan": "quad",
-        "skin": "kit:bulldog"
-      }
     }
   },
   {
@@ -1798,26 +1802,34 @@
     "moves": [
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Roach Nap",
         "icon": "💤"
       },
       {
         "id": "shiver",
+        "kind": "signature",
         "name": "Shiver",
+        "base": "dance",
         "icon": "🥶"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       }
@@ -1834,14 +1846,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "greyhound",
-        "plan": "quad",
-        "skin": "kit:greyhound"
-      }
     }
   },
   {
@@ -1864,26 +1868,34 @@
     "moves": [
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Nose to the Trail",
+        "base": "speak",
         "icon": "👃"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Ear Flap Shake",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Belly Up",
         "icon": "🙃"
       }
@@ -1900,14 +1912,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "basset",
-        "plan": "quad",
-        "skin": "kit:basset"
-      }
     }
   },
   {
@@ -1930,26 +1934,35 @@
     "moves": [
       {
         "id": "stalk",
+        "kind": "signature",
         "name": "Herding Crouch",
+        "base": "playbow",
         "icon": "🐑"
       },
       {
         "id": "wiggle",
+        "kind": "signature",
         "name": "Wiggle Butt",
+        "base": "dance",
         "icon": "😁"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Ear Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "shakeoff",
+        "kind": "signature",
         "name": "Shake Off",
+        "base": "rollover",
         "icon": "💦"
       },
       {
         "id": "playbow",
+        "kind": "common",
         "name": "Play Bow",
         "icon": "🙇"
       }
@@ -1966,14 +1979,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "dogs",
-        "key": "aussie",
-        "plan": "quad",
-        "skin": "kit:aussie"
-      }
     }
   },
   {
@@ -1996,27 +2001,37 @@
     "moves": [
       {
         "id": "meow",
+        "kind": "signature",
         "name": "Chatty Meow",
+        "base": "speak",
         "icon": "🗣️"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -2032,14 +2047,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "siamese",
-        "plan": "quad",
-        "skin": "kit:siamese"
-      }
     }
   },
   {
@@ -2062,27 +2069,37 @@
     "moves": [
       {
         "id": "pawdip",
+        "kind": "signature",
         "name": "Water Paw Dip",
+        "base": "lie",
         "icon": "💧"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -2098,14 +2115,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "mainecoon",
-        "plan": "quad",
-        "skin": "kit:mainecoon"
-      }
     }
   },
   {
@@ -2128,27 +2137,37 @@
     "moves": [
       {
         "id": "loaf",
+        "kind": "signature",
         "name": "Warm Loaf",
+        "base": "sit",
         "icon": "🍞"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -2164,14 +2183,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "sphynx",
-        "plan": "quad",
-        "skin": "kit:sphynx"
-      }
     }
   },
   {
@@ -2194,27 +2205,37 @@
     "moves": [
       {
         "id": "loaf",
+        "kind": "signature",
         "name": "Cat Loaf",
+        "base": "sit",
         "icon": "🍞"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -2230,14 +2251,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "calico",
-        "plan": "quad",
-        "skin": "kit:calico"
-      }
     }
   },
   {
@@ -2260,27 +2273,37 @@
     "moves": [
       {
         "id": "loaf",
+        "kind": "signature",
         "name": "Cat Loaf",
+        "base": "sit",
         "icon": "🍞"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -2296,14 +2319,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "domino",
-        "plan": "quad",
-        "skin": "kit:domino"
-      }
     }
   },
   {
@@ -2326,27 +2341,37 @@
     "moves": [
       {
         "id": "arch",
+        "kind": "signature",
         "name": "Spooky Arch",
+        "base": "playbow",
         "icon": "🎃"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -2362,14 +2387,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "blackcat",
-        "plan": "quad",
-        "skin": "kit:blackcat"
-      }
     }
   },
   {
@@ -2392,27 +2409,37 @@
     "moves": [
       {
         "id": "chatter",
+        "kind": "signature",
         "name": "Chatter at Birds",
+        "base": "speak",
         "icon": "🐦"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -2428,14 +2455,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "tabby",
-        "plan": "quad",
-        "skin": "kit:tabby"
-      }
     }
   },
   {
@@ -2458,27 +2477,36 @@
     "moves": [
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Fluffy Flop",
         "icon": "🙃"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -2494,14 +2522,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "persian",
-        "plan": "quad",
-        "skin": "kit:persian"
-      }
     }
   },
   {
@@ -2524,27 +2544,37 @@
     "moves": [
       {
         "id": "pawdip",
+        "kind": "signature",
         "name": "Water Paw Dip",
+        "base": "lie",
         "icon": "💧"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -2560,14 +2590,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "bengal",
-        "plan": "quad",
-        "skin": "kit:bengal"
-      }
     }
   },
   {
@@ -2590,27 +2612,36 @@
     "moves": [
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Ragdoll Flop",
         "icon": "🙃"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -2626,14 +2657,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "ragdoll",
-        "plan": "quad",
-        "skin": "kit:ragdoll"
-      }
     }
   },
   {
@@ -2656,27 +2679,37 @@
     "moves": [
       {
         "id": "buddha",
+        "kind": "signature",
         "name": "Buddha Sit",
+        "base": "sit",
         "icon": "🧘"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -2692,14 +2725,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "scottishfold",
-        "plan": "quad",
-        "skin": "kit:scottishfold"
-      }
     }
   },
   {
@@ -2722,27 +2747,37 @@
     "moves": [
       {
         "id": "headtilt",
+        "kind": "signature",
         "name": "Curious Tilt",
+        "base": "wave",
         "icon": "❓"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -2758,14 +2793,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "russianblue",
-        "plan": "quad",
-        "skin": "kit:russianblue"
-      }
     }
   },
   {
@@ -2788,27 +2815,37 @@
     "moves": [
       {
         "id": "loaf",
+        "kind": "signature",
         "name": "Cat Loaf",
+        "base": "sit",
         "icon": "🍞"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -2824,14 +2861,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "britishshorthair",
-        "plan": "quad",
-        "skin": "kit:britishshorthair"
-      }
     }
   },
   {
@@ -2854,27 +2883,37 @@
     "moves": [
       {
         "id": "bonk",
+        "kind": "signature",
         "name": "Head Bonk",
+        "base": "speak",
         "icon": "💕"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -2890,14 +2929,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "tuxedo",
-        "plan": "quad",
-        "skin": "kit:tuxedo"
-      }
     }
   },
   {
@@ -2920,27 +2951,36 @@
     "moves": [
       {
         "id": "beg",
+        "kind": "common",
         "name": "Tall Look",
         "icon": "👀"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -2956,14 +2996,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "abyssinian",
-        "plan": "quad",
-        "skin": "kit:abyssinian"
-      }
     }
   },
   {
@@ -2986,27 +3018,37 @@
     "moves": [
       {
         "id": "clawscratch",
+        "kind": "signature",
         "name": "Tree Scratch",
+        "base": "wave",
         "icon": "🌲"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -3022,14 +3064,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "forestcat",
-        "plan": "quad",
-        "skin": "kit:forestcat"
-      }
     }
   },
   {
@@ -3052,27 +3086,36 @@
     "moves": [
       {
         "id": "beg",
+        "kind": "common",
         "name": "Kangaroo Sit",
         "icon": "🦘"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -3088,14 +3131,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "munchkin",
-        "plan": "quad",
-        "skin": "kit:munchkin"
-      }
     }
   },
   {
@@ -3118,27 +3153,37 @@
     "moves": [
       {
         "id": "zoomies",
+        "kind": "signature",
         "name": "Sprint",
+        "base": "jump",
         "icon": "💨"
       },
       {
         "id": "lickpaw",
+        "kind": "signature",
         "name": "Lick Paw",
+        "base": "wave",
         "icon": "👅"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Wash Behind Ear",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Pounce",
+        "base": "jump",
         "icon": "🐾"
       },
       {
         "id": "knead",
+        "kind": "signature",
         "name": "Make Biscuits",
+        "base": "playbow",
         "icon": "🍞"
       }
     ],
@@ -3154,14 +3199,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "cats",
-        "key": "mau",
-        "plan": "quad",
-        "skin": "kit:mau"
-      }
     }
   },
   {
@@ -3184,27 +3221,37 @@
     "moves": [
       {
         "id": "hug",
+        "kind": "signature",
         "name": "Tree Hug",
+        "base": "beg",
         "icon": "🌳"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Koala Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Eucalyptus Munch",
+        "base": "speak",
         "icon": "🌿"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "sentry",
+        "kind": "signature",
         "name": "Stand Tall",
+        "base": "sit",
         "icon": "👀"
       }
     ],
@@ -3220,14 +3267,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "outback",
-        "key": "koala",
-        "plan": "quad",
-        "skin": "kit:koala"
-      }
     }
   },
   {
@@ -3250,27 +3289,37 @@
     "moves": [
       {
         "id": "boxing",
+        "kind": "signature",
         "name": "Roo Boxing",
+        "base": "beg",
         "icon": "🥊"
       },
       {
         "id": "binky",
+        "kind": "signature",
         "name": "Bounce",
+        "base": "jump",
         "icon": "🦘"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       },
       {
         "id": "sentry",
+        "kind": "signature",
         "name": "Stand Tall",
+        "base": "sit",
         "icon": "👀"
       }
     ],
@@ -3286,14 +3335,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "outback",
-        "key": "joey",
-        "plan": "quad",
-        "skin": "kit:joey"
-      }
     }
   },
   {
@@ -3316,27 +3357,37 @@
     "moves": [
       {
         "id": "dig",
+        "kind": "signature",
         "name": "Burrow",
+        "base": "playbow",
         "icon": "🕳️"
       },
       {
         "id": "zoomies",
+        "kind": "signature",
         "name": "Wombat Bulldozer",
+        "base": "jump",
         "icon": "🚜"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       },
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Sniff Around",
+        "base": "speak",
         "icon": "👃"
       }
     ],
@@ -3352,14 +3403,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "outback",
-        "key": "wombat",
-        "plan": "quad",
-        "skin": "kit:wombat"
-      }
     }
   },
   {
@@ -3382,27 +3425,37 @@
     "moves": [
       {
         "id": "sentry",
+        "kind": "signature",
         "name": "Selfie Smile",
+        "base": "sit",
         "icon": "📸"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Leaf Nibble",
+        "base": "speak",
         "icon": "🌿"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "hug",
+        "kind": "signature",
         "name": "Self Hug",
+        "base": "beg",
         "icon": "🤗"
       }
     ],
@@ -3418,14 +3471,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "outback",
-        "key": "quokka",
-        "plan": "quad",
-        "skin": "kit:quokka"
-      }
     }
   },
   {
@@ -3448,27 +3493,37 @@
     "moves": [
       {
         "id": "dabble",
+        "kind": "signature",
         "name": "Bill Dabble",
+        "base": "dance",
         "icon": "🦆"
       },
       {
         "id": "paddle",
+        "kind": "signature",
         "name": "Paddle",
+        "base": "dance",
         "icon": "🏊"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       },
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Sniff Around",
+        "base": "speak",
         "icon": "👃"
       }
     ],
@@ -3484,14 +3539,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "outback",
-        "key": "platypus",
-        "plan": "quad",
-        "skin": "kit:platypus"
-      }
     }
   },
   {
@@ -3514,27 +3561,37 @@
     "moves": [
       {
         "id": "glide",
+        "kind": "signature",
         "name": "Glide",
+        "base": "dance",
         "icon": "🪂"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       },
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Sniff Around",
+        "base": "speak",
         "icon": "👃"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Scratch",
+        "base": "wave",
         "icon": "🦶"
       }
     ],
@@ -3550,14 +3607,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "outback",
-        "key": "sugarglider",
-        "plan": "quad",
-        "skin": "kit:sugarglider"
-      }
     }
   },
   {
@@ -3580,27 +3629,36 @@
     "moves": [
       {
         "id": "binky",
+        "kind": "signature",
         "name": "Binky",
+        "base": "jump",
         "icon": "✨"
       },
       {
         "id": "thump",
+        "kind": "signature",
         "name": "Thump",
+        "base": "dance",
         "icon": "🦶"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Bunny Flop",
         "icon": "🙃"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       }
     ],
@@ -3616,14 +3674,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "critters",
-        "key": "bunny",
-        "plan": "quad",
-        "skin": "kit:bunny"
-      }
     }
   },
   {
@@ -3646,27 +3696,36 @@
     "moves": [
       {
         "id": "binky",
+        "kind": "signature",
         "name": "Binky",
+        "base": "jump",
         "icon": "✨"
       },
       {
         "id": "earwash",
+        "kind": "signature",
         "name": "Ear Wash",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Lop Flop",
         "icon": "🙃"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       }
     ],
@@ -3682,14 +3741,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "critters",
-        "key": "lopbunny",
-        "plan": "quad",
-        "skin": "kit:lopbunny"
-      }
     }
   },
   {
@@ -3712,27 +3763,37 @@
     "moves": [
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Stuff Cheeks",
+        "base": "speak",
         "icon": "🥜"
       },
       {
         "id": "rollball",
+        "kind": "signature",
         "name": "Hamster Ball",
+        "base": "rollover",
         "icon": "⚪"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Sniff Around",
+        "base": "speak",
         "icon": "👃"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Scratch",
+        "base": "wave",
         "icon": "🦶"
       }
     ],
@@ -3748,14 +3809,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "critters",
-        "key": "hamster",
-        "plan": "quad",
-        "skin": "kit:hamster"
-      }
     }
   },
   {
@@ -3778,27 +3831,37 @@
     "moves": [
       {
         "id": "binky",
+        "kind": "signature",
         "name": "Popcorning",
+        "base": "jump",
         "icon": "🍿"
       },
       {
         "id": "meow",
+        "kind": "signature",
         "name": "Wheek!",
+        "base": "speak",
         "icon": "🗣️"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       },
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Sniff Around",
+        "base": "speak",
         "icon": "👃"
       }
     ],
@@ -3814,14 +3877,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "critters",
-        "key": "guineapig",
-        "plan": "quad",
-        "skin": "kit:guineapig"
-      }
     }
   },
   {
@@ -3844,27 +3899,37 @@
     "moves": [
       {
         "id": "dustbath",
+        "kind": "signature",
         "name": "Dust Bath",
+        "base": "dance",
         "icon": "🌫️"
       },
       {
         "id": "binky",
+        "kind": "signature",
         "name": "Wall Hop",
+        "base": "jump",
         "icon": "✨"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       },
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Sniff Around",
+        "base": "speak",
         "icon": "👃"
       }
     ],
@@ -3880,14 +3945,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "critters",
-        "key": "chinchilla",
-        "plan": "quad",
-        "skin": "kit:chinchilla"
-      }
     }
   },
   {
@@ -3910,27 +3967,37 @@
     "moves": [
       {
         "id": "rollball",
+        "kind": "signature",
         "name": "Ball Up",
+        "base": "rollover",
         "icon": "🦔"
       },
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Snuffle",
+        "base": "speak",
         "icon": "👃"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Scratch",
+        "base": "wave",
         "icon": "🦶"
       }
     ],
@@ -3946,14 +4013,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "critters",
-        "key": "hedgehog",
-        "plan": "quad",
-        "skin": "kit:hedgehog"
-      }
     }
   },
   {
@@ -3976,27 +4035,36 @@
     "moves": [
       {
         "id": "binky",
+        "kind": "signature",
         "name": "War Dance",
+        "base": "jump",
         "icon": "🕺"
       },
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Ferret Flop",
         "icon": "🙃"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       },
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Sniff Around",
+        "base": "speak",
         "icon": "👃"
       }
     ],
@@ -4012,14 +4080,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "critters",
-        "key": "ferret",
-        "plan": "quad",
-        "skin": "kit:ferret"
-      }
     }
   },
   {
@@ -4042,27 +4102,37 @@
     "moves": [
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nut Nibble",
+        "base": "speak",
         "icon": "🌰"
       },
       {
         "id": "dig",
+        "kind": "signature",
         "name": "Bury a Nut",
+        "base": "playbow",
         "icon": "🕳️"
       },
       {
         "id": "tailwave",
+        "kind": "signature",
         "name": "Tail Flick",
+        "base": "wave",
         "icon": "〰️"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "sentry",
+        "kind": "signature",
         "name": "Stand Tall",
+        "base": "sit",
         "icon": "👀"
       }
     ],
@@ -4078,14 +4148,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "critters",
-        "key": "squirrel",
-        "plan": "quad",
-        "skin": "kit:squirrel"
-      }
     }
   },
   {
@@ -4108,27 +4170,37 @@
     "moves": [
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Cheek Stuffing",
+        "base": "speak",
         "icon": "🌰"
       },
       {
         "id": "sentry",
+        "kind": "signature",
         "name": "Lookout",
+        "base": "sit",
         "icon": "👀"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Sniff Around",
+        "base": "speak",
         "icon": "👃"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Scratch",
+        "base": "wave",
         "icon": "🦶"
       }
     ],
@@ -4144,14 +4216,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "critters",
-        "key": "chipmunk",
-        "plan": "quad",
-        "skin": "kit:chipmunk"
-      }
     }
   },
   {
@@ -4174,27 +4238,37 @@
     "moves": [
       {
         "id": "dig",
+        "kind": "signature",
         "name": "Badger Dig",
+        "base": "playbow",
         "icon": "🕳️"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Badger Charge",
+        "base": "jump",
         "icon": "💥"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       },
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Sniff Around",
+        "base": "speak",
         "icon": "👃"
       }
     ],
@@ -4210,14 +4284,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "critters",
-        "key": "badger",
-        "plan": "quad",
-        "skin": "kit:badger"
-      }
     }
   },
   {
@@ -4240,27 +4306,37 @@
     "moves": [
       {
         "id": "earswivel",
+        "kind": "signature",
         "name": "Ear Swivel",
+        "base": "wave",
         "icon": "👂"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Snow Dive",
+        "base": "jump",
         "icon": "❄️"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       },
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Sniff Around",
+        "base": "speak",
         "icon": "👃"
       }
     ],
@@ -4276,14 +4352,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "critters",
-        "key": "fennec",
-        "plan": "quad",
-        "skin": "kit:fennec"
-      }
     }
   },
   {
@@ -4306,27 +4374,37 @@
     "moves": [
       {
         "id": "sentry",
+        "kind": "signature",
         "name": "Lookout",
+        "base": "sit",
         "icon": "👀"
       },
       {
         "id": "bask",
+        "kind": "signature",
         "name": "Belly Sunbathe",
+        "base": "sit",
         "icon": "☀️"
       },
       {
         "id": "dig",
+        "kind": "signature",
         "name": "Dig",
+        "base": "playbow",
         "icon": "🕳️"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       }
     ],
@@ -4342,14 +4420,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "critters",
-        "key": "meerkat",
-        "plan": "quad",
-        "skin": "kit:meerkat"
-      }
     }
   },
   {
@@ -4372,27 +4442,37 @@
     "moves": [
       {
         "id": "chestcrack",
+        "kind": "signature",
         "name": "Crack a Nut",
+        "base": "beg",
         "icon": "🌰"
       },
       {
         "id": "juggle",
+        "kind": "signature",
         "name": "Pebble Juggle",
+        "base": "dance",
         "icon": "🥌"
       },
       {
         "id": "floatback",
+        "kind": "signature",
         "name": "Float on Back",
+        "base": "sit",
         "icon": "🌊"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Face Wash",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "rollball",
+        "kind": "signature",
         "name": "Otter Roll",
+        "base": "rollover",
         "icon": "🌀"
       }
     ],
@@ -4408,14 +4488,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "critters",
-        "key": "otter",
-        "plan": "quad",
-        "skin": "kit:otter"
-      }
     }
   },
   {
@@ -4438,27 +4510,37 @@
     "moves": [
       {
         "id": "rollball",
+        "kind": "signature",
         "name": "Ball Up",
+        "base": "rollover",
         "icon": "⚪"
       },
       {
         "id": "jumpscare",
+        "kind": "signature",
         "name": "Startle Jump",
+        "base": "jump",
         "icon": "😱"
       },
       {
         "id": "dig",
+        "kind": "signature",
         "name": "Dig",
+        "base": "playbow",
         "icon": "🕳️"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       }
     ],
@@ -4474,14 +4556,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "critters",
-        "key": "armadillo",
-        "plan": "quad",
-        "skin": "kit:armadillo"
-      }
     }
   },
   {
@@ -4504,27 +4578,37 @@
     "moves": [
       {
         "id": "sentry",
+        "kind": "signature",
         "name": "Surprise Stand",
+        "base": "sit",
         "icon": "🙌"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Bamboo Munch",
+        "base": "speak",
         "icon": "🎋"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Sniff Around",
+        "base": "speak",
         "icon": "👃"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Scratch",
+        "base": "wave",
         "icon": "🦶"
       }
     ],
@@ -4540,14 +4624,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "jungle",
-        "key": "redpanda",
-        "plan": "quad",
-        "skin": "kit:redpanda"
-      }
     }
   },
   {
@@ -4566,27 +4642,37 @@
     "moves": [
       {
         "id": "kickflip",
+        "kind": "signature",
         "name": "Sloth Kickflip",
+        "base": "flip",
         "icon": "🛹"
       },
       {
         "id": "slowwave",
+        "kind": "signature",
         "name": "Slooow Wave",
+        "base": "wave",
         "icon": "👋"
       },
       {
         "id": "yawn",
+        "kind": "signature",
         "name": "Big Yawn",
+        "base": "speak",
         "icon": "😮"
       },
       {
         "id": "slowscratch",
+        "kind": "signature",
         "name": "Slow Scratch",
+        "base": "wave",
         "icon": "🦶"
       },
       {
         "id": "slowspin",
+        "kind": "signature",
         "name": "Slow-Mo Spin",
+        "base": "spin",
         "icon": "🌀"
       }
     ],
@@ -4602,14 +4688,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "jungle",
-        "key": "sloth",
-        "plan": "sloth",
-        "skin": "kit:sloth"
-      }
     }
   },
   {
@@ -4632,27 +4710,37 @@
     "moves": [
       {
         "id": "sentry",
+        "kind": "signature",
         "name": "Sun Salute",
+        "base": "sit",
         "icon": "☀️"
       },
       {
         "id": "tailwave",
+        "kind": "signature",
         "name": "Tail Wave",
+        "base": "wave",
         "icon": "〰️"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       },
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Sniff Around",
+        "base": "speak",
         "icon": "👃"
       }
     ],
@@ -4668,14 +4756,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "jungle",
-        "key": "lemur",
-        "plan": "quad",
-        "skin": "kit:lemur"
-      }
     }
   },
   {
@@ -4698,27 +4778,37 @@
     "moves": [
       {
         "id": "loaf",
+        "kind": "signature",
         "name": "Chill",
+        "base": "sit",
         "icon": "🧘"
       },
       {
         "id": "graze",
+        "kind": "signature",
         "name": "Graze",
+        "base": "lie",
         "icon": "🌱"
       },
       {
         "id": "headspin",
+        "kind": "signature",
         "name": "Capy Chill Spin",
+        "base": "spin",
         "icon": "🌀"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       }
     ],
@@ -4734,14 +4824,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "jungle",
-        "key": "capybara",
-        "plan": "quad",
-        "skin": "kit:capybara"
-      }
     }
   },
   {
@@ -4764,27 +4846,37 @@
     "moves": [
       {
         "id": "rollball",
+        "kind": "signature",
         "name": "Somersault",
+        "base": "rollover",
         "icon": "🌀"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Bamboo Munch",
+        "base": "speak",
         "icon": "🎋"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Sniff Around",
+        "base": "speak",
         "icon": "👃"
       },
       {
         "id": "scratch",
+        "kind": "signature",
         "name": "Scratch",
+        "base": "wave",
         "icon": "🦶"
       }
     ],
@@ -4800,14 +4892,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "jungle",
-        "key": "pandacub",
-        "plan": "quad",
-        "skin": "kit:pandacub"
-      }
     }
   },
   {
@@ -4830,27 +4914,36 @@
     "moves": [
       {
         "id": "rollover",
+        "kind": "common",
         "name": "Mud Roll",
         "icon": "🟤"
       },
       {
         "id": "dig",
+        "kind": "signature",
         "name": "Snout Root",
+        "base": "playbow",
         "icon": "🐽"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       },
       {
         "id": "sniff",
+        "kind": "signature",
         "name": "Sniff Around",
+        "base": "speak",
         "icon": "👃"
       }
     ],
@@ -4866,14 +4959,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "jungle",
-        "key": "piglet",
-        "plan": "quad",
-        "skin": "kit:piglet"
-      }
     }
   },
   {
@@ -4896,27 +4981,37 @@
     "moves": [
       {
         "id": "binky",
+        "kind": "signature",
         "name": "Pronk",
+        "base": "jump",
         "icon": "✨"
       },
       {
         "id": "graze",
+        "kind": "signature",
         "name": "Graze",
+        "base": "lie",
         "icon": "🌱"
       },
       {
         "id": "bonk",
+        "kind": "signature",
         "name": "Headbutt",
+        "base": "speak",
         "icon": "💥"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       }
     ],
@@ -4932,14 +5027,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "jungle",
-        "key": "lamb",
-        "plan": "quad",
-        "skin": "kit:lamb"
-      }
     }
   },
   {
@@ -4962,27 +5049,37 @@
     "moves": [
       {
         "id": "binky",
+        "kind": "signature",
         "name": "Pronk",
+        "base": "jump",
         "icon": "✨"
       },
       {
         "id": "graze",
+        "kind": "signature",
         "name": "Graze",
+        "base": "lie",
         "icon": "🌱"
       },
       {
         "id": "dustbath",
+        "kind": "signature",
         "name": "Dust Roll",
+        "base": "dance",
         "icon": "🌫️"
       },
       {
         "id": "washface",
+        "kind": "signature",
         "name": "Wash Face",
+        "base": "rollover",
         "icon": "🧼"
       },
       {
         "id": "nibble",
+        "kind": "signature",
         "name": "Nibble a Snack",
+        "base": "speak",
         "icon": "🥜"
       }
     ],
@@ -4998,14 +5095,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "jungle",
-        "key": "alpaca",
-        "plan": "quad",
-        "skin": "kit:alpaca"
-      }
     }
   },
   {
@@ -5024,27 +5113,37 @@
     "moves": [
       {
         "id": "charmer",
+        "kind": "signature",
         "name": "Charmer Sway",
+        "base": "dance",
         "icon": "🎶"
       },
       {
         "id": "tongue",
+        "kind": "signature",
         "name": "Taste the Air",
+        "base": "speak",
         "icon": "👅"
       },
       {
         "id": "coil",
+        "kind": "signature",
         "name": "Coil Up",
+        "base": "sit",
         "icon": "🌀"
       },
       {
         "id": "rearup",
+        "kind": "signature",
         "name": "Rear Up",
+        "base": "beg",
         "icon": "⬆️"
       },
       {
         "id": "lunge",
+        "kind": "signature",
         "name": "Quick Lunge",
+        "base": "playbow",
         "icon": "⚡"
       }
     ],
@@ -5060,14 +5159,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "reptiles",
-        "key": "cornsnake",
-        "plan": "snake",
-        "skin": "kit:cornsnake"
-      }
     }
   },
   {
@@ -5086,27 +5177,37 @@
     "moves": [
       {
         "id": "coil",
+        "kind": "signature",
         "name": "Ball Up",
+        "base": "sit",
         "icon": "⚪"
       },
       {
         "id": "charmer",
+        "kind": "signature",
         "name": "Python Sway",
+        "base": "dance",
         "icon": "🎶"
       },
       {
         "id": "tongue",
+        "kind": "signature",
         "name": "Taste the Air",
+        "base": "speak",
         "icon": "👅"
       },
       {
         "id": "rearup",
+        "kind": "signature",
         "name": "Rear Up",
+        "base": "beg",
         "icon": "⬆️"
       },
       {
         "id": "lunge",
+        "kind": "signature",
         "name": "Quick Lunge",
+        "base": "playbow",
         "icon": "⚡"
       }
     ],
@@ -5122,14 +5223,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "reptiles",
-        "key": "ballpython",
-        "plan": "snake",
-        "skin": "kit:ballpython"
-      }
     }
   },
   {
@@ -5148,27 +5241,37 @@
     "moves": [
       {
         "id": "coil",
+        "kind": "signature",
         "name": "Branch Coil",
+        "base": "sit",
         "icon": "🌿"
       },
       {
         "id": "tongue",
+        "kind": "signature",
         "name": "Taste the Air",
+        "base": "speak",
         "icon": "👅"
       },
       {
         "id": "rearup",
+        "kind": "signature",
         "name": "Rear Up",
+        "base": "beg",
         "icon": "⬆️"
       },
       {
         "id": "lunge",
+        "kind": "signature",
         "name": "Quick Lunge",
+        "base": "playbow",
         "icon": "⚡"
       },
       {
         "id": "yawn",
+        "kind": "signature",
         "name": "Big Yawn",
+        "base": "speak",
         "icon": "😮"
       }
     ],
@@ -5184,14 +5287,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "reptiles",
-        "key": "treepython",
-        "plan": "snake",
-        "skin": "kit:treepython"
-      }
     }
   },
   {
@@ -5214,27 +5309,37 @@
     "moves": [
       {
         "id": "armwave",
+        "kind": "signature",
         "name": "Arm Wave",
+        "base": "wave",
         "icon": "👋"
       },
       {
         "id": "pushups",
+        "kind": "signature",
         "name": "Push-Ups",
+        "base": "dance",
         "icon": "💪"
       },
       {
         "id": "headbob",
+        "kind": "signature",
         "name": "Head Bob",
+        "base": "dance",
         "icon": "🎵"
       },
       {
         "id": "bask",
+        "kind": "signature",
         "name": "Sunbathe",
+        "base": "sit",
         "icon": "☀️"
       },
       {
         "id": "tailwave",
+        "kind": "signature",
         "name": "Tail Wave",
+        "base": "wave",
         "icon": "〰️"
       }
     ],
@@ -5250,14 +5355,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "reptiles",
-        "key": "beardie",
-        "plan": "lizard",
-        "skin": "kit:beardie"
-      }
     }
   },
   {
@@ -5280,27 +5377,37 @@
     "moves": [
       {
         "id": "tailwave",
+        "kind": "signature",
         "name": "Tail Wave",
+        "base": "wave",
         "icon": "〰️"
       },
       {
         "id": "pounce",
+        "kind": "signature",
         "name": "Cricket Pounce",
+        "base": "jump",
         "icon": "🦗"
       },
       {
         "id": "headbob",
+        "kind": "signature",
         "name": "Head Bob",
+        "base": "dance",
         "icon": "🎵"
       },
       {
         "id": "bask",
+        "kind": "signature",
         "name": "Sunbathe",
+        "base": "sit",
         "icon": "☀️"
       },
       {
         "id": "tongue",
+        "kind": "signature",
         "name": "Lick the Air",
+        "base": "speak",
         "icon": "👅"
       }
     ],
@@ -5316,14 +5423,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "reptiles",
-        "key": "gecko",
-        "plan": "lizard",
-        "skin": "kit:gecko"
-      }
     }
   },
   {
@@ -5346,27 +5445,37 @@
     "moves": [
       {
         "id": "leafsway",
+        "kind": "signature",
         "name": "Leaf Sway",
+        "base": "dance",
         "icon": "🍃"
       },
       {
         "id": "tongue",
+        "kind": "signature",
         "name": "Tongue Zap",
+        "base": "speak",
         "icon": "👅"
       },
       {
         "id": "pushups",
+        "kind": "signature",
         "name": "Rainbow Push-Ups",
+        "base": "dance",
         "icon": "🌈"
       },
       {
         "id": "headbob",
+        "kind": "signature",
         "name": "Head Bob",
+        "base": "dance",
         "icon": "🎵"
       },
       {
         "id": "bask",
+        "kind": "signature",
         "name": "Sunbathe",
+        "base": "sit",
         "icon": "☀️"
       }
     ],
@@ -5382,14 +5491,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "reptiles",
-        "key": "chameleon",
-        "plan": "lizard",
-        "skin": "kit:chameleon"
-      }
     }
   },
   {
@@ -5412,27 +5513,37 @@
     "moves": [
       {
         "id": "pushups",
+        "kind": "signature",
         "name": "Dominance Bob",
+        "base": "dance",
         "icon": "💪"
       },
       {
         "id": "tailwhip",
+        "kind": "signature",
         "name": "Tail Whip",
+        "base": "dance",
         "icon": "💥"
       },
       {
         "id": "headbob",
+        "kind": "signature",
         "name": "Head Bob",
+        "base": "dance",
         "icon": "🎵"
       },
       {
         "id": "bask",
+        "kind": "signature",
         "name": "Sunbathe",
+        "base": "sit",
         "icon": "☀️"
       },
       {
         "id": "tailwave",
+        "kind": "signature",
         "name": "Tail Wave",
+        "base": "wave",
         "icon": "〰️"
       }
     ],
@@ -5448,14 +5559,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "reptiles",
-        "key": "iguana",
-        "plan": "lizard",
-        "skin": "kit:iguana"
-      }
     }
   },
   {
@@ -5478,27 +5581,37 @@
     "moves": [
       {
         "id": "neckstretch",
+        "kind": "signature",
         "name": "Neck Stretch",
+        "base": "beg",
         "icon": "🦒"
       },
       {
         "id": "shellspin",
+        "kind": "signature",
         "name": "Tortoise Breakdance",
+        "base": "spin",
         "icon": "🕺"
       },
       {
         "id": "tuckin",
+        "kind": "signature",
         "name": "Hide in Shell",
+        "base": "sit",
         "icon": "🐢"
       },
       {
         "id": "paddle",
+        "kind": "signature",
         "name": "Swim Strokes",
+        "base": "dance",
         "icon": "🏊"
       },
       {
         "id": "munch",
+        "kind": "signature",
         "name": "Munch Greens",
+        "base": "speak",
         "icon": "🥬"
       }
     ],
@@ -5514,14 +5627,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "reptiles",
-        "key": "tortoise",
-        "plan": "turtle",
-        "skin": "kit:tortoise"
-      }
     }
   },
   {
@@ -5544,27 +5649,37 @@
     "moves": [
       {
         "id": "tuckin",
+        "kind": "signature",
         "name": "Close the Box",
+        "base": "sit",
         "icon": "📦"
       },
       {
         "id": "shellspin",
+        "kind": "signature",
         "name": "Box Turtle Spin",
+        "base": "spin",
         "icon": "🌀"
       },
       {
         "id": "paddle",
+        "kind": "signature",
         "name": "Swim Strokes",
+        "base": "dance",
         "icon": "🏊"
       },
       {
         "id": "munch",
+        "kind": "signature",
         "name": "Munch Greens",
+        "base": "speak",
         "icon": "🥬"
       },
       {
         "id": "neckstretch",
+        "kind": "signature",
         "name": "Neck Stretch",
+        "base": "beg",
         "icon": "🦒"
       }
     ],
@@ -5580,14 +5695,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "reptiles",
-        "key": "boxturtle",
-        "plan": "turtle",
-        "skin": "kit:boxturtle"
-      }
     }
   },
   {
@@ -5606,27 +5713,37 @@
     "moves": [
       {
         "id": "megaleap",
+        "kind": "signature",
         "name": "Mega Leap",
+        "base": "jump",
         "icon": "🚀"
       },
       {
         "id": "tongue",
+        "kind": "signature",
         "name": "Tongue Zap",
+        "base": "speak",
         "icon": "👅"
       },
       {
         "id": "croak",
+        "kind": "signature",
         "name": "Croak",
+        "base": "speak",
         "icon": "🎶"
       },
       {
         "id": "frogkick",
+        "kind": "signature",
         "name": "Frog Kick",
+        "base": "jump",
         "icon": "🦵"
       },
       {
         "id": "gulp",
+        "kind": "signature",
         "name": "Big Gulp",
+        "base": "speak",
         "icon": "😋"
       }
     ],
@@ -5642,14 +5759,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "reptiles",
-        "key": "dartfrog",
-        "plan": "frog",
-        "skin": "kit:dartfrog"
-      }
     }
   },
   {
@@ -5672,27 +5781,37 @@
     "moves": [
       {
         "id": "footwave",
+        "kind": "signature",
         "name": "Foot Wave",
+        "base": "wave",
         "icon": "👋"
       },
       {
         "id": "headbob",
+        "kind": "signature",
         "name": "Dance",
+        "base": "dance",
         "icon": "🎵"
       },
       {
         "id": "loop",
+        "kind": "signature",
         "name": "Loop-the-Loop",
+        "base": "spin",
         "icon": "🔄"
       },
       {
         "id": "preen",
+        "kind": "signature",
         "name": "Preen",
+        "base": "wave",
         "icon": "🦚"
       },
       {
         "id": "wingstretch",
+        "kind": "signature",
         "name": "Wing Stretch",
+        "base": "wave",
         "icon": "🦅"
       }
     ],
@@ -5708,14 +5827,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aviary",
-        "key": "macaw",
-        "plan": "bird",
-        "skin": "kit:macaw"
-      }
     }
   },
   {
@@ -5738,27 +5849,37 @@
     "moves": [
       {
         "id": "wingheart",
+        "kind": "signature",
         "name": "Heart Wings",
+        "base": "wave",
         "icon": "💗"
       },
       {
         "id": "headbang",
+        "kind": "signature",
         "name": "Crest Headbang",
+        "base": "dance",
         "icon": "🤘"
       },
       {
         "id": "meow",
+        "kind": "signature",
         "name": "Whistle",
+        "base": "speak",
         "icon": "🎶"
       },
       {
         "id": "preen",
+        "kind": "signature",
         "name": "Preen",
+        "base": "wave",
         "icon": "🦚"
       },
       {
         "id": "wingstretch",
+        "kind": "signature",
         "name": "Wing Stretch",
+        "base": "wave",
         "icon": "🦅"
       }
     ],
@@ -5774,14 +5895,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aviary",
-        "key": "cockatiel",
-        "plan": "bird",
-        "skin": "kit:cockatiel"
-      }
     }
   },
   {
@@ -5804,27 +5917,37 @@
     "moves": [
       {
         "id": "meow",
+        "kind": "signature",
         "name": "Chatter",
+        "base": "speak",
         "icon": "🎶"
       },
       {
         "id": "headbob",
+        "kind": "signature",
         "name": "Head Bob",
+        "base": "dance",
         "icon": "🎵"
       },
       {
         "id": "loop",
+        "kind": "signature",
         "name": "Barrel Roll",
+        "base": "spin",
         "icon": "🔄"
       },
       {
         "id": "preen",
+        "kind": "signature",
         "name": "Preen",
+        "base": "wave",
         "icon": "🦚"
       },
       {
         "id": "wingstretch",
+        "kind": "signature",
         "name": "Wing Stretch",
+        "base": "wave",
         "icon": "🦅"
       }
     ],
@@ -5840,14 +5963,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aviary",
-        "key": "budgie",
-        "plan": "bird",
-        "skin": "kit:budgie"
-      }
     }
   },
   {
@@ -5870,27 +5985,37 @@
     "moves": [
       {
         "id": "headspin",
+        "kind": "signature",
         "name": "Head Spin",
+        "base": "spin",
         "icon": "🦉"
       },
       {
         "id": "mantle",
+        "kind": "signature",
         "name": "Wing Mantle",
+        "base": "dance",
         "icon": "🦅"
       },
       {
         "id": "headbob",
+        "kind": "signature",
         "name": "Depth Bob",
+        "base": "dance",
         "icon": "👀"
       },
       {
         "id": "preen",
+        "kind": "signature",
         "name": "Preen",
+        "base": "wave",
         "icon": "🦚"
       },
       {
         "id": "wingstretch",
+        "kind": "signature",
         "name": "Wing Stretch",
+        "base": "wave",
         "icon": "🦅"
       }
     ],
@@ -5906,14 +6031,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aviary",
-        "key": "owl",
-        "plan": "bird",
-        "skin": "kit:owl"
-      }
     }
   },
   {
@@ -5936,27 +6053,37 @@
     "moves": [
       {
         "id": "probe",
+        "kind": "signature",
         "name": "Probe for Worms",
+        "base": "playbow",
         "icon": "🐛"
       },
       {
         "id": "zoomies",
+        "kind": "signature",
         "name": "Kiwi Sprint",
+        "base": "jump",
         "icon": "💨"
       },
       {
         "id": "preen",
+        "kind": "signature",
         "name": "Preen",
+        "base": "wave",
         "icon": "🦚"
       },
       {
         "id": "wingstretch",
+        "kind": "signature",
         "name": "Wing Stretch",
+        "base": "wave",
         "icon": "🦅"
       },
       {
         "id": "ruffle",
+        "kind": "signature",
         "name": "Fluff Up",
+        "base": "wave",
         "icon": "💨"
       }
     ],
@@ -5972,14 +6099,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aviary",
-        "key": "kiwi",
-        "plan": "bird",
-        "skin": "kit:kiwi"
-      }
     }
   },
   {
@@ -6002,27 +6121,37 @@
     "moves": [
       {
         "id": "tipup",
+        "kind": "signature",
         "name": "Dabble",
+        "base": "beg",
         "icon": "🦆"
       },
       {
         "id": "ruffle",
+        "kind": "signature",
         "name": "Tail Waggle",
+        "base": "wave",
         "icon": "💨"
       },
       {
         "id": "binky",
+        "kind": "signature",
         "name": "Puddle Hop",
+        "base": "jump",
         "icon": "💧"
       },
       {
         "id": "preen",
+        "kind": "signature",
         "name": "Preen",
+        "base": "wave",
         "icon": "🦚"
       },
       {
         "id": "wingstretch",
+        "kind": "signature",
         "name": "Wing Stretch",
+        "base": "wave",
         "icon": "🦅"
       }
     ],
@@ -6038,14 +6167,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aviary",
-        "key": "duckling",
-        "plan": "bird",
-        "skin": "kit:duckling"
-      }
     }
   },
   {
@@ -6068,27 +6189,37 @@
     "moves": [
       {
         "id": "bellyslide",
+        "kind": "signature",
         "name": "Belly Slide",
+        "base": "lie",
         "icon": "🛷"
       },
       {
         "id": "display",
+        "kind": "signature",
         "name": "Ecstatic Call",
+        "base": "beg",
         "icon": "📢"
       },
       {
         "id": "preen",
+        "kind": "signature",
         "name": "Preen",
+        "base": "wave",
         "icon": "🦚"
       },
       {
         "id": "wingstretch",
+        "kind": "signature",
         "name": "Wing Stretch",
+        "base": "wave",
         "icon": "🦅"
       },
       {
         "id": "ruffle",
+        "kind": "signature",
         "name": "Fluff Up",
+        "base": "wave",
         "icon": "💨"
       }
     ],
@@ -6104,14 +6235,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aviary",
-        "key": "penguin",
-        "plan": "bird",
-        "skin": "kit:penguin"
-      }
     }
   },
   {
@@ -6134,27 +6257,37 @@
     "moves": [
       {
         "id": "oneleg",
+        "kind": "signature",
         "name": "One-Leg Rest",
+        "base": "sit",
         "icon": "🦩"
       },
       {
         "id": "march",
+        "kind": "signature",
         "name": "Flamingo March",
+        "base": "dance",
         "icon": "🥁"
       },
       {
         "id": "twirl",
+        "kind": "signature",
         "name": "Pirouette",
+        "base": "spin",
         "icon": "💃"
       },
       {
         "id": "preen",
+        "kind": "signature",
         "name": "Preen",
+        "base": "wave",
         "icon": "🦚"
       },
       {
         "id": "wingstretch",
+        "kind": "signature",
         "name": "Wing Stretch",
+        "base": "wave",
         "icon": "🦅"
       }
     ],
@@ -6170,14 +6303,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aviary",
-        "key": "flamingo",
-        "plan": "bird",
-        "skin": "kit:flamingo"
-      }
     }
   },
   {
@@ -6196,27 +6321,37 @@
     "moves": [
       {
         "id": "wiggle",
+        "kind": "signature",
         "name": "Anemone Wiggle",
+        "base": "dance",
         "icon": "🐠"
       },
       {
         "id": "bubble",
+        "kind": "signature",
         "name": "Blow Bubbles",
+        "base": "speak",
         "icon": "💭"
       },
       {
         "id": "glass",
+        "kind": "signature",
         "name": "Hi at the Glass",
+        "base": "dance",
         "icon": "👋"
       },
       {
         "id": "dart",
+        "kind": "signature",
         "name": "Speedy Lap",
+        "base": "jump",
         "icon": "💨"
       },
       {
         "id": "hover",
+        "kind": "signature",
         "name": "Fin Fan",
+        "base": "dance",
         "icon": "🐠"
       }
     ],
@@ -6232,14 +6367,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aquarium",
-        "key": "clownfish",
-        "plan": "bowl",
-        "skin": "kit:clownfish"
-      }
     }
   },
   {
@@ -6258,27 +6385,37 @@
     "moves": [
       {
         "id": "bottompick",
+        "kind": "signature",
         "name": "Gravel Pick",
+        "base": "dance",
         "icon": "🥌"
       },
       {
         "id": "bubble",
+        "kind": "signature",
         "name": "Blow Bubbles",
+        "base": "speak",
         "icon": "💭"
       },
       {
         "id": "glass",
+        "kind": "signature",
         "name": "Hi at the Glass",
+        "base": "dance",
         "icon": "👋"
       },
       {
         "id": "dart",
+        "kind": "signature",
         "name": "Speedy Lap",
+        "base": "jump",
         "icon": "💨"
       },
       {
         "id": "hover",
+        "kind": "signature",
         "name": "Fin Fan",
+        "base": "dance",
         "icon": "🐠"
       }
     ],
@@ -6294,14 +6431,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aquarium",
-        "key": "goldfish",
-        "plan": "bowl",
-        "skin": "kit:goldfish"
-      }
     }
   },
   {
@@ -6320,27 +6449,37 @@
     "moves": [
       {
         "id": "flare",
+        "kind": "signature",
         "name": "Fin Flare",
+        "base": "beg",
         "icon": "🔥"
       },
       {
         "id": "bubble",
+        "kind": "signature",
         "name": "Bubble Nest",
+        "base": "speak",
         "icon": "💭"
       },
       {
         "id": "glass",
+        "kind": "signature",
         "name": "Hi at the Glass",
+        "base": "dance",
         "icon": "👋"
       },
       {
         "id": "dart",
+        "kind": "signature",
         "name": "Speedy Lap",
+        "base": "jump",
         "icon": "💨"
       },
       {
         "id": "hover",
+        "kind": "signature",
         "name": "Fin Fan",
+        "base": "dance",
         "icon": "🐠"
       }
     ],
@@ -6356,14 +6495,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aquarium",
-        "key": "betta",
-        "plan": "bowl",
-        "skin": "kit:betta"
-      }
     }
   },
   {
@@ -6382,27 +6513,37 @@
     "moves": [
       {
         "id": "hover",
+        "kind": "signature",
         "name": "Helicopter Hover",
+        "base": "dance",
         "icon": "🚁"
       },
       {
         "id": "fishjump",
+        "kind": "signature",
         "name": "Puffer Pop",
+        "base": "jump",
         "icon": "🐡"
       },
       {
         "id": "bubble",
+        "kind": "signature",
         "name": "Blow Bubbles",
+        "base": "speak",
         "icon": "💭"
       },
       {
         "id": "glass",
+        "kind": "signature",
         "name": "Hi at the Glass",
+        "base": "dance",
         "icon": "👋"
       },
       {
         "id": "dart",
+        "kind": "signature",
         "name": "Speedy Lap",
+        "base": "jump",
         "icon": "💨"
       }
     ],
@@ -6418,14 +6559,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aquarium",
-        "key": "puffer",
-        "plan": "bowl",
-        "skin": "kit:puffer"
-      }
     }
   },
   {
@@ -6444,27 +6577,37 @@
     "moves": [
       {
         "id": "bottomwalk",
+        "kind": "signature",
         "name": "Bottom Walk",
+        "base": "dance",
         "icon": "🦎"
       },
       {
         "id": "glass",
+        "kind": "signature",
         "name": "Smile at the Glass",
+        "base": "dance",
         "icon": "😊"
       },
       {
         "id": "bubble",
+        "kind": "signature",
         "name": "Blow Bubbles",
+        "base": "speak",
         "icon": "💭"
       },
       {
         "id": "dart",
+        "kind": "signature",
         "name": "Speedy Lap",
+        "base": "jump",
         "icon": "💨"
       },
       {
         "id": "hover",
+        "kind": "signature",
         "name": "Fin Fan",
+        "base": "dance",
         "icon": "🐠"
       }
     ],
@@ -6480,14 +6623,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aquarium",
-        "key": "axolotl",
-        "plan": "bowl",
-        "skin": "kit:axolotl"
-      }
     }
   },
   {
@@ -6506,27 +6641,37 @@
     "moves": [
       {
         "id": "anchorsway",
+        "kind": "signature",
         "name": "Tail Anchor Sway",
+        "base": "sit",
         "icon": "🌊"
       },
       {
         "id": "fishjump",
+        "kind": "signature",
         "name": "Seahorse Spiral",
+        "base": "jump",
         "icon": "🌀"
       },
       {
         "id": "bubble",
+        "kind": "signature",
         "name": "Blow Bubbles",
+        "base": "speak",
         "icon": "💭"
       },
       {
         "id": "glass",
+        "kind": "signature",
         "name": "Hi at the Glass",
+        "base": "dance",
         "icon": "👋"
       },
       {
         "id": "dart",
+        "kind": "signature",
         "name": "Speedy Lap",
+        "base": "jump",
         "icon": "💨"
       }
     ],
@@ -6542,14 +6687,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aquarium",
-        "key": "seahorse",
-        "plan": "bowl",
-        "skin": "kit:seahorse"
-      }
     }
   },
   {
@@ -6568,27 +6705,37 @@
     "moves": [
       {
         "id": "jet",
+        "kind": "signature",
         "name": "Jet Away",
+        "base": "jump",
         "icon": "💨"
       },
       {
         "id": "fishjump",
+        "kind": "signature",
         "name": "Octopus Cartwheel",
+        "base": "jump",
         "icon": "🤸"
       },
       {
         "id": "bubble",
+        "kind": "signature",
         "name": "Blow Bubbles",
+        "base": "speak",
         "icon": "💭"
       },
       {
         "id": "glass",
+        "kind": "signature",
         "name": "Hi at the Glass",
+        "base": "dance",
         "icon": "👋"
       },
       {
         "id": "dart",
+        "kind": "signature",
         "name": "Speedy Lap",
+        "base": "jump",
         "icon": "💨"
       }
     ],
@@ -6604,14 +6751,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aquarium",
-        "key": "octopus",
-        "plan": "bowl",
-        "skin": "kit:octopus"
-      }
     }
   },
   {
@@ -6630,27 +6769,37 @@
     "moves": [
       {
         "id": "peek",
+        "kind": "signature",
         "name": "Shell Hide",
+        "base": "beg",
         "icon": "🐚"
       },
       {
         "id": "crabdance",
+        "kind": "signature",
         "name": "Crab Shuffle",
+        "base": "dance",
         "icon": "🦀"
       },
       {
         "id": "snip",
+        "kind": "signature",
         "name": "Claw Snip",
+        "base": "speak",
         "icon": "✂️"
       },
       {
         "id": "digin",
+        "kind": "signature",
         "name": "Dig In",
+        "base": "playbow",
         "icon": "🏖️"
       },
       {
         "id": "clawwave",
+        "kind": "signature",
         "name": "Claw Wave",
+        "base": "wave",
         "icon": "👋"
       }
     ],
@@ -6666,14 +6815,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "aquarium",
-        "key": "hermitcrab",
-        "plan": "crab",
-        "skin": "kit:hermitcrab"
-      }
     }
   },
   {
@@ -6699,42 +6840,290 @@
     "moves": [
       {
         "id": "dialhome",
+        "kind": "signature",
         "name": "Dial Home",
-        "icon": "📡"
+        "base": "speak",
+        "icon": "📡",
+        "group": "Signature",
+        "order": 1,
+        "show": {
+          "cues": [
+            {
+              "atMs": 0,
+              "color": "coat",
+              "forMs": 900,
+              "kind": "glow"
+            },
+            {
+              "atMs": 550,
+              "color": "accent",
+              "forMs": 450,
+              "kind": "burst"
+            },
+            {
+              "atMs": 1500,
+              "color": "extra1",
+              "forMs": 700,
+              "kind": "light"
+            }
+          ],
+          "durationMs": 2400,
+          "scope": "self"
+        }
       },
       {
         "id": "starcatch",
+        "kind": "signature",
         "name": "Star Catch",
-        "icon": "🌟"
+        "base": "jump",
+        "icon": "🌟",
+        "group": "Signature",
+        "order": 2,
+        "show": {
+          "cues": [
+            {
+              "atMs": 50,
+              "color": "accent",
+              "forMs": 750,
+              "kind": "sparkle"
+            },
+            {
+              "atMs": 650,
+              "color": "extra2",
+              "forMs": 1400,
+              "kind": "prop"
+            },
+            {
+              "atMs": 2050,
+              "color": "coat",
+              "forMs": 450,
+              "kind": "burst"
+            }
+          ],
+          "durationMs": 2600,
+          "scope": "self"
+        }
       },
       {
         "id": "moonwalk",
+        "kind": "signature",
         "name": "Moonwalk",
-        "icon": "🌙"
+        "base": "dance",
+        "icon": "🌙",
+        "group": "Signature",
+        "order": 3,
+        "show": {
+          "cues": [
+            {
+              "atMs": 0,
+              "color": "extra1",
+              "forMs": 2500,
+              "kind": "trail"
+            },
+            {
+              "atMs": 900,
+              "color": "coat",
+              "forMs": 1450,
+              "kind": "glow"
+            }
+          ],
+          "durationMs": 3000,
+          "scope": "self"
+        }
       },
       {
         "id": "gravityglitch",
+        "kind": "signature",
         "name": "Gravity Glitch",
-        "icon": "🪐"
+        "base": "flip",
+        "icon": "🪐",
+        "group": "Signature",
+        "order": 4,
+        "show": {
+          "cues": [
+            {
+              "atMs": 100,
+              "color": "extra1",
+              "forMs": 1200,
+              "kind": "light"
+            },
+            {
+              "atMs": 650,
+              "color": "accent",
+              "forMs": 1250,
+              "kind": "ribbon"
+            },
+            {
+              "atMs": 1850,
+              "color": "extra2",
+              "forMs": 350,
+              "kind": "burst"
+            }
+          ],
+          "durationMs": 2300,
+          "scope": "self"
+        }
       },
       {
         "id": "ribbonwrap",
+        "kind": "signature",
         "name": "Ribbon Wrap",
-        "icon": "🧣"
+        "base": "spin",
+        "icon": "🧣",
+        "group": "Signature",
+        "order": 5,
+        "show": {
+          "cues": [
+            {
+              "atMs": 0,
+              "color": "extra2",
+              "forMs": 2800,
+              "kind": "ribbon"
+            },
+            {
+              "atMs": 600,
+              "color": "coat",
+              "forMs": 2300,
+              "kind": "aura"
+            }
+          ],
+          "durationMs": 3200,
+          "scope": "self"
+        }
       },
       {
         "id": "skypaint",
+        "kind": "signature",
         "name": "Paint the Sky",
+        "base": "beg",
         "icon": "🌌",
-        "legendary": true
+        "group": "Signature",
+        "order": 6,
+        "rarity": "legendary",
+        "legendary": true,
+        "show": {
+          "cues": [
+            {
+              "atMs": 0,
+              "color": "coat",
+              "forMs": 1400,
+              "kind": "glow"
+            },
+            {
+              "atMs": 900,
+              "color": "accent",
+              "forMs": 5000,
+              "kind": "ribbon"
+            },
+            {
+              "atMs": 1400,
+              "color": "extra1",
+              "forMs": 4800,
+              "kind": "ribbon"
+            },
+            {
+              "atMs": 5100,
+              "color": "extra2",
+              "forMs": 1700,
+              "kind": "sparkle"
+            }
+          ],
+          "durationMs": 7000,
+          "scope": "world"
+        }
       },
       {
         "id": "cometride",
+        "kind": "signature",
         "name": "Comet Ride",
+        "base": "jump",
         "icon": "☄️",
-        "legendary": true
+        "group": "Signature",
+        "order": 7,
+        "rarity": "legendary",
+        "legendary": true,
+        "show": {
+          "cues": [
+            {
+              "atMs": 0,
+              "color": "accent",
+              "forMs": 4800,
+              "kind": "prop"
+            },
+            {
+              "atMs": 400,
+              "color": "extra1",
+              "forMs": 4500,
+              "kind": "trail"
+            },
+            {
+              "atMs": 4550,
+              "color": "coat",
+              "forMs": 850,
+              "kind": "burst"
+            }
+          ],
+          "durationMs": 5600,
+          "scope": "area"
+        }
       }
     ],
+    "persona": {
+      "afterMove": {
+        "cues": [
+          {
+            "atMs": 0,
+            "color": "coat",
+            "forMs": 850,
+            "kind": "glow"
+          }
+        ],
+        "durationMs": 900,
+        "scope": "self"
+      },
+      "greet": {
+        "cues": [
+          {
+            "atMs": 0,
+            "color": "coat",
+            "forMs": 900,
+            "kind": "sparkle"
+          },
+          {
+            "atMs": 450,
+            "color": "accent",
+            "forMs": 850,
+            "kind": "light"
+          }
+        ],
+        "durationMs": 1400,
+        "scope": "self"
+      },
+      "nap": {
+        "cues": [
+          {
+            "atMs": 150,
+            "color": "extra1",
+            "forMs": 2100,
+            "kind": "aura"
+          }
+        ],
+        "durationMs": 2400,
+        "scope": "self"
+      },
+      "stargaze": {
+        "cues": [
+          {
+            "atMs": 350,
+            "color": "extra2",
+            "forMs": 1900,
+            "kind": "sparkle"
+          }
+        ],
+        "durationMs": 2600,
+        "scope": "self"
+      }
+    },
     "model": {
       "rig": "opc-quad-0"
     },
@@ -6757,14 +7146,6 @@
       "creator": "pennyfriends",
       "game": "Penny & Friends Pet Adventures",
       "universes": [10775431255, 10774468435]
-    },
-    "x": {
-      "pennyfriends": {
-        "habitat": "event",
-        "key": "auroraalien",
-        "plan": "aurora",
-        "skin": "kit:auroraalien"
-      }
     }
   }
 ]

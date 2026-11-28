@@ -1,122 +1,563 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/sundiego47/open-pet-card/schema/pet-card.schema.json",
+  "$id": "https://raw.githubusercontent.com/sundiego47/open-pet-card/main/spec/0.1/pet-card.schema.json",
   "title": "Open Pet Card v0.1",
-  "description": "One pet, described so any Roblox game can read it. Prose: SPEC.md. Reference checker: tools/check.luau. A reader must ignore fields it doesn't know; this schema is strict for writers.",
+  "description": "Structural rules for cards. Apply the semantic and wire checks in the versioned specification as well.",
   "type": "object",
-  "required": ["opc", "id", "name", "species", "body", "colors", "wear", "acquire", "portable", "proof", "source"],
+  "required": [
+    "opc",
+    "id",
+    "name",
+    "species",
+    "body",
+    "colors",
+    "wear",
+    "acquire",
+    "portable",
+    "proof",
+    "source"
+  ],
   "additionalProperties": false,
   "properties": {
-    "opc": { "const": "0.1", "description": "Format version." },
+    "opc": {
+      "const": "0.1",
+      "description": "Format version."
+    },
     "id": {
-      "type": "string", "maxLength": 80,
-      "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$",
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*(?![\\s\\S])",
       "description": "creator/pet. Permanent: it is what saves and other games key on. The prefix must equal source.creator."
     },
-    "name": { "type": "string", "minLength": 1, "maxLength": 40 },
-    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
-    "species": { "type": "string", "minLength": 1, "maxLength": 40 },
-    "body": { "enum": ["quad", "upright", "bird", "snake", "lizard", "turtle", "frog", "fish", "crab", "sloth", "other"] },
-    "rarity": { "enum": ["common", "uncommon", "rare", "epic", "legendary"] },
-    "blurb": { "type": "string", "maxLength": 300 },
-    "origin": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "species": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "body": {
+      "enum": [
+        "quad",
+        "upright",
+        "bird",
+        "snake",
+        "lizard",
+        "turtle",
+        "frog",
+        "fish",
+        "crab",
+        "sloth",
+        "other"
+      ]
+    },
+    "rarity": {
+      "enum": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ]
+    },
+    "blurb": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "origin": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
     "colors": {
-      "type": "object", "required": ["coat"], "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "coat"
+      ],
+      "additionalProperties": false,
       "properties": {
-        "coat": { "$ref": "#/$defs/hex" },
-        "accent": { "$ref": "#/$defs/hex" },
-        "extra": { "type": "array", "maxItems": 8, "items": { "$ref": "#/$defs/hex" } }
+        "coat": {
+          "$ref": "#/$defs/hex"
+        },
+        "accent": {
+          "$ref": "#/$defs/hex"
+        },
+        "extra": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/hex"
+          }
+        }
       }
     },
-    "dyeSlots": { "type": "array", "uniqueItems": true, "items": { "enum": ["coat", "accent"] } },
+    "dyeSlots": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "coat",
+          "accent"
+        ]
+      }
+    },
     "size": {
-      "type": "object", "required": ["length"], "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "length"
+      ],
+      "additionalProperties": false,
       "properties": {
-        "length": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
-        "unit": { "const": "studs" }
+        "length": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "unit": {
+          "const": "studs"
+        }
       }
     },
     "wear": {
-      "type": "array", "uniqueItems": true,
-      "items": { "enum": ["head", "face", "neck", "back", "body", "paws"] }
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "head",
+          "face",
+          "neck",
+          "back",
+          "body",
+          "paws"
+        ]
+      }
     },
     "moves": {
-      "type": "array", "maxItems": 16,
+      "type": "array",
+      "maxItems": 16,
       "items": {
-        "type": "object", "required": ["id", "name"], "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind"
+        ],
+        "additionalProperties": false,
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
-          "name": { "type": "string", "minLength": 1, "maxLength": 40 },
-          "icon": { "type": "string" },
-          "legendary": { "type": "boolean" }
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+(?![\\s\\S])",
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "icon": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "legendary": {
+            "type": "boolean"
+          },
+          "kind": {
+            "enum": [
+              "common",
+              "signature"
+            ]
+          },
+          "base": {
+            "$ref": "#/$defs/common"
+          },
+          "show": {
+            "$ref": "#/$defs/show"
+          },
+          "group": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "rarity": {
+            "enum": [
+              "common",
+              "uncommon",
+              "rare",
+              "epic",
+              "legendary"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "common"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/common"
+            },
+            "base": false
+          }
+        },
+        "else": {
+          "required": [
+            "base"
+          ],
+          "properties": {
+            "id": {
+              "not": {
+                "$ref": "#/$defs/common"
+              }
+            }
+          }
         }
       }
     },
     "model": {
-      "type": "object", "required": ["rig"], "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "rig"
+      ],
+      "additionalProperties": false,
       "properties": {
-        "rig": { "type": "string", "pattern": "^opc-[a-z]+-[0-9]+$" },
-        "asset": { "type": "integer", "minimum": 1 }
+        "rig": {
+          "type": "string",
+          "pattern": "^opc-[a-z]+-[0-9]+(?![\\s\\S])"
+        },
+        "asset": {
+          "$ref": "#/$defs/assetId"
+        }
       }
     },
-    "acquire": { "enum": ["free", "earned", "event", "softCurrency", "robux"] },
-    "portable": { "enum": ["none", "cosmetic"] },
+    "acquire": {
+      "enum": [
+        "free",
+        "earned",
+        "event",
+        "softCurrency",
+        "robux"
+      ]
+    },
+    "portable": {
+      "enum": [
+        "none",
+        "cosmetic"
+      ]
+    },
     "proof": {
       "oneOf": [
-        { "type": "object", "required": ["kind"], "additionalProperties": false, "properties": { "kind": { "const": "none" } } },
         {
-          "type": "object", "required": ["kind", "badges"], "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
           "properties": {
-            "kind": { "const": "badge" },
-            "badges": {
-              "type": "array", "minItems": 1,
-              "items": {
-                "type": "object", "required": ["universe", "badge"], "additionalProperties": false,
-                "properties": { "universe": { "type": "integer", "minimum": 1 }, "badge": { "type": "integer", "minimum": 1 } }
-              }
+            "kind": {
+              "const": "none"
             }
           }
         },
         {
-          "type": "object", "required": ["kind", "assetId"], "additionalProperties": false,
-          "properties": { "kind": { "const": "ugc" }, "assetId": { "type": "integer", "minimum": 1 } }
+          "type": "object",
+          "required": [
+            "kind",
+            "badges"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "badge"
+            },
+            "badges": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "universe",
+                  "badge"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "universe": {
+                    "$ref": "#/$defs/assetId"
+                  },
+                  "badge": {
+                    "$ref": "#/$defs/assetId"
+                  }
+                }
+              },
+              "maxItems": 8
+            }
+          }
         },
         {
-          "type": "object", "required": ["kind", "issuer"], "additionalProperties": false,
-          "properties": { "kind": { "const": "token" }, "issuer": { "type": "string", "pattern": "^https://" } }
+          "type": "object",
+          "required": [
+            "kind",
+            "assetId"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "ugc"
+            },
+            "assetId": {
+              "$ref": "#/$defs/assetId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "issuer"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "token"
+            },
+            "issuer": {
+              "type": "string",
+              "pattern": "^https://[A-Za-z0-9.-]+(/[A-Za-z0-9._~/-]*)?(?![\\s\\S])",
+              "maxLength": 256
+            }
+          }
         }
       ]
     },
     "source": {
-      "type": "object", "required": ["creator", "game"], "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "creator",
+        "game"
+      ],
+      "additionalProperties": false,
       "properties": {
-        "creator": { "type": "string", "minLength": 1, "maxLength": 40 },
-        "game": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "universes": { "type": "array", "items": { "type": "integer", "minimum": 1 } }
+        "creator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-z0-9][a-z0-9-]*(?![\\s\\S])"
+        },
+        "game": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "universes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assetId"
+          },
+          "maxItems": 8,
+          "uniqueItems": true
+        }
       }
     },
     "x": {
       "type": "object",
       "description": "Each creator's own data, keyed by creator. Other games ignore it.",
-      "additionalProperties": { "type": "object" }
+      "additionalProperties": {
+        "type": "object"
+      },
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*(?![\\s\\S])",
+        "maxLength": 40
+      }
+    },
+    "persona": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "greet": {
+          "$ref": "#/$defs/show"
+        },
+        "nap": {
+          "$ref": "#/$defs/show"
+        },
+        "stargaze": {
+          "$ref": "#/$defs/show"
+        },
+        "afterMove": {
+          "$ref": "#/$defs/show"
+        }
+      },
+      "required": []
     }
   },
   "allOf": [
     {
       "description": "Paid pets never move between games.",
-      "if": { "properties": { "acquire": { "enum": ["softCurrency", "robux"] } }, "required": ["acquire"] },
-      "then": { "properties": { "portable": { "const": "none" } } }
+      "if": {
+        "properties": {
+          "acquire": {
+            "enum": [
+              "softCurrency",
+              "robux"
+            ]
+          }
+        },
+        "required": [
+          "acquire"
+        ]
+      },
+      "then": {
+        "properties": {
+          "portable": {
+            "const": "none"
+          }
+        }
+      }
     },
     {
       "description": "A pet that travels must be checkable from another game, unless every player gets it free.",
       "if": {
-        "properties": { "portable": { "const": "cosmetic" }, "acquire": { "not": { "const": "free" } } },
-        "required": ["portable", "acquire"]
+        "properties": {
+          "portable": {
+            "const": "cosmetic"
+          },
+          "acquire": {
+            "not": {
+              "const": "free"
+            }
+          }
+        },
+        "required": [
+          "portable",
+          "acquire"
+        ]
       },
-      "then": { "properties": { "proof": { "properties": { "kind": { "not": { "const": "none" } } } } } }
+      "then": {
+        "properties": {
+          "proof": {
+            "properties": {
+              "kind": {
+                "not": {
+                  "const": "none"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "$defs": {
-    "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}(?![\\s\\S])"
+    },
+    "assetId": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "common": {
+      "enum": [
+        "sit",
+        "beg",
+        "lie",
+        "rollover",
+        "spin",
+        "flip",
+        "playbow",
+        "jump",
+        "speak",
+        "wave",
+        "dance",
+        "sleep"
+      ]
+    },
+    "cue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "glow",
+            "aura",
+            "trail",
+            "burst",
+            "sparkle",
+            "ribbon",
+            "prop",
+            "light"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^(coat|accent|extra[1-8])(?![\\s\\S])"
+        },
+        "atMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7999
+        },
+        "forMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000
+        }
+      },
+      "required": [
+        "kind",
+        "color",
+        "atMs",
+        "forMs"
+      ]
+    },
+    "show": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000
+        },
+        "scope": {
+          "enum": [
+            "self",
+            "area",
+            "world"
+          ]
+        },
+        "sound": {
+          "$ref": "#/$defs/assetId"
+        },
+        "cues": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/cue"
+          }
+        }
+      },
+      "required": [
+        "durationMs",
+        "cues"
+      ]
+    }
   }
 }
