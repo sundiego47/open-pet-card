@@ -61,7 +61,7 @@
   {
     "opc": "0.1",
     "id": "pennyfriends/snowball",
-    "name": "Snowball",
+    "name": "Snowball (Run-as)",
     "species": "cat",
     "body": "quad",
     "colors": {
@@ -230,6 +230,33 @@
       "pennyfriends": {
         "key": "chicken",
         "skin": "chicken"
+      }
+    }
+  },
+  {
+    "opc": "0.1",
+    "id": "pennyfriends/friend-snowball",
+    "name": "Snowball (Shop Friend)",
+    "species": "cat",
+    "body": "quad",
+    "colors": {
+      "coat": "#faf9f6"
+    },
+    "wear": [],
+    "acquire": "robux",
+    "portable": "none",
+    "proof": {
+      "kind": "none"
+    },
+    "source": {
+      "creator": "pennyfriends",
+      "game": "Penny & Friends Pet Adventures",
+      "universes": [10775431255, 10774468435]
+    },
+    "x": {
+      "pennyfriends": {
+        "key": "friend_snowball",
+        "skin": "Snowball"
       }
     }
   },

@@ -2,7 +2,7 @@
 -- or { "cards": [...] }. Prints every problem and exits 1 if there are any. Anyone can run it on their own cards.
 --   lune run tools/check.luau <file.json> [more.json ...]
 local fs = require("@lune/fs")
-local serde = require("@lune/serde")
+local decode = require("./json")
 local process = require("@lune/process")
 local OPC = require("./opc")
 
@@ -12,13 +12,21 @@ if #process.args == 0 then
 end
 local total, bad = 0, 0
 for _, path in process.args do
-	local ok, data = pcall(serde.decode, "json", fs.readFile(path))
+	local ok, data = pcall(function() return decode(fs.readFile(path)) end)
 	if not ok then
 		print(`✗ {path}: not valid JSON ({data})`)
 		bad += 1
 		continue
 	end
-	local cards = if type(data) == "table" and data.cards then data.cards elseif type(data) == "table" and data[1] then data else { data }
+	if type(data) == "table" and data.cards ~= nil then
+		if not OPC.isArray(data.cards) then
+			print(`✗ {path}: cards must be an array`)
+			bad += 1
+			continue
+		end
+		data = data.cards
+	end
+	local cards = if OPC.isArray(data) then data else { data }
 	local errs = OPC.checkAll(cards)
 	total += #cards
 	for _, e in errs do

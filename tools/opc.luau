@@ -2,6 +2,8 @@
 -- Plain Luau, no Roblox types: a card is just a JSON-shaped table. Usable from Lune or inside a Roblox game.
 local OPC = {}
 
+OPC.array, OPC.object = {}, {}
+OPC.null = newproxy()
 OPC.VERSION = "0.1"
 OPC.BODIES = { "quad", "upright", "bird", "snake", "lizard", "turtle", "frog", "fish", "crab", "sloth", "other" }
 OPC.RARITIES = { "common", "uncommon", "rare", "epic", "legendary" }
@@ -32,11 +34,11 @@ local function has(list: { string }, v: any): boolean
 end
 
 local function str(v: any, max: number): boolean
-	return type(v) == "string" and #v > 0 and #v <= max
+	return type(v) == "string" and (utf8.len(v) or 0) > 0 and utf8.len(v) <= max
 end
 
 local function isArray(v: any): boolean
-	if type(v) ~= "table" then
+	if type(v) ~= "table" or getmetatable(v) == OPC.object then
 		return false
 	end
 	local n = 0
@@ -49,13 +51,30 @@ local function isArray(v: any): boolean
 	return n == #v
 end
 
+local function isObject(v)
+	if type(v) ~= "table" or getmetatable(v) == OPC.array then return false end
+	for k in v do
+		if type(k) ~= "string" then return false end
+	end
+	return true
+end
+OPC.isArray = isArray
+local proofFields = { none = { "kind" }, badge = { "kind", "badges" }, ugc = { "kind", "assetId" }, token = { "kind", "issuer" } }
+
 -- every problem with one card, as plain sentences ({} = valid)
 function OPC.check(c: any): { string }
 	local e = {}
 	local function bad(msg: string)
 		table.insert(e, msg)
 	end
-	if type(c) ~= "table" or isArray(c) then
+	local function keys(obj, allowed, path)
+		if type(obj) == "table" then
+			for k in obj do
+				if not table.find(allowed, k) then bad(`unknown field {path}.{tostring(k)}`) end
+			end
+		end
+	end
+	if not isObject(c) then
 		return { "a card must be an object" }
 	end
 	if c.opc ~= OPC.VERSION then
@@ -79,11 +98,14 @@ function OPC.check(c: any): { string }
 	if c.rarity ~= nil and not has(OPC.RARITIES, c.rarity) then
 		bad(`rarity must be one of {table.concat(OPC.RARITIES, ", ")}`)
 	end
-	if c.blurb ~= nil and (type(c.blurb) ~= "string" or #c.blurb > 300) then
+	if c.blurb ~= nil and (type(c.blurb) ~= "string" or (utf8.len(c.blurb) or math.huge) > 300) then
 		bad("blurb must be text up to 300 characters")
 	end
 	if c.origin ~= nil and not str(c.origin, 60) then
 		bad("origin must be 1-60 characters")
+	end
+	for _, field in { "colors", "size", "model", "source" } do
+		keys(c[field], OPC.ORDER[field], field)
 	end
 	-- colors
 	if type(c.colors) ~= "table" or type(c.colors.coat) ~= "string" or not string.match(c.colors.coat, HEX) then
@@ -106,7 +128,10 @@ function OPC.check(c: any): { string }
 		if not isArray(c.dyeSlots) then
 			bad("dyeSlots must be a list")
 		else
+			local seen = {}
 			for _, d in c.dyeSlots do
+				if seen[d] then bad("duplicate dye slot") end
+				seen[d] = true
 				if d ~= "coat" and d ~= "accent" then
 					bad('dyeSlots may only name "coat" or "accent"')
 					break
@@ -142,6 +167,8 @@ function OPC.check(c: any): { string }
 		else
 			local seen = {}
 			for i, m in c.moves do
+				keys(m, OPC.ORDER.move, `moves[{i}]`)
+				if type(m) == "table" and m.icon ~= nil and type(m.icon) ~= "string" then bad("move icon must be text") end
 				if type(m) ~= "table" or type(m.id) ~= "string" or not string.match(m.id, "^[a-z0-9_%-]+$") or not str(m.name, 40) then
 					bad(`moves[{i}] needs an id (lowercase, digits, _ or -) and a name`)
 				elseif seen[m.id] then
@@ -178,11 +205,13 @@ function OPC.check(c: any): { string }
 	if type(p) ~= "table" or not has(OPC.PROOFS, p.kind) then
 		bad(`proof.kind must be one of {table.concat(OPC.PROOFS, ", ")}`)
 	else
+		keys(p, proofFields[p.kind], "proof")
 		if p.kind == "badge" then
 			if not isArray(p.badges) or #p.badges == 0 then
 				bad("a badge proof needs at least one { universe, badge }")
 			else
 				for i, b in p.badges do
+					keys(b, OPC.ORDER.badge, `proof.badges[{i}]`)
 					if type(b) ~= "table" or type(b.badge) ~= "number" or b.badge <= 0 or b.badge % 1 ~= 0
 						or type(b.universe) ~= "number" or b.universe <= 0 or b.universe % 1 ~= 0 then
 						bad(`proof.badges[{i}] needs whole-number universe and badge ids`)
@@ -211,7 +240,16 @@ function OPC.check(c: any): { string }
 	elseif s.universes ~= nil and not isArray(s.universes) then
 		bad("source.universes must be a list of universe ids")
 	end
-	if c.x ~= nil and (type(c.x) ~= "table" or isArray(c.x)) then
+	if type(s) == "table" and isArray(s.universes) then
+		for _, id in s.universes do
+			if type(id) ~= "number" or id <= 0 or id % 1 ~= 0 then bad("invalid source universe id") end
+		end
+	end
+	if isObject(c.x) then
+		for _, v in c.x do
+			if not isObject(v) then bad("x entries must be objects") end
+		end
+	elseif c.x ~= nil then
 		bad('x must be an object keyed by creator, e.g. { "pennyfriends": { ... } }')
 	end
 	for k in c do
@@ -257,7 +295,7 @@ local function num(n: number): string
 end
 
 -- order: which key list (OPC.ORDER) orders this object's keys; children pick theirs by key name
-local CHILD = { colors = "colors", size = "size", moves = "move", model = "model", proof = "proof", badges = "badge", source = "source" }
+local CHILD = { x = "x", colors = "colors", size = "size", moves = "move", model = "model", proof = "proof", badges = "badge", source = "source" }
 local function encode(v: any, ind: string, order: string?): string
 	local t = type(v)
 	if t == "string" then
@@ -270,7 +308,7 @@ local function encode(v: any, ind: string, order: string?): string
 		return "null"
 	end
 	local inner = ind .. "  "
-	if isArray(v) then
+	if isArray(v) and order ~= "x" and order ~= "extension" then
 		if #v == 0 then
 			return "[]"
 		end
@@ -308,7 +346,7 @@ local function encode(v: any, ind: string, order: string?): string
 	end
 	local parts = {}
 	for _, k in keys do
-		table.insert(parts, esc(k) .. ": " .. encode(v[k], inner, CHILD[k]))
+		table.insert(parts, esc(k) .. ": " .. encode(v[k], inner, if order == "x" then "extension" else CHILD[k]))
 	end
 	if #parts == 0 then
 		return "{}"

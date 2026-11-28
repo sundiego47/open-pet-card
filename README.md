@@ -4,7 +4,7 @@
 
 Every Roblox pet game keeps its pets in its own Lua table, its own models and its own save data. A pet can never leave the game it came from, and an outfit made for one game's pets never fits another's. Open Pet Card is a draft shared format to change that.
 
-> **Status: v0.1 draft, open for comments.** One game ([Penny & Friends Pet Adventures](https://www.roblox.com/games/10775431255)) exports all 103 of its pets as cards and checks them in CI. No other game reads cards yet.
+> **Status: v0.1 draft, open for comments.** Penny & Friends exports 104 cards and runs a local regression test. Its Palace and Pet Adventures editions have a TEST-gated visiting-pet reader.
 
 ## The four layers
 
@@ -26,7 +26,7 @@ Every Roblox pet game keeps its pets in its own Lua table, its own models and it
 | [`tools/check.luau`](tools/check.luau) | Checker for your own cards. Prints every problem, exits 1 if any. |
 | [`tools/opc.luau`](tools/opc.luau) | The rules as one plain-Luau module. Works in [Lune](https://lune-org.github.io/docs) or inside a Roblox game. |
 | [`examples/querb.json`](examples/querb.json) | One card: Querb, a legendary event pet whose ownership is proved by a badge. |
-| [`examples/pennyfriends.cards.json`](examples/pennyfriends.cards.json) | A whole game's catalog (103 cards). |
+| [`examples/pennyfriends.cards.json`](examples/pennyfriends.cards.json) | A whole game's catalog (104 cards). |
 
 ## Check your cards
 

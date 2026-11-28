@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/sundiego47/pet-course-climb/docs/pet-format/pet-card.schema.json",
+  "$id": "https://github.com/sundiego47/open-pet-card/schema/pet-card.schema.json",
   "title": "Open Pet Card v0.1",
-  "description": "One pet, described so any Roblox game can read it. Prose: SPEC.md. Reference checker: tools/petformat/check.luau. A reader must ignore fields it doesn't know; this schema is strict for writers.",
+  "description": "One pet, described so any Roblox game can read it. Prose: SPEC.md. Reference checker: tools/check.luau. A reader must ignore fields it doesn't know; this schema is strict for writers.",
   "type": "object",
   "required": ["opc", "id", "name", "species", "body", "colors", "wear", "acquire", "portable", "proof", "source"],
   "additionalProperties": false,

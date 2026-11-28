@@ -7,7 +7,7 @@
 |---|---|
 | **Version** | 0.1 (draft, open for comments) |
 | **Home** | [github.com/sundiego47/open-pet-card](https://github.com/sundiego47/open-pet-card) · comments and ideas in its Issues and Discussions |
-| **Status** | Penny & Friends exports all 103 of its pets as cards and checks them in CI. No other game reads cards yet. |
+| **Status** | Penny & Friends exports 104 pet cards and checks them with a local regression test. The two editions have a TEST-gated visiting-pet reader. |
 | **Schema** | [`pet-card.schema.json`](schema/pet-card.schema.json) (JSON Schema 2020-12) |
 | **Checker** | `lune run tools/check.luau <file.json>` |
 | **Example catalog** | [`pennyfriends.cards.json`](examples/pennyfriends.cards.json), generated from the game's own pet lists |
@@ -110,7 +110,7 @@ This card fills that gap. It stays small on purpose: it describes a pet, and eac
 
 ## 4. Example: Querb
 
-Querb, the legendary Aurora Alien from the Black Friday login drop. Every player who got him also got the *Aurora First Contact* badge, so any game can check ownership today.
+Querb, the legendary Aurora Alien from the Black Friday login drop. The game requests the *Aurora First Contact* badge after the pet is saved, outside Studio. The after-hours baker’s dozen grant wrote the pet alone. On a later join the home edition checks the saved pet and retries the badge. A visitor needs the badge before another edition can display Querb.
 
 ```json
 {
@@ -170,7 +170,7 @@ A slot is a place on the body where one item goes. A model offers a slot by havi
 | 4 | 12 |
 | 3 | 12 |
 | 2 | 8 |
-| none yet | 4 (Snowball, Pepper, Chicken, Querb) |
+| none yet | 5 (both Snowballs, Pepper, Chicken, Querb) |
 
 ---
 
@@ -275,10 +275,10 @@ Your own data goes under `x`, keyed by your creator name:
 |---|---|
 | `lune run tools/check.luau <file.json> …` | Checks any card file (a single card, a list, or `{ "cards": [...] }`). Prints every problem, exits 1 if any. |
 | *(Penny & Friends only)* | Our catalog is generated from the game's own pet lists by an exporter that lives with the game. |
-| *(Penny & Friends only)* | CI guard in the game repo: every pet exports, the catalog is current, and the rules hold. |
+| *(Penny & Friends only)* | Local regression test in the game repo: every pet exports, the catalog is current, and the rules hold. |
 | any JSON Schema tool + `pet-card.schema.json` | Same rules, outside Lune. |
 
-The rules live in one file, `tools/opc.luau`, which the checker uses. Penny & Friends' exporter and CI test use the same file.
+The rules live in one file, `tools/opc.luau`, which the checker uses. Penny & Friends' exporter and local test use the same file.
 
 ---
 
@@ -287,12 +287,14 @@ The rules live in one file, `tools/opc.luau`, which the checker uses. Penny & Fr
 | Step | What | Who | Status |
 |:-:|---|---|---|
 | 1 | Define the card, schema and checker; export all our pets | Penny & Friends | ✅ done |
-| 2 | Our own games share pets through cards: Palace ↔ Pet Adventures ↔ Penny's Rescue | Penny & Friends | next |
+| 2 | Our own games share pets through cards: Palace ↔ Pet Adventures (Penny’s Rescue is a story mode) | Penny & Friends | Implemented behind the TEST-only default; real joins pending |
 | 3 | One partner game honours Penny pets and we honour theirs | Penny & Friends + 1 dev | |
 | 4 | Publish the spec on GitHub, open for comments | everyone | ✅ done |
 | 5 | Publish the `opc-quad-0` rig template as a free Roblox Package | Penny & Friends | |
 
 ---
+
+Palace (10774468435) and Pet Adventures (10775431255) keep separate saves. Palace TEST (10775004961) exercises the Palace side and checks the Pet Adventures badge. A native save takes precedence and can recover its home badge. With foreign proof alone, Querb appears in Locker → Pets with his source edition and a walk button. The visitor lasts for the session and disappears on a failed recheck. The four free run-as characters already exist in both games. Snowball (Run-as) and the 149 Robux Snowball (Shop Friend) have distinct card ids. The shop friend stays home.
 
 ## 12. Open questions
 
