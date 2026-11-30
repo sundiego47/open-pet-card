@@ -503,7 +503,10 @@ local json = [==[
             "click",
             "bubble",
             "trumpet",
-            "chitter"
+            "chitter",
+            "hum",
+            "whistle",
+            "roar"
           ]
         },
         "events": {
