@@ -35,5 +35,7 @@
       "license": "CC0-1.0"
     }
   },
-  "anatomy": {}
+  "anatomy": {
+    "plan": "biped"
+  }
 }

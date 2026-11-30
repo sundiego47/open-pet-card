@@ -379,7 +379,7 @@ local function checkAnatomy(c, bad)
 	local model = c.model
 	if model then
 		local plan = KNOWN_RIG_PLAN[model.rig]
-		if plan and plan ~= r.plan and (a ~= nil or plan ~= "quad") then bad("rig " .. model.rig .. " does not match plan " .. r.plan) end
+		if plan and a ~= nil and plan ~= r.plan then bad("rig " .. model.rig .. " does not match plan " .. r.plan) end
 		for _, addon in model.addons or {} do
 			if addon == "opc-wing-0" and (r.wings.kind == "none" or not plan) then bad("opc-wing-0 needs wings on opc-quad-0 or opc-biped-0") end
 		end
@@ -389,6 +389,11 @@ local function checkAnatomy(c, bad)
 		local v = carry.vessel
 		if v and (v.idle == "swim" or v.idle == "float") and v.water ~= true then bad("swimming needs a vessel with water") end
 		if a and r.plan == "none" and carry.mode == "follow" then bad("a legless pet travels in a vessel, not on foot") end
+	end
+	if a and r.plan == "none" and c.behaviour then
+		for _, reaction in c.behaviour.reactions do
+			if reaction.during == "follow" then bad("a legless pet never dismounts to follow on foot") end
+		end
 	end
 	return r
 end

@@ -35,5 +35,8 @@
   },
   "model": {
     "rig": "opc-biped-0"
+  },
+  "anatomy": {
+    "plan": "quad"
   }
 }
