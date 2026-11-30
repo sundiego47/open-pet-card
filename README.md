@@ -50,6 +50,6 @@ Try one companion, or use the card as your own item schema first. A breeding gam
 
 ## How we review
 
-Anyone can propose a change. Normative changes get a numbered proposal, fixtures and at least seven calendar days of public PR review. Editorial corrections have no minimum window. The same process covers issuer contributions and the versioned Luau API. [Governance](GOVERNANCE.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+Anyone can propose a change. Normative changes get a numbered proposal, fixtures and at least seven calendar days of public PR review. Editorial corrections have no minimum window. The same process covers issuer contributions and the versioned Luau API. [Governance](GOVERNANCE.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Anatomy, voice and treats proposal](proposals/OPC-0002-anatomy-voice-treats.md)
 
 Run `lune run tools/check.luau my-card.json` or `lune run tools/vectors.luau` from the checkout. The versioned JSON Schema checks single cards. The vectors also exercise wire rules, catalog identity and runtime admission. [Schema](spec/0.1/pet-card.schema.json) · [Licensing](LICENSING.md)

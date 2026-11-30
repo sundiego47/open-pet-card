@@ -7,3 +7,4 @@ Draft 0.1 describes a secondary critter that accompanies a player. Implementers 
 * [Reader and checker API](docs/API.md)
 * [Conformance vectors](vectors/)
 * [Proposal and compatibility notes](proposals/OPC-0001-portable-performances.md)
+* [Anatomy, voice and treats proposal](proposals/OPC-0002-anatomy-voice-treats.md)
