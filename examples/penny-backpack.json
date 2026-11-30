@@ -21,7 +21,7 @@
       "revision": 1
     },
     "place": 79578472307836,
-    "revision": 1,
+    "revision": 2,
     "universe": 10775431255
   },
   "colors": {
@@ -158,6 +158,40 @@
   },
   "model": {
     "rig": "opc-quad-0"
+  },
+  "anatomy": {
+    "head": {
+      "ears": "floppy"
+    },
+    "tail": {
+      "kind": "small"
+    },
+    "covering": {
+      "length": "curly"
+    }
+  },
+  "treats": {
+    "diet": ["omnivore"],
+    "items": [
+      {
+        "id": "pb-biscuit",
+        "name": "Peanut Butter Biscuit",
+        "icon": "🍪",
+        "diet": ["nut"],
+        "eat": "chomp"
+      },
+      {
+        "id": "kibble",
+        "name": "Kibble Heart",
+        "icon": "🦴",
+        "diet": ["meat", "vegetable"],
+        "reaction": "playerJumps"
+      }
+    ]
+  },
+  "voice": {
+    "kind": "bark",
+    "perMinute": 4
   },
   "acquire": "free",
   "portable": "cosmetic",

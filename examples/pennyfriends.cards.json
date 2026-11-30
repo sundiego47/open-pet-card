@@ -18,7 +18,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -156,6 +156,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "head": {
+        "ears": "floppy"
+      },
+      "tail": {
+        "kind": "small"
+      },
+      "covering": {
+        "length": "curly"
+      }
+    },
     "acquire": "free",
     "portable": "cosmetic",
     "proof": {
@@ -186,7 +197,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -234,6 +245,14 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      }
+    },
     "acquire": "free",
     "portable": "cosmetic",
     "proof": {
@@ -264,7 +283,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -310,6 +329,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "head": {
+        "ears": "floppy"
+      },
+      "tail": {
+        "kind": "small"
+      },
+      "covering": {
+        "length": "curly"
+      }
+    },
     "acquire": "free",
     "portable": "cosmetic",
     "proof": {
@@ -340,7 +370,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -388,6 +418,14 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      }
+    },
     "acquire": "free",
     "portable": "cosmetic",
     "proof": {
@@ -418,13 +456,21 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
       "coat": "#faf9f6"
     },
     "wear": [],
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      }
+    },
     "acquire": "robux",
     "portable": "none",
     "proof": {
@@ -456,7 +502,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -507,6 +553,11 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "tail": {
+        "kind": "stub"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -538,7 +589,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -589,6 +640,11 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "tail": {
+        "kind": "curled"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -620,7 +676,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -671,6 +727,14 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "long"
+      },
+      "head": {
+        "ears": "floppy"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -702,7 +766,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -753,6 +817,9 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "voice": {
+      "kind": "yip"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -784,7 +851,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -835,6 +902,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "short"
+      },
+      "head": {
+        "ears": "floppy"
+      },
+      "tail": {
+        "kind": "curled"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -866,7 +944,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -917,6 +995,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "short"
+      },
+      "head": {
+        "ears": "big"
+      },
+      "tail": {
+        "kind": "stub"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -948,7 +1037,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -999,6 +1088,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "tail": {
+        "kind": "curled"
+      },
+      "covering": {
+        "patterns": ["mask"]
+      }
+    },
+    "voice": {
+      "kind": "howl"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -1030,7 +1130,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -1081,6 +1181,14 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "head": {
+        "ears": "floppy"
+      },
+      "covering": {
+        "patterns": ["spots"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -1112,7 +1220,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -1164,6 +1272,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "long"
+      },
+      "head": {
+        "ears": "floppy"
+      }
+    },
+    "voice": {
+      "kind": "howl"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -1195,7 +1314,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -1246,6 +1365,20 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "long"
+      },
+      "head": {
+        "ears": "floppy"
+      },
+      "tail": {
+        "kind": "fluffy"
+      },
+      "covering": {
+        "length": "long"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -1277,7 +1410,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -1328,6 +1461,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "long"
+      },
+      "head": {
+        "ears": "floppy"
+      },
+      "tail": {
+        "kind": "long"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -1359,7 +1503,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -1410,6 +1554,14 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "long"
+      },
+      "tail": {
+        "kind": "fluffy"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -1441,7 +1593,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -1492,6 +1644,20 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "long"
+      },
+      "head": {
+        "ears": "floppy"
+      },
+      "tail": {
+        "kind": "fluffy"
+      },
+      "covering": {
+        "length": "long"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -1523,7 +1689,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -1574,6 +1740,20 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "short"
+      },
+      "tail": {
+        "kind": "curled"
+      },
+      "covering": {
+        "length": "long"
+      }
+    },
+    "voice": {
+      "kind": "yip"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -1605,7 +1785,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -1655,6 +1835,14 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "covering": {
+        "length": "long"
+      }
+    },
+    "voice": {
+      "kind": "yip"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -1686,7 +1874,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -1737,6 +1925,18 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "head": {
+        "ears": "floppy"
+      },
+      "tail": {
+        "kind": "fluffy"
+      },
+      "covering": {
+        "length": "long",
+        "patterns": ["patches"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -1768,7 +1968,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -1819,6 +2019,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "head": {
+        "ears": "floppy"
+      },
+      "tail": {
+        "kind": "fluffy"
+      },
+      "covering": {
+        "length": "long"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -1850,7 +2061,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -1901,6 +2112,14 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "tail": {
+        "kind": "curled"
+      },
+      "covering": {
+        "length": "long"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -1932,7 +2151,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -1983,6 +2202,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "short"
+      },
+      "head": {
+        "ears": "big"
+      },
+      "tail": {
+        "kind": "stub"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -2014,7 +2244,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -2065,6 +2295,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "long"
+      },
+      "head": {
+        "ears": "floppy"
+      },
+      "tail": {
+        "kind": "stub"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -2096,7 +2337,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -2147,6 +2388,21 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "short"
+      },
+      "head": {
+        "ears": "floppy"
+      },
+      "tail": {
+        "kind": "curled"
+      },
+      "covering": {
+        "length": "long",
+        "patterns": ["patches"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -2178,7 +2434,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -2229,6 +2485,11 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "tail": {
+        "kind": "curled"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -2260,7 +2521,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -2311,6 +2572,21 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "short",
+        "jowls": true
+      },
+      "head": {
+        "ears": "tiny"
+      },
+      "tail": {
+        "kind": "stub"
+      },
+      "covering": {
+        "patterns": ["patches"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -2342,7 +2618,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -2393,6 +2669,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "long"
+      },
+      "head": {
+        "ears": "floppy"
+      },
+      "tail": {
+        "kind": "long"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -2424,7 +2711,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -2475,6 +2762,18 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "long",
+        "jowls": true
+      },
+      "head": {
+        "ears": "floppy"
+      }
+    },
+    "voice": {
+      "kind": "howl"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -2506,7 +2805,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -2558,6 +2857,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "long"
+      },
+      "head": {
+        "ears": "floppy"
+      },
+      "tail": {
+        "kind": "stub"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -2589,7 +2899,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -2642,6 +2952,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      },
+      "covering": {
+        "patterns": ["mask", "socks"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -2673,7 +2994,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -2726,6 +3047,18 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "fluffy"
+      },
+      "covering": {
+        "length": "long",
+        "patterns": ["stripes"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -2757,7 +3090,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -2810,6 +3143,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      },
+      "covering": {
+        "kind": "skin"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -2841,7 +3185,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -2894,6 +3238,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      },
+      "covering": {
+        "patterns": ["patches"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -2925,7 +3280,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -2978,6 +3333,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      },
+      "covering": {
+        "patterns": ["patches"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -3009,7 +3375,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -3062,6 +3428,14 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -3093,7 +3467,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -3146,6 +3520,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      },
+      "covering": {
+        "patterns": ["stripes"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -3177,7 +3562,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -3229,6 +3614,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "fluffy"
+      },
+      "covering": {
+        "length": "long"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -3260,7 +3656,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -3313,6 +3709,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      },
+      "covering": {
+        "patterns": ["spots"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -3344,7 +3751,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -3396,6 +3803,18 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "fluffy"
+      },
+      "covering": {
+        "length": "long",
+        "patterns": ["mask"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -3427,7 +3846,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -3480,6 +3899,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "head": {
+        "ears": "tiny"
+      },
+      "tail": {
+        "kind": "long"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -3511,7 +3941,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -3564,6 +3994,14 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -3595,7 +4033,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -3648,6 +4086,14 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -3679,7 +4125,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -3732,6 +4178,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      },
+      "covering": {
+        "patterns": ["patches"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -3763,7 +4220,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -3815,6 +4272,14 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -3846,7 +4311,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -3899,6 +4364,18 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "fluffy"
+      },
+      "covering": {
+        "length": "long",
+        "patterns": ["stripes"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -3930,7 +4407,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -3982,6 +4459,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      },
+      "covering": {
+        "patterns": ["stripes"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -4013,7 +4501,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -4066,6 +4554,14 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle"
+      },
+      "tail": {
+        "kind": "long"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -4097,7 +4593,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -4150,6 +4646,20 @@
     "model": {
       "rig": "opc-upright-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "flat"
+      },
+      "head": {
+        "ears": "tufted"
+      },
+      "tail": {
+        "kind": "none"
+      }
+    },
+    "voice": {
+      "kind": "grunt"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -4181,7 +4691,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -4234,6 +4744,20 @@
     "model": {
       "rig": "opc-upright-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "medium"
+      },
+      "head": {
+        "ears": "long"
+      },
+      "tail": {
+        "kind": "thick"
+      }
+    },
+    "voice": {
+      "kind": "grunt"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -4265,7 +4789,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -4318,6 +4842,20 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "short"
+      },
+      "head": {
+        "ears": "tiny"
+      },
+      "tail": {
+        "kind": "none"
+      }
+    },
+    "voice": {
+      "kind": "grunt"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -4349,7 +4887,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -4402,6 +4940,17 @@
     "model": {
       "rig": "opc-upright-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "medium"
+      },
+      "tail": {
+        "kind": "thick"
+      }
+    },
+    "voice": {
+      "kind": "squeak"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -4433,7 +4982,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -4486,6 +5035,24 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "bill"
+      },
+      "head": {
+        "ears": "none"
+      },
+      "tail": {
+        "kind": "flat"
+      },
+      "feet": {
+        "fore": "webbed",
+        "hind": "webbed"
+      }
+    },
+    "voice": {
+      "kind": "grunt"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -4517,7 +5084,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -4570,6 +5137,20 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "short"
+      },
+      "head": {
+        "ears": "rounded"
+      },
+      "tail": {
+        "kind": "fluffy"
+      }
+    },
+    "voice": {
+      "kind": "chitter"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -4601,7 +5182,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -4653,6 +5234,21 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle",
+        "teeth": "buck"
+      },
+      "head": {
+        "ears": "long"
+      },
+      "tail": {
+        "kind": "stub"
+      }
+    },
+    "voice": {
+      "kind": "squeak"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -4684,7 +5280,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -4736,6 +5332,21 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle",
+        "teeth": "buck"
+      },
+      "head": {
+        "ears": "lop"
+      },
+      "tail": {
+        "kind": "stub"
+      }
+    },
+    "voice": {
+      "kind": "squeak"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -4767,7 +5378,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -4820,6 +5431,22 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle",
+        "teeth": "buck"
+      },
+      "head": {
+        "ears": "rounded"
+      },
+      "tail": {
+        "kind": "none"
+      },
+      "extras": ["cheeks"]
+    },
+    "voice": {
+      "kind": "squeak"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -4851,7 +5478,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -4904,6 +5531,21 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle",
+        "teeth": "buck"
+      },
+      "head": {
+        "ears": "rounded"
+      },
+      "tail": {
+        "kind": "none"
+      }
+    },
+    "voice": {
+      "kind": "squeak"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -4935,7 +5577,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -4988,6 +5630,24 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle",
+        "teeth": "buck"
+      },
+      "head": {
+        "ears": "rounded"
+      },
+      "tail": {
+        "kind": "fluffy"
+      },
+      "covering": {
+        "length": "long"
+      }
+    },
+    "voice": {
+      "kind": "squeak"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -5019,7 +5679,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -5072,6 +5732,20 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "head": {
+        "ears": "tiny"
+      },
+      "tail": {
+        "kind": "none"
+      },
+      "covering": {
+        "kind": "quills"
+      }
+    },
+    "voice": {
+      "kind": "snort"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -5103,7 +5777,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -5155,6 +5829,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "head": {
+        "ears": "rounded"
+      },
+      "covering": {
+        "patterns": ["mask"]
+      }
+    },
+    "voice": {
+      "kind": "chitter"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -5186,7 +5871,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -5239,6 +5924,21 @@
     "model": {
       "rig": "opc-upright-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle",
+        "teeth": "buck"
+      },
+      "head": {
+        "ears": "pointy"
+      },
+      "tail": {
+        "kind": "plume"
+      }
+    },
+    "voice": {
+      "kind": "chitter"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -5270,7 +5970,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -5323,6 +6023,24 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "muzzle",
+        "teeth": "buck"
+      },
+      "head": {
+        "ears": "rounded"
+      },
+      "tail": {
+        "kind": "fluffy"
+      },
+      "covering": {
+        "patterns": ["stripes"]
+      }
+    },
+    "voice": {
+      "kind": "chitter"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -5354,7 +6072,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -5407,6 +6125,20 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "head": {
+        "ears": "tiny"
+      },
+      "tail": {
+        "kind": "stub"
+      },
+      "covering": {
+        "patterns": ["mask"]
+      }
+    },
+    "voice": {
+      "kind": "grunt"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -5438,7 +6170,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -5491,6 +6223,14 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "tail": {
+        "kind": "fluffy"
+      }
+    },
+    "voice": {
+      "kind": "yip"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -5522,7 +6262,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -5575,6 +6315,20 @@
     "model": {
       "rig": "opc-upright-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "medium"
+      },
+      "head": {
+        "ears": "tiny"
+      },
+      "covering": {
+        "patterns": ["mask"]
+      }
+    },
+    "voice": {
+      "kind": "chitter"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -5606,7 +6360,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -5659,6 +6413,24 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "whiskers": true
+      },
+      "head": {
+        "ears": "tiny"
+      },
+      "tail": {
+        "kind": "thick"
+      },
+      "feet": {
+        "fore": "webbed",
+        "hind": "webbed"
+      }
+    },
+    "voice": {
+      "kind": "chitter"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -5690,7 +6462,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -5743,6 +6515,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "long"
+      },
+      "covering": {
+        "kind": "shell"
+      }
+    },
+    "voice": {
+      "kind": "grunt"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -5774,7 +6557,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -5827,6 +6610,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "tail": {
+        "kind": "long"
+      },
+      "covering": {
+        "patterns": ["mask", "rings"]
+      }
+    },
+    "voice": {
+      "kind": "squeak"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -5858,7 +6652,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -5907,6 +6701,9 @@
     "model": {
       "rig": "opc-sloth-0"
     },
+    "voice": {
+      "kind": "squeak"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -5938,7 +6735,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -5991,6 +6788,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "tail": {
+        "kind": "long"
+      },
+      "covering": {
+        "patterns": ["mask", "rings"]
+      }
+    },
+    "voice": {
+      "kind": "trill"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -6022,7 +6830,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -6075,6 +6883,17 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "head": {
+        "ears": "tiny"
+      },
+      "tail": {
+        "kind": "none"
+      }
+    },
+    "voice": {
+      "kind": "purr"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -6106,7 +6925,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -6159,6 +6978,23 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "short"
+      },
+      "head": {
+        "ears": "rounded"
+      },
+      "tail": {
+        "kind": "stub"
+      },
+      "covering": {
+        "patterns": ["patches"]
+      }
+    },
+    "voice": {
+      "kind": "bleat"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -6190,7 +7026,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -6242,6 +7078,24 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "length": "short"
+      },
+      "head": {
+        "nose": "pig"
+      },
+      "tail": {
+        "kind": "curled"
+      },
+      "feet": {
+        "fore": "hooves",
+        "hind": "hooves"
+      }
+    },
+    "voice": {
+      "kind": "grunt"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -6273,7 +7127,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -6326,6 +7180,24 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "head": {
+        "ears": "floppy"
+      },
+      "tail": {
+        "kind": "stub"
+      },
+      "feet": {
+        "fore": "hooves",
+        "hind": "hooves"
+      },
+      "covering": {
+        "kind": "wool"
+      }
+    },
+    "voice": {
+      "kind": "bleat"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -6357,7 +7229,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -6410,6 +7282,21 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "tail": {
+        "kind": "stub"
+      },
+      "feet": {
+        "fore": "pads",
+        "hind": "pads"
+      },
+      "covering": {
+        "kind": "wool"
+      }
+    },
+    "voice": {
+      "kind": "hum"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -6441,7 +7328,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -6490,6 +7377,11 @@
     "model": {
       "rig": "opc-snake-0"
     },
+    "anatomy": {
+      "covering": {
+        "patterns": ["patches"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -6521,7 +7413,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -6570,6 +7462,11 @@
     "model": {
       "rig": "opc-snake-0"
     },
+    "anatomy": {
+      "covering": {
+        "patterns": ["patches"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -6601,7 +7498,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -6650,6 +7547,11 @@
     "model": {
       "rig": "opc-snake-0"
     },
+    "anatomy": {
+      "covering": {
+        "patterns": ["spots"]
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -6681,7 +7583,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -6734,6 +7636,9 @@
     "model": {
       "rig": "opc-lizard-0"
     },
+    "anatomy": {
+      "extras": ["spines", "dewlap"]
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -6765,7 +7670,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -6818,6 +7723,22 @@
     "model": {
       "rig": "opc-lizard-0"
     },
+    "anatomy": {
+      "mouth": {
+        "tongue": "normal"
+      },
+      "head": {
+        "eyes": {
+          "size": "big"
+        }
+      },
+      "covering": {
+        "patterns": ["spots"]
+      }
+    },
+    "voice": {
+      "kind": "chirp"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -6849,7 +7770,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -6902,6 +7823,19 @@
     "model": {
       "rig": "opc-lizard-0"
     },
+    "anatomy": {
+      "mouth": {
+        "tongue": "long"
+      },
+      "head": {
+        "eyes": {
+          "size": "big"
+        }
+      },
+      "tail": {
+        "kind": "prehensile"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -6933,7 +7867,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -6985,6 +7919,9 @@
     "habitat": "Mexico",
     "model": {
       "rig": "opc-lizard-0"
+    },
+    "anatomy": {
+      "extras": ["spines", "dewlap"]
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -7185,7 +8122,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -7234,6 +8171,14 @@
     "model": {
       "rig": "opc-frog-0"
     },
+    "anatomy": {
+      "covering": {
+        "patterns": ["spots"]
+      }
+    },
+    "voice": {
+      "kind": "trill"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -7265,7 +8210,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -7318,6 +8263,17 @@
     "model": {
       "rig": "opc-bird-0"
     },
+    "anatomy": {
+      "mouth": {
+        "beak": "hooked"
+      },
+      "tail": {
+        "kind": "long"
+      }
+    },
+    "voice": {
+      "kind": "squawk"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -7349,7 +8305,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -7402,6 +8358,20 @@
     "model": {
       "rig": "opc-bird-0"
     },
+    "anatomy": {
+      "mouth": {
+        "beak": "hooked"
+      },
+      "head": {
+        "crest": "feather"
+      },
+      "tail": {
+        "kind": "long"
+      }
+    },
+    "voice": {
+      "kind": "whistle"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -7433,7 +8403,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -7486,6 +8456,14 @@
     "model": {
       "rig": "opc-bird-0"
     },
+    "anatomy": {
+      "mouth": {
+        "beak": "hooked"
+      },
+      "tail": {
+        "kind": "long"
+      }
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -7517,7 +8495,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -7570,6 +8548,19 @@
     "model": {
       "rig": "opc-bird-0"
     },
+    "anatomy": {
+      "mouth": {
+        "beak": "hooked"
+      },
+      "head": {
+        "eyes": {
+          "size": "big"
+        }
+      }
+    },
+    "voice": {
+      "kind": "hoot"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -7601,7 +8592,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -7654,6 +8645,23 @@
     "model": {
       "rig": "opc-bird-0"
     },
+    "anatomy": {
+      "mouth": {
+        "beak": "long"
+      },
+      "tail": {
+        "kind": "none"
+      },
+      "feet": {
+        "hind": "claws"
+      },
+      "wings": {
+        "kind": "tiny"
+      }
+    },
+    "voice": {
+      "kind": "whistle"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -7685,7 +8693,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -7738,6 +8746,23 @@
     "model": {
       "rig": "opc-bird-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "bill"
+      },
+      "tail": {
+        "kind": "stub"
+      },
+      "feet": {
+        "hind": "webbed"
+      },
+      "wings": {
+        "flight": "none"
+      }
+    },
+    "voice": {
+      "kind": "chirp"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -7769,7 +8794,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -7822,6 +8847,20 @@
     "model": {
       "rig": "opc-bird-0"
     },
+    "anatomy": {
+      "tail": {
+        "kind": "stub"
+      },
+      "feet": {
+        "hind": "webbed"
+      },
+      "wings": {
+        "kind": "flipper"
+      }
+    },
+    "voice": {
+      "kind": "trill"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -7853,7 +8892,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -7906,6 +8945,17 @@
     "model": {
       "rig": "opc-bird-0"
     },
+    "anatomy": {
+      "mouth": {
+        "beak": "hooked"
+      },
+      "feet": {
+        "hind": "webbed"
+      }
+    },
+    "voice": {
+      "kind": "honk"
+    },
     "acquire": "softCurrency",
     "portable": "none",
     "proof": {
@@ -7937,7 +8987,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -7983,8 +9033,26 @@
       }
     ],
     "habitat": "Great Barrier Reef",
+    "behaviour": {
+      "carry": {
+        "mode": "bowl",
+        "point": "ground",
+        "vessel": {
+          "kind": "bowl",
+          "water": true,
+          "idle": "swim"
+        },
+        "fallback": "follow"
+      },
+      "reactions": {}
+    },
     "model": {
       "rig": "opc-fish-0"
+    },
+    "anatomy": {
+      "covering": {
+        "patterns": ["bands"]
+      }
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -8017,7 +9085,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -8063,6 +9131,19 @@
       }
     ],
     "habitat": "China",
+    "behaviour": {
+      "carry": {
+        "mode": "bowl",
+        "point": "ground",
+        "vessel": {
+          "kind": "bowl",
+          "water": true,
+          "idle": "swim"
+        },
+        "fallback": "follow"
+      },
+      "reactions": {}
+    },
     "model": {
       "rig": "opc-fish-0"
     },
@@ -8097,7 +9178,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -8143,6 +9224,19 @@
       }
     ],
     "habitat": "Thailand",
+    "behaviour": {
+      "carry": {
+        "mode": "bowl",
+        "point": "ground",
+        "vessel": {
+          "kind": "bowl",
+          "water": true,
+          "idle": "swim"
+        },
+        "fallback": "follow"
+      },
+      "reactions": {}
+    },
     "model": {
       "rig": "opc-fish-0"
     },
@@ -8177,7 +9271,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -8223,8 +9317,24 @@
       }
     ],
     "habitat": "Japan",
+    "behaviour": {
+      "carry": {
+        "mode": "bowl",
+        "point": "ground",
+        "vessel": {
+          "kind": "bowl",
+          "water": true,
+          "idle": "swim"
+        },
+        "fallback": "follow"
+      },
+      "reactions": {}
+    },
     "model": {
       "rig": "opc-fish-0"
+    },
+    "anatomy": {
+      "extras": ["spines"]
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -8257,7 +9367,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -8303,8 +9413,24 @@
       }
     ],
     "habitat": "Mexico",
+    "behaviour": {
+      "carry": {
+        "mode": "bowl",
+        "point": "ground",
+        "vessel": {
+          "kind": "bowl",
+          "water": true,
+          "idle": "swim"
+        },
+        "fallback": "follow"
+      },
+      "reactions": {}
+    },
     "model": {
       "rig": "opc-fish-0"
+    },
+    "anatomy": {
+      "extras": ["gills"]
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -8337,7 +9463,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -8383,8 +9509,26 @@
       }
     ],
     "habitat": "Mediterranean",
+    "behaviour": {
+      "carry": {
+        "mode": "bowl",
+        "point": "ground",
+        "vessel": {
+          "kind": "bowl",
+          "water": true,
+          "idle": "float"
+        },
+        "fallback": "follow"
+      },
+      "reactions": {}
+    },
     "model": {
       "rig": "opc-fish-0"
+    },
+    "anatomy": {
+      "tail": {
+        "kind": "prehensile"
+      }
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -8417,7 +9561,7 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -8463,8 +9607,26 @@
       }
     ],
     "habitat": "Pacific",
+    "behaviour": {
+      "carry": {
+        "mode": "bowl",
+        "point": "ground",
+        "vessel": {
+          "kind": "bowl",
+          "water": true,
+          "idle": "float"
+        },
+        "fallback": "follow"
+      },
+      "reactions": {}
+    },
     "model": {
       "rig": "opc-fish-0"
+    },
+    "anatomy": {
+      "tail": {
+        "kind": "none"
+      }
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -8579,14 +9741,20 @@
       "game": "Penny & Friends Pet Adventures",
       "home": "https://www.roblox.com/games/79578472307836",
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
       "coat": "#4af7c9",
       "accent": "#5fcfff",
-      "extra": ["#917dff", "#f590e4"]
+      "extra": ["#917dff", "#f590e4"],
+      "parts": {
+        "glow": "#5fcfff",
+        "tailTip": "#917dff",
+        "belly": "#a7cded"
+      }
     },
+    "dyeSlots": ["coat", "accent", "glow", "tailTip"],
     "size": {
       "length": 1.34,
       "unit": "studs"
@@ -8986,6 +10154,57 @@
     "model": {
       "rig": "opc-quad-0"
     },
+    "anatomy": {
+      "mouth": {
+        "kind": "mouth",
+        "tongue": "normal"
+      },
+      "head": {
+        "ears": "none",
+        "antennae": "long",
+        "nose": "none",
+        "eyes": {
+          "size": "huge"
+        }
+      },
+      "tail": {
+        "kind": "curled",
+        "bones": 2
+      },
+      "covering": {
+        "kind": "skin",
+        "patterns": ["gradient"]
+      },
+      "extras": ["glow", "belly"],
+      "custom": [
+        {
+          "id": "pennyfriends:auroraRibbons",
+          "like": "mane"
+        },
+        {
+          "id": "pennyfriends:chestStar",
+          "like": "glow"
+        }
+      ]
+    },
+    "treats": {
+      "diet": ["nectar"],
+      "items": [
+        {
+          "id": "stardust",
+          "name": "Stardust Drop",
+          "icon": "✨",
+          "diet": ["nectar"],
+          "eat": "sip",
+          "move": "starcatch",
+          "color": "extra1"
+        }
+      ]
+    },
+    "voice": {
+      "kind": "trill",
+      "perMinute": 4
+    },
     "acquire": "event",
     "portable": "cosmetic",
     "proof": {
@@ -9030,7 +10249,7 @@
         "revision": 1
       },
       "place": 79578472307836,
-      "revision": 1,
+      "revision": 2,
       "universe": 10775431255
     },
     "colors": {
@@ -9167,6 +10386,40 @@
     },
     "model": {
       "rig": "opc-quad-0"
+    },
+    "anatomy": {
+      "head": {
+        "ears": "floppy"
+      },
+      "tail": {
+        "kind": "small"
+      },
+      "covering": {
+        "length": "curly"
+      }
+    },
+    "treats": {
+      "diet": ["omnivore"],
+      "items": [
+        {
+          "id": "pb-biscuit",
+          "name": "Peanut Butter Biscuit",
+          "icon": "🍪",
+          "diet": ["nut"],
+          "eat": "chomp"
+        },
+        {
+          "id": "kibble",
+          "name": "Kibble Heart",
+          "icon": "🦴",
+          "diet": ["meat", "vegetable"],
+          "reaction": "playerJumps"
+        }
+      ]
+    },
+    "voice": {
+      "kind": "bark",
+      "perMinute": 4
     },
     "acquire": "free",
     "portable": "cosmetic",
