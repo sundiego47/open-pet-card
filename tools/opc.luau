@@ -202,7 +202,7 @@ local BODY = {
 	turtle = { "quad", "beak", {}, { ears = "none", nose = "slit" }, "stub", "claws", "claws", "none", "shell", nil, { "shell" } },
 	frog = { "quad", "mouth", { tongue = "long" }, { ears = "none", nose = "slit", eyes = { size = "big" } }, "none", "webbed", "webbed", "none", "skin", nil, {} },
 	fish = { "none", "mouth", {}, { ears = "none", nose = "none" }, "fin", "none", "none", "none", "scales", nil, {} },
-	crab = { "none", "mandibles", {}, { ears = "none", nose = "none", eyes = { stalks = true } }, "none", "claws", "claws", "none", "shell", nil, { "shell" } },
+	crab = { "quad", "mandibles", {}, { ears = "none", nose = "none", eyes = { stalks = true } }, "none", "claws", "claws", "none", "shell", nil, { "shell" } },
 	sloth = { "biped", "snout", { length = "flat" }, { ears = "tiny" }, "stub", "claws", "claws", "none", "fur", "long", {} },
 }
 BODY.other = BODY.quad

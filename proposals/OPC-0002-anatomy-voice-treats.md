@@ -39,7 +39,7 @@ The new fixtures are 10 valid vectors (a bird with a beak, wings and a fan tail;
 ## Unresolved questions
 
 - Should these additions publish as 0.2 instead of amending the 0.1 draft in place?
-- Should a crab keep the vessel default, or get a walking profile later?
+- A crab defaults to the quad plan (claws on the fore chains, walking legs on the hind chains), because the launch game's hermit crab walks. Should crabs get their own walking profile later?
 - Should each covering pattern get its own dye channel instead of one shared pattern channel?
 - Should unprefixed custom reaction names become invalid when the draft freezes?
 - Should the launch rig labels (opc-upright-0, opc-bird-0, opc-sloth-0) be migrated to opc-biped-0 in the published catalog?
