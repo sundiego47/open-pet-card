@@ -48,19 +48,7 @@ local json = [==[
       "maxLength": 40
     },
     "body": {
-      "enum": [
-        "quad",
-        "upright",
-        "bird",
-        "snake",
-        "lizard",
-        "turtle",
-        "frog",
-        "fish",
-        "crab",
-        "sloth",
-        "other"
-      ]
+      "$ref": "#/$defs/bodyKind"
     },
     "rarity": {
       "enum": [
@@ -97,17 +85,38 @@ local json = [==[
           "items": {
             "$ref": "#/$defs/hex"
           }
+        },
+        "parts": {
+          "type": "object",
+          "maxProperties": 12,
+          "description": "Optional colour per feature channel. Unlisted channels use coat.",
+          "propertyNames": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/dyeChannel"
+              },
+              {
+                "not": {
+                  "enum": [
+                    "coat",
+                    "accent"
+                  ]
+                }
+              }
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/hex"
+          }
         }
       }
     },
     "dyeSlots": {
       "type": "array",
       "uniqueItems": true,
+      "maxItems": 8,
       "items": {
-        "enum": [
-          "coat",
-          "accent"
-        ]
+        "$ref": "#/$defs/dyeChannel"
       }
     },
     "size": {
@@ -137,7 +146,14 @@ local json = [==[
           "neck",
           "back",
           "body",
-          "paws"
+          "paws",
+          "saddle",
+          "feet",
+          "hands",
+          "wings",
+          "tail",
+          "horns",
+          "pouch"
         ]
       }
     },
@@ -250,6 +266,15 @@ local json = [==[
         },
         "texture": {
           "$ref": "#/$defs/assetId"
+        },
+        "addons": {
+          "type": "array",
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^opc-[a-z]+-[0-9]+(?![\\s\\S])"
+          }
         }
       }
     },
@@ -425,6 +450,114 @@ local json = [==[
     },
     "pack": {
       "$ref": "#/$defs/remote"
+    },
+    "anatomy": {
+      "$ref": "#/$defs/anatomy"
+    },
+    "treats": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "diet": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/dietTag"
+          }
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/treat"
+          }
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "silent",
+            "bark",
+            "yip",
+            "howl",
+            "meow",
+            "purr",
+            "chirp",
+            "squawk",
+            "hoot",
+            "quack",
+            "honk",
+            "trill",
+            "squeak",
+            "snort",
+            "grunt",
+            "bleat",
+            "hiss",
+            "croak",
+            "click",
+            "bubble",
+            "trumpet",
+            "chitter"
+          ]
+        },
+        "events": {
+          "type": "object",
+          "maxProperties": 16,
+          "propertyNames": {
+            "type": "string",
+            "anyOf": [
+              {
+                "$ref": "#/$defs/voiceEvent"
+              },
+              {
+                "$ref": "#/$defs/prefixed"
+              }
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/voiceEntry"
+          }
+        },
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "footstep": {
+              "$ref": "#/$defs/bodySound"
+            },
+            "wingFlap": {
+              "$ref": "#/$defs/bodySound"
+            },
+            "tailThump": {
+              "$ref": "#/$defs/bodySound"
+            },
+            "splash": {
+              "$ref": "#/$defs/bodySound"
+            },
+            "shellClack": {
+              "$ref": "#/$defs/bodySound"
+            },
+            "rattle": {
+              "$ref": "#/$defs/bodySound"
+            },
+            "shake": {
+              "$ref": "#/$defs/bodySound"
+            }
+          }
+        },
+        "perMinute": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "description": "Requested ceiling on voice events per minute. Readers apply the lower of this and their own."
+        }
+      }
     }
   },
   "allOf": [
@@ -528,15 +661,13 @@ local json = [==[
       "additionalProperties": false,
       "properties": {
         "kind": {
-          "enum": [
-            "glow",
-            "aura",
-            "trail",
-            "burst",
-            "sparkle",
-            "ribbon",
-            "prop",
-            "light"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/coreCue"
+            },
+            {
+              "$ref": "#/$defs/prefixed"
+            }
           ]
         },
         "color": {
@@ -552,6 +683,9 @@ local json = [==[
           "type": "integer",
           "minimum": 1,
           "maximum": 8000
+        },
+        "fallback": {
+          "$ref": "#/$defs/coreCue"
         }
       },
       "required": [
@@ -745,7 +879,8 @@ local json = [==[
             "perch",
             "hover",
             "swim",
-            "hand"
+            "hand",
+            "bowl"
           ]
         },
         "point": {
@@ -776,11 +911,66 @@ local json = [==[
         },
         "fallback": {
           "const": "follow"
+        },
+        "vessel": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "bowl",
+                "tank",
+                "terrarium",
+                "jar",
+                "shell",
+                "basket",
+                "pouch"
+              ]
+            },
+            "water": {
+              "type": "boolean"
+            },
+            "idle": {
+              "enum": [
+                "swim",
+                "float",
+                "coil",
+                "burrow",
+                "bask",
+                "hide",
+                "perch"
+              ]
+            }
+          }
         }
       },
       "required": [
         "mode",
         "point"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "bowl"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "vessel"
+            ]
+          },
+          "else": {
+            "properties": {
+              "vessel": false
+            }
+          }
+        }
       ]
     },
     "reaction": {
@@ -798,6 +988,9 @@ local json = [==[
             "follow",
             "attached"
           ]
+        },
+        "fallback": {
+          "$ref": "#/$defs/coreEvent"
         }
       },
       "required": [
@@ -818,8 +1011,15 @@ local json = [==[
           "propertyNames": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 32,
-            "pattern": "^[A-Za-z][A-Za-z0-9]*(?![\\s\\S])"
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "pattern": "^[A-Za-z][A-Za-z0-9]*(?![\\s\\S])"
+              },
+              {
+                "$ref": "#/$defs/prefixed"
+              }
+            ]
           },
           "additionalProperties": {
             "$ref": "#/$defs/reaction"
@@ -882,7 +1082,72 @@ local json = [==[
         "HindLoL",
         "HindLoR",
         "HindPawL",
-        "HindPawR"
+        "HindPawR",
+        "ArmUpL",
+        "ArmUpR",
+        "ArmLoL",
+        "ArmLoR",
+        "HandL",
+        "HandR",
+        "LegUpL",
+        "LegUpR",
+        "LegLoL",
+        "LegLoR",
+        "FootL",
+        "FootR",
+        "ToeL",
+        "ToeR",
+        "WingUpL",
+        "WingUpR",
+        "WingLoL",
+        "WingLoR",
+        "WingTipL",
+        "WingTipR",
+        "WingFeatherL1",
+        "WingFeatherL2",
+        "WingFeatherL3",
+        "WingFeatherR1",
+        "WingFeatherR2",
+        "WingFeatherR3",
+        "Tail3",
+        "Tail4",
+        "Tail5",
+        "Tail6",
+        "Tail7",
+        "Tail8",
+        "TailTip",
+        "EarL2",
+        "EarR2",
+        "Horn",
+        "HornL",
+        "HornR",
+        "AntlerL",
+        "AntlerR",
+        "Crest",
+        "Mane",
+        "Frill",
+        "AntennaL1",
+        "AntennaL2",
+        "AntennaR1",
+        "AntennaR2",
+        "WhiskerL",
+        "WhiskerR",
+        "Wattle",
+        "Trunk1",
+        "Trunk2",
+        "Trunk3",
+        "Trunk4",
+        "Tongue1",
+        "Tongue2",
+        "MandibleL",
+        "MandibleR",
+        "Pouch",
+        "Hump",
+        "Belly",
+        "Shell",
+        "GillL",
+        "GillR",
+        "Dewlap"
       ]
     },
     "frame": {
@@ -1036,8 +1301,15 @@ local json = [==[
         "kind": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 32,
-          "pattern": "^[A-Za-z][A-Za-z0-9]*(?![\\s\\S])"
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "pattern": "^[A-Za-z][A-Za-z0-9]*(?![\\s\\S])"
+            },
+            {
+              "$ref": "#/$defs/prefixed"
+            }
+          ]
         },
         "color": {
           "type": "string",
@@ -1052,6 +1324,9 @@ local json = [==[
           "type": "integer",
           "minimum": 1,
           "maximum": 8000
+        },
+        "fallback": {
+          "$ref": "#/$defs/coreCue"
         }
       },
       "required": [
@@ -1116,6 +1391,9 @@ local json = [==[
             "follow",
             "attached"
           ]
+        },
+        "fallback": {
+          "$ref": "#/$defs/coreEvent"
         }
       },
       "required": [
@@ -1136,8 +1414,15 @@ local json = [==[
           "propertyNames": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 32,
-            "pattern": "^[A-Za-z][A-Za-z0-9]*(?![\\s\\S])"
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "pattern": "^[A-Za-z][A-Za-z0-9]*(?![\\s\\S])"
+              },
+              {
+                "$ref": "#/$defs/prefixed"
+              }
+            ]
           },
           "additionalProperties": {
             "$ref": "#/$defs/remoteReaction"
@@ -1147,6 +1432,636 @@ local json = [==[
       "required": [
         "carry",
         "reactions"
+      ]
+    },
+    "prefixed": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9-]*:[A-Za-z][A-Za-z0-9]*(?![\\s\\S])",
+      "description": "creator:name. The creator slug owns the meaning (same registry as x)."
+    },
+    "bodyKind": {
+      "enum": [
+        "quad",
+        "upright",
+        "bird",
+        "snake",
+        "lizard",
+        "turtle",
+        "frog",
+        "fish",
+        "crab",
+        "sloth",
+        "other"
+      ]
+    },
+    "footKind": {
+      "enum": [
+        "paws",
+        "pads",
+        "hooves",
+        "talons",
+        "claws",
+        "webbed",
+        "hands",
+        "flippers",
+        "none"
+      ]
+    },
+    "mouthKind": {
+      "enum": [
+        "snout",
+        "muzzle",
+        "beak",
+        "bill",
+        "trunk",
+        "mandibles",
+        "mouth"
+      ]
+    },
+    "dyeChannel": {
+      "enum": [
+        "coat",
+        "accent",
+        "belly",
+        "muzzle",
+        "nose",
+        "eyes",
+        "ears",
+        "mane",
+        "crest",
+        "horns",
+        "beak",
+        "wing",
+        "tail",
+        "tailTip",
+        "feet",
+        "shell",
+        "pattern",
+        "glow"
+      ]
+    },
+    "dietTag": {
+      "enum": [
+        "herbivore",
+        "carnivore",
+        "omnivore",
+        "insectivore",
+        "seed",
+        "nectar",
+        "fish",
+        "fruit",
+        "vegetable",
+        "grass",
+        "leaf",
+        "nut",
+        "meat",
+        "bug",
+        "plankton",
+        "pellet"
+      ]
+    },
+    "coreEvent": {
+      "enum": [
+        "playerIdle",
+        "playerJumps",
+        "playerSits",
+        "playerEmotes",
+        "petNearby",
+        "day",
+        "night",
+        "entersWater",
+        "afterMove"
+      ]
+    },
+    "coreCue": {
+      "enum": [
+        "glow",
+        "aura",
+        "trail",
+        "burst",
+        "sparkle",
+        "ribbon",
+        "prop",
+        "light"
+      ]
+    },
+    "featureKey": {
+      "enum": [
+        "ears",
+        "horns",
+        "antlers",
+        "crest",
+        "comb",
+        "mane",
+        "frill",
+        "antennae",
+        "whiskers",
+        "wattle",
+        "trunk",
+        "tongue",
+        "tail",
+        "wings",
+        "pouch",
+        "hump",
+        "belly",
+        "shell",
+        "glow",
+        "gills",
+        "spines",
+        "dewlap",
+        "cheeks",
+        "none"
+      ]
+    },
+    "anatomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional body description. Omitted members take the defaults derived from body (spec 5.4).",
+      "properties": {
+        "plan": {
+          "enum": [
+            "quad",
+            "biped",
+            "none"
+          ],
+          "description": "Leg plan. none = no walking rig; the critter travels in a vessel (carry mode bowl)."
+        },
+        "mouth": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "$ref": "#/$defs/mouthKind"
+            },
+            "length": {
+              "enum": [
+                "flat",
+                "short",
+                "medium",
+                "long"
+              ]
+            },
+            "beak": {
+              "enum": [
+                "short",
+                "hooked",
+                "long",
+                "wide",
+                "spoon",
+                "crossed",
+                "cone"
+              ]
+            },
+            "tongue": {
+              "enum": [
+                "none",
+                "normal",
+                "long",
+                "forked"
+              ]
+            },
+            "teeth": {
+              "enum": [
+                "none",
+                "small",
+                "buck",
+                "fangs",
+                "tusks"
+              ]
+            },
+            "whiskers": {
+              "type": "boolean"
+            },
+            "wattle": {
+              "type": "boolean"
+            },
+            "jowls": {
+              "type": "boolean"
+            }
+          }
+        },
+        "head": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ears": {
+              "enum": [
+                "none",
+                "tiny",
+                "small",
+                "pointy",
+                "big",
+                "rounded",
+                "floppy",
+                "long",
+                "lop",
+                "tufted",
+                "fins"
+              ]
+            },
+            "horns": {
+              "enum": [
+                "none",
+                "nubs",
+                "short",
+                "curled",
+                "long",
+                "single"
+              ]
+            },
+            "antlers": {
+              "enum": [
+                "none",
+                "nubs",
+                "branched",
+                "palmate"
+              ]
+            },
+            "crest": {
+              "enum": [
+                "none",
+                "feather",
+                "spiky",
+                "fin",
+                "casque"
+              ]
+            },
+            "comb": {
+              "type": "boolean"
+            },
+            "mane": {
+              "enum": [
+                "none",
+                "short",
+                "long",
+                "ruff"
+              ]
+            },
+            "frill": {
+              "type": "boolean"
+            },
+            "antennae": {
+              "enum": [
+                "none",
+                "short",
+                "long",
+                "feathery"
+              ]
+            },
+            "nose": {
+              "enum": [
+                "none",
+                "button",
+                "wet",
+                "pig",
+                "slit",
+                "nares"
+              ]
+            },
+            "eyes": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8
+                },
+                "size": {
+                  "enum": [
+                    "small",
+                    "normal",
+                    "big",
+                    "huge"
+                  ]
+                },
+                "stalks": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "tail": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "none",
+                "stub",
+                "small",
+                "medium",
+                "long",
+                "fluffy",
+                "curled",
+                "prehensile",
+                "fan",
+                "flat",
+                "club",
+                "rattle",
+                "plume",
+                "thick",
+                "fin"
+              ]
+            },
+            "bones": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "length": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3,
+              "description": "Tail length in neutral body lengths."
+            }
+          }
+        },
+        "feet": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fore": {
+              "$ref": "#/$defs/footKind"
+            },
+            "hind": {
+              "$ref": "#/$defs/footKind"
+            }
+          }
+        },
+        "wings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "none",
+                "feathered",
+                "membrane",
+                "insect",
+                "flipper",
+                "tiny"
+              ]
+            },
+            "flight": {
+              "enum": [
+                "none",
+                "flap",
+                "glide",
+                "fly"
+              ]
+            },
+            "feathers": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          }
+        },
+        "covering": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "fur",
+                "feathers",
+                "scales",
+                "shell",
+                "quills",
+                "skin",
+                "wool"
+              ]
+            },
+            "length": {
+              "enum": [
+                "short",
+                "long",
+                "curly"
+              ]
+            },
+            "patterns": {
+              "type": "array",
+              "maxItems": 4,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "spots",
+                  "stripes",
+                  "patches",
+                  "gradient",
+                  "rings",
+                  "mask",
+                  "socks",
+                  "tip",
+                  "speckles",
+                  "bands"
+                ]
+              }
+            }
+          }
+        },
+        "extras": {
+          "type": "array",
+          "maxItems": 9,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "pouch",
+              "hump",
+              "belly",
+              "shell",
+              "glow",
+              "gills",
+              "spines",
+              "dewlap",
+              "cheeks"
+            ]
+          }
+        },
+        "custom": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "like"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/prefixed"
+              },
+              "like": {
+                "$ref": "#/$defs/featureKey"
+              }
+            }
+          }
+        }
+      }
+    },
+    "treat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "diet"
+      ],
+      "description": "A cosmetic snack gesture. Never priced, stocked, consumed, rewarded or tied to a need or stat.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_-]+(?![\\s\\S])"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "icon": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "diet": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/dietTag"
+          }
+        },
+        "bodies": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 11,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/bodyKind"
+          }
+        },
+        "mouths": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/mouthKind"
+          }
+        },
+        "eat": {
+          "enum": [
+            "peck",
+            "chomp",
+            "nibble",
+            "lick",
+            "trunk",
+            "gulp",
+            "sip"
+          ]
+        },
+        "reaction": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "move": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_-]+(?![\\s\\S])"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^(coat|accent|extra[1-8])(?![\\s\\S])"
+        }
+      }
+    },
+    "voiceEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sound"
+      ],
+      "properties": {
+        "sound": {
+          "$ref": "#/$defs/assetId"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pitch": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 2
+          }
+        },
+        "cooldownMs": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 60000,
+          "description": "Minimum gap between plays. Default 2000."
+        }
+      }
+    },
+    "bodySound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sound"
+      ],
+      "properties": {
+        "sound": {
+          "$ref": "#/$defs/assetId"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pitch": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 2
+          }
+        },
+        "cooldownMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 60000,
+          "description": "Minimum gap between plays. Default 250."
+        }
+      }
+    },
+    "voiceEvent": {
+      "enum": [
+        "greet",
+        "happy",
+        "sad",
+        "hungry",
+        "eat",
+        "drink",
+        "sleep",
+        "alert",
+        "curious",
+        "trickDone",
+        "chatter",
+        "petted"
       ]
     }
   }

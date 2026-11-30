@@ -1,0 +1,43 @@
+{
+  "opc": "0.1",
+  "id": "demo/pet",
+  "name": "猫🐈",
+  "species": "cat",
+  "body": "fish",
+  "colors": {
+    "coat": "#ffffff"
+  },
+  "wear": [],
+  "acquire": "free",
+  "portable": "cosmetic",
+  "proof": {
+    "kind": "none"
+  },
+  "source": {
+    "creator": "demo",
+    "game": "Cat café"
+  },
+  "origin": {
+    "universe": 1,
+    "place": 2,
+    "game": "Cat café",
+    "creator": {
+      "kind": "group",
+      "id": 3
+    },
+    "createdAt": "2024-02-29T12:30:00Z",
+    "revision": 1,
+    "home": "https://www.roblox.com/games/2",
+    "art": {
+      "credit": "Cat café",
+      "license": "CC0-1.0"
+    }
+  },
+  "behaviour": {
+    "carry": {
+      "mode": "bowl",
+      "point": "handL"
+    },
+    "reactions": {}
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "opc": "0.1",
+  "id": "demo/pet",
+  "name": "Bubbles",
+  "species": "goldfish",
+  "body": "fish",
+  "colors": {
+    "coat": "#ffffff"
+  },
+  "wear": [
+    "head"
+  ],
+  "acquire": "free",
+  "portable": "cosmetic",
+  "proof": {
+    "kind": "none"
+  },
+  "source": {
+    "creator": "demo",
+    "game": "Cat café"
+  },
+  "origin": {
+    "universe": 1,
+    "place": 2,
+    "game": "Cat café",
+    "creator": {
+      "kind": "group",
+      "id": 3
+    },
+    "createdAt": "2024-02-29T12:30:00Z",
+    "revision": 1,
+    "home": "https://www.roblox.com/games/2",
+    "art": {
+      "credit": "Cat café",
+      "license": "CC0-1.0"
+    }
+  },
+  "anatomy": {
+    "plan": "none",
+    "tail": {
+      "kind": "fin",
+      "bones": 2
+    }
+  },
+  "behaviour": {
+    "carry": {
+      "mode": "bowl",
+      "point": "handR",
+      "vessel": {
+        "kind": "bowl",
+        "water": true,
+        "idle": "swim"
+      },
+      "fallback": "follow"
+    },
+    "reactions": {}
+  },
+  "voice": {
+    "kind": "bubble",
+    "body": {
+      "splash": {
+        "sound": 1001,
+        "volume": 0.2
+      }
+    }
+  },
+  "treats": {
+    "items": [
+      {
+        "id": "flakes",
+        "name": "Fish Flakes",
+        "diet": [
+          "pellet"
+        ],
+        "bodies": [
+          "fish"
+        ],
+        "eat": "gulp"
+      }
+    ]
+  }
+}

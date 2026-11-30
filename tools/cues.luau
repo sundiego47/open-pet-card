@@ -18,10 +18,19 @@ local function attachment(root, position)
 	return a
 end
 
-local function effect(root, cue, color, radius)
+local function effect(root, cue, color, radius, host)
+	local kind = cue.kind
+	if OPC.isPrefixed(kind) then
+		-- a host that registered this custom effect draws it; everyone else plays the core fallback
+		local custom = host and host.effects and host.effects[kind]
+		if type(custom) == "function" then
+			local ok, finish = pcall(custom, root, cue, color, radius)
+			if ok and type(finish) == "function" then return finish end
+		end
+		kind = cue.fallback
+	end
 	local a = attachment(root, Vector3.new(0, radius * 0.25, 0))
 	local b
-	local kind = cue.kind
 	if kind == "trail" or kind == "ribbon" or kind == "prop" then
 		b = attachment(root, Vector3.new(radius * 0.4, radius * 0.6, 0))
 		local line = Instance.new(if kind == "trail" then "Trail" else "Beam")
@@ -169,7 +178,7 @@ local function start(root, card, move, show, host)
 		for _, cue in show.cues do
 			task.delay(cue.atMs / 1000, function()
 				if stopped or not root.Parent or os.clock() >= deadline then return end
-				local remove = effect(root, cue, tint(card, cue.color), radius)
+				local remove = effect(root, cue, tint(card, cue.color), radius, host)
 				keep(remove)
 				task.delay(cue.forMs / 1000, function() if not stopped then remove() end end)
 			end)
@@ -186,10 +195,24 @@ function Player.play(root, card, id, host)
 	return nil, "unknown"
 end
 
+-- The reaction a host plays for one of its offered events. A prefixed custom reaction the host does not
+-- offer may stand in for its declared core fallback event when the card has no reaction of its own for it.
+function Player.reactionFor(card, event, host)
+	if not (host.events and host.events[event]) then return nil end
+	local reactions = card.behaviour and card.behaviour.reactions or {}
+	if reactions[event] then return reactions[event] end
+	if not OPC.CORE_EVENTS[event] then return nil end
+	local names = {}
+	for name, r in reactions do
+		if r.fallback == event and not host.events[name] then table.insert(names, name) end
+	end
+	table.sort(names)
+	return names[1] and reactions[names[1]]
+end
+
 function Player.ambient(root, card, event, host)
 	if #OPC.check(card) > 0 then return nil, "invalid" end
-	if not (host.events and host.events[event]) then return nil, "ignored" end
-	local reaction = card.behaviour and card.behaviour.reactions[event]
+	local reaction = Player.reactionFor(card, event, host)
 	if not reaction then return nil, "ignored" end
 	return start(root, card, reaction, reaction.show, host)
 end

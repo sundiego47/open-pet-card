@@ -1,0 +1,264 @@
+{
+  "opc": "0.1",
+  "id": "demo/pet",
+  "name": "Rusty",
+  "species": "setter",
+  "body": "quad",
+  "colors": {
+    "coat": "#a04020",
+    "accent": "#f0e0d0"
+  },
+  "wear": [
+    "head",
+    "face",
+    "neck",
+    "back",
+    "body",
+    "paws",
+    "tail",
+    "saddle"
+  ],
+  "acquire": "free",
+  "portable": "cosmetic",
+  "proof": {
+    "kind": "none"
+  },
+  "source": {
+    "creator": "demo",
+    "game": "Cat café"
+  },
+  "origin": {
+    "universe": 1,
+    "place": 2,
+    "game": "Cat café",
+    "creator": {
+      "kind": "group",
+      "id": 3
+    },
+    "createdAt": "2024-02-29T12:30:00Z",
+    "revision": 1,
+    "home": "https://www.roblox.com/games/2",
+    "art": {
+      "credit": "Cat café",
+      "license": "CC0-1.0"
+    }
+  },
+  "anatomy": {
+    "mouth": {
+      "kind": "snout",
+      "length": "long",
+      "tongue": "normal",
+      "jowls": true
+    },
+    "head": {
+      "ears": "floppy"
+    },
+    "tail": {
+      "kind": "long",
+      "bones": 4,
+      "length": 0.7
+    },
+    "covering": {
+      "kind": "fur",
+      "length": "long"
+    }
+  },
+  "dyeSlots": [
+    "coat",
+    "accent",
+    "ears",
+    "tailTip",
+    "muzzle"
+  ],
+  "moves": [
+    {
+      "id": "speak",
+      "kind": "common",
+      "name": "Speak"
+    },
+    {
+      "id": "sit",
+      "kind": "common",
+      "name": "Sit"
+    }
+  ],
+  "behaviour": {
+    "carry": {
+      "mode": "follow",
+      "point": "ground"
+    },
+    "reactions": {
+      "afterMove": {
+        "base": "sit",
+        "show": {
+          "durationMs": 1200,
+          "cues": [
+            {
+              "kind": "sparkle",
+              "atMs": 0,
+              "forMs": 400,
+              "color": "coat"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "voice": {
+    "kind": "bark",
+    "events": {
+      "greet": {
+        "sound": 1000,
+        "volume": 0.5,
+        "pitch": [
+          0.95,
+          1.05
+        ],
+        "cooldownMs": 3000
+      },
+      "happy": {
+        "sound": 1001,
+        "volume": 0.5,
+        "pitch": [
+          0.95,
+          1.05
+        ],
+        "cooldownMs": 3000
+      },
+      "sad": {
+        "sound": 1002,
+        "volume": 0.5,
+        "pitch": [
+          0.95,
+          1.05
+        ],
+        "cooldownMs": 3000
+      },
+      "hungry": {
+        "sound": 1003,
+        "volume": 0.5,
+        "pitch": [
+          0.95,
+          1.05
+        ],
+        "cooldownMs": 3000
+      },
+      "eat": {
+        "sound": 1004,
+        "volume": 0.5,
+        "pitch": [
+          0.95,
+          1.05
+        ],
+        "cooldownMs": 3000
+      },
+      "drink": {
+        "sound": 1005,
+        "volume": 0.5,
+        "pitch": [
+          0.95,
+          1.05
+        ],
+        "cooldownMs": 3000
+      },
+      "sleep": {
+        "sound": 1006,
+        "volume": 0.5,
+        "pitch": [
+          0.95,
+          1.05
+        ],
+        "cooldownMs": 3000
+      },
+      "alert": {
+        "sound": 1007,
+        "volume": 0.5,
+        "pitch": [
+          0.95,
+          1.05
+        ],
+        "cooldownMs": 3000
+      },
+      "curious": {
+        "sound": 1008,
+        "volume": 0.5,
+        "pitch": [
+          0.95,
+          1.05
+        ],
+        "cooldownMs": 3000
+      },
+      "trickDone": {
+        "sound": 1009,
+        "volume": 0.5,
+        "pitch": [
+          0.95,
+          1.05
+        ],
+        "cooldownMs": 3000
+      },
+      "chatter": {
+        "sound": 1010,
+        "volume": 0.5,
+        "pitch": [
+          0.95,
+          1.05
+        ],
+        "cooldownMs": 3000
+      },
+      "petted": {
+        "sound": 1011,
+        "volume": 0.5,
+        "pitch": [
+          0.95,
+          1.05
+        ],
+        "cooldownMs": 3000
+      }
+    },
+    "body": {
+      "footstep": {
+        "sound": 1020,
+        "volume": 0.2,
+        "cooldownMs": 150
+      },
+      "tailThump": {
+        "sound": 1021
+      },
+      "shake": {
+        "sound": 1022
+      }
+    },
+    "perMinute": 6
+  },
+  "treats": {
+    "diet": [
+      "omnivore"
+    ],
+    "items": [
+      {
+        "id": "biscuit",
+        "name": "Biscuit",
+        "icon": "🦴",
+        "diet": [
+          "meat",
+          "vegetable"
+        ],
+        "mouths": [
+          "snout"
+        ],
+        "eat": "chomp",
+        "move": "speak",
+        "color": "accent"
+      },
+      {
+        "id": "apple",
+        "name": "Apple Slice",
+        "diet": [
+          "fruit"
+        ],
+        "reaction": "afterMove"
+      }
+    ]
+  }
+}

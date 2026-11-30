@@ -1,0 +1,143 @@
+{
+  "opc": "0.1",
+  "id": "demo/pet",
+  "name": "Kiri",
+  "species": "cockatiel",
+  "body": "bird",
+  "colors": {
+    "coat": "#d8d0c0",
+    "accent": "#f0c020",
+    "parts": {
+      "beak": "#a09080",
+      "wing": "#bbb2a0",
+      "tailTip": "#806850",
+      "crest": "#f0c020"
+    }
+  },
+  "wear": [
+    "head",
+    "face",
+    "neck",
+    "wings",
+    "tail",
+    "feet"
+  ],
+  "acquire": "free",
+  "portable": "cosmetic",
+  "proof": {
+    "kind": "none"
+  },
+  "source": {
+    "creator": "demo",
+    "game": "Cat café"
+  },
+  "origin": {
+    "universe": 1,
+    "place": 2,
+    "game": "Cat café",
+    "creator": {
+      "kind": "group",
+      "id": 3
+    },
+    "createdAt": "2024-02-29T12:30:00Z",
+    "revision": 1,
+    "home": "https://www.roblox.com/games/2",
+    "art": {
+      "credit": "Cat café",
+      "license": "CC0-1.0"
+    }
+  },
+  "dyeSlots": [
+    "coat",
+    "accent",
+    "beak",
+    "wing",
+    "tailTip",
+    "crest"
+  ],
+  "anatomy": {
+    "mouth": {
+      "kind": "beak",
+      "beak": "hooked"
+    },
+    "head": {
+      "crest": "feather"
+    },
+    "wings": {
+      "kind": "feathered",
+      "flight": "fly",
+      "feathers": 3
+    },
+    "tail": {
+      "kind": "fan",
+      "bones": 2,
+      "length": 0.6
+    },
+    "feet": {
+      "hind": "talons"
+    }
+  },
+  "model": {
+    "rig": "opc-biped-0",
+    "addons": [
+      "opc-wing-0"
+    ]
+  },
+  "moves": [
+    {
+      "id": "fanflash",
+      "kind": "signature",
+      "name": "Fan Flash",
+      "base": "wave",
+      "show": {
+        "durationMs": 1600,
+        "cues": [
+          {
+            "kind": "sparkle",
+            "atMs": 0,
+            "forMs": 400,
+            "color": "coat"
+          }
+        ],
+        "frames": [
+          {
+            "atMs": 300,
+            "bone": "WingUpL",
+            "angles": [
+              0,
+              -90,
+              0
+            ]
+          },
+          {
+            "atMs": 300,
+            "bone": "WingUpR",
+            "angles": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "atMs": 500,
+            "bone": "TailTip",
+            "angles": [
+              20,
+              0,
+              0
+            ]
+          },
+          {
+            "atMs": 600,
+            "bone": "Crest",
+            "angles": [
+              -30,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

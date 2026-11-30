@@ -1,0 +1,89 @@
+{
+  "opc": "0.1",
+  "id": "demo/pet",
+  "name": "Dot",
+  "species": "poison dart frog",
+  "body": "frog",
+  "colors": {
+    "coat": "#ffffff"
+  },
+  "wear": [
+    "head",
+    "face"
+  ],
+  "acquire": "free",
+  "portable": "cosmetic",
+  "proof": {
+    "kind": "none"
+  },
+  "source": {
+    "creator": "demo",
+    "game": "Cat café"
+  },
+  "origin": {
+    "universe": 1,
+    "place": 2,
+    "game": "Cat café",
+    "creator": {
+      "kind": "group",
+      "id": 3
+    },
+    "createdAt": "2024-02-29T12:30:00Z",
+    "revision": 1,
+    "home": "https://www.roblox.com/games/2",
+    "art": {
+      "credit": "Cat café",
+      "license": "CC0-1.0"
+    }
+  },
+  "anatomy": {
+    "tail": {
+      "kind": "none"
+    },
+    "head": {
+      "eyes": {
+        "size": "huge"
+      }
+    },
+    "covering": {
+      "kind": "skin",
+      "patterns": [
+        "spots"
+      ]
+    }
+  },
+  "dyeSlots": [
+    "coat",
+    "pattern",
+    "eyes"
+  ],
+  "voice": {
+    "events": {
+      "happy": {
+        "sound": 1001
+      },
+      "hungry": {
+        "sound": 1002,
+        "cooldownMs": 10000
+      }
+    },
+    "perMinute": 4
+  },
+  "treats": {
+    "diet": [
+      "insectivore"
+    ],
+    "items": [
+      {
+        "id": "cricket",
+        "name": "Cricket",
+        "diet": [
+          "bug"
+        ],
+        "mouths": [
+          "mouth"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "opc": "0.1",
+  "id": "demo/pet",
+  "name": "Mix",
+  "species": "chimera",
+  "body": "upright",
+  "colors": {
+    "coat": "#ffffff",
+    "parts": {
+      "tail": "#ccbbaa",
+      "feet": "#332211",
+      "ears": "#ffeedd",
+      "pattern": "#000000"
+    }
+  },
+  "wear": [
+    "head",
+    "face",
+    "neck",
+    "back",
+    "body",
+    "feet",
+    "hands",
+    "tail",
+    "horns",
+    "pouch"
+  ],
+  "acquire": "free",
+  "portable": "cosmetic",
+  "proof": {
+    "kind": "none"
+  },
+  "source": {
+    "creator": "demo",
+    "game": "Cat café"
+  },
+  "origin": {
+    "universe": 1,
+    "place": 2,
+    "game": "Cat café",
+    "creator": {
+      "kind": "group",
+      "id": 3
+    },
+    "createdAt": "2024-02-29T12:30:00Z",
+    "revision": 1,
+    "home": "https://www.roblox.com/games/2",
+    "art": {
+      "credit": "Cat café",
+      "license": "CC0-1.0"
+    }
+  },
+  "anatomy": {
+    "plan": "biped",
+    "mouth": {
+      "kind": "trunk",
+      "length": "medium",
+      "tongue": "long",
+      "teeth": "tusks",
+      "whiskers": true,
+      "wattle": true,
+      "jowls": true
+    },
+    "head": {
+      "ears": "tufted",
+      "horns": "single",
+      "antlers": "branched",
+      "crest": "spiky",
+      "comb": true,
+      "mane": "ruff",
+      "frill": true,
+      "antennae": "feathery",
+      "nose": "pig",
+      "eyes": {
+        "count": 3,
+        "size": "big",
+        "stalks": false
+      }
+    },
+    "tail": {
+      "kind": "prehensile",
+      "bones": 8,
+      "length": 1.5
+    },
+    "feet": {
+      "fore": "hands",
+      "hind": "hooves"
+    },
+    "wings": {
+      "kind": "none"
+    },
+    "covering": {
+      "kind": "wool",
+      "length": "curly",
+      "patterns": [
+        "stripes",
+        "gradient",
+        "socks",
+        "tip"
+      ]
+    },
+    "extras": [
+      "pouch",
+      "hump",
+      "belly",
+      "gills",
+      "dewlap",
+      "cheeks"
+    ],
+    "custom": [
+      {
+        "id": "demo:sparkFeelers",
+        "like": "antennae"
+      },
+      {
+        "id": "demo:moonSpots",
+        "like": "none"
+      }
+    ]
+  },
+  "dyeSlots": [
+    "coat",
+    "accent",
+    "belly",
+    "muzzle",
+    "nose",
+    "mane",
+    "crest",
+    "horns"
+  ]
+}

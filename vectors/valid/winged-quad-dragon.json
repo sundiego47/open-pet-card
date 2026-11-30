@@ -1,0 +1,107 @@
+{
+  "opc": "0.1",
+  "id": "demo/pet",
+  "name": "Ember",
+  "species": "dragon",
+  "body": "other",
+  "colors": {
+    "coat": "#40a060",
+    "accent": "#e0c040",
+    "parts": {
+      "horns": "#f0e0c0",
+      "wing": "#307050",
+      "glow": "#ff8020"
+    }
+  },
+  "wear": [
+    "head",
+    "horns",
+    "wings",
+    "tail",
+    "saddle",
+    "paws"
+  ],
+  "acquire": "free",
+  "portable": "cosmetic",
+  "proof": {
+    "kind": "none"
+  },
+  "source": {
+    "creator": "demo",
+    "game": "Cat café"
+  },
+  "origin": {
+    "universe": 1,
+    "place": 2,
+    "game": "Cat café",
+    "creator": {
+      "kind": "group",
+      "id": 3
+    },
+    "createdAt": "2024-02-29T12:30:00Z",
+    "revision": 1,
+    "home": "https://www.roblox.com/games/2",
+    "art": {
+      "credit": "Cat café",
+      "license": "CC0-1.0"
+    }
+  },
+  "anatomy": {
+    "plan": "quad",
+    "head": {
+      "horns": "curled",
+      "frill": true,
+      "ears": "none"
+    },
+    "mouth": {
+      "kind": "snout",
+      "length": "long",
+      "teeth": "fangs",
+      "tongue": "forked"
+    },
+    "tail": {
+      "kind": "club"
+    },
+    "feet": {
+      "fore": "claws",
+      "hind": "claws"
+    },
+    "wings": {
+      "kind": "membrane",
+      "flight": "glide"
+    },
+    "covering": {
+      "kind": "scales"
+    },
+    "extras": [
+      "glow",
+      "spines"
+    ]
+  },
+  "dyeSlots": [
+    "coat",
+    "accent",
+    "horns",
+    "wing",
+    "glow"
+  ],
+  "model": {
+    "rig": "opc-quad-0",
+    "addons": [
+      "opc-wing-0"
+    ]
+  },
+  "voice": {
+    "body": {
+      "wingFlap": {
+        "sound": 1001
+      },
+      "tailThump": {
+        "sound": 1002
+      },
+      "footstep": {
+        "sound": 1003
+      }
+    }
+  }
+}

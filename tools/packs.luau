@@ -14,7 +14,8 @@ local function project(show, scope)
 	safe.scope = narrow(show.scope or "self", scope)
 	safe.cues = {}
 	for _, cue in show.cues do
-		if cues[cue.kind] then table.insert(safe.cues, cue) end
+		-- keep core cues and prefixed custom cues that carry a core fallback; drop unknown bare kinds
+		if cues[cue.kind] or (OPC.isPrefixed(cue.kind) and cues[cue.fallback or ""]) then table.insert(safe.cues, cue) end
 	end
 	return safe
 end

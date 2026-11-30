@@ -1,0 +1,91 @@
+{
+  "opc": "0.1",
+  "id": "demo/pet",
+  "name": "猫🐈",
+  "species": "cat",
+  "body": "quad",
+  "colors": {
+    "coat": "#ffffff"
+  },
+  "wear": [],
+  "acquire": "free",
+  "portable": "cosmetic",
+  "proof": {
+    "kind": "none"
+  },
+  "source": {
+    "creator": "demo",
+    "game": "Cat café"
+  },
+  "origin": {
+    "universe": 1,
+    "place": 2,
+    "game": "Cat café",
+    "creator": {
+      "kind": "group",
+      "id": 3
+    },
+    "createdAt": "2024-02-29T12:30:00Z",
+    "revision": 1,
+    "home": "https://www.roblox.com/games/2",
+    "art": {
+      "credit": "Cat café",
+      "license": "CC0-1.0"
+    }
+  },
+  "voice": {
+    "events": {
+      "demo:call0": {
+        "sound": 1000
+      },
+      "demo:call1": {
+        "sound": 1001
+      },
+      "demo:call2": {
+        "sound": 1002
+      },
+      "demo:call3": {
+        "sound": 1003
+      },
+      "demo:call4": {
+        "sound": 1004
+      },
+      "demo:call5": {
+        "sound": 1005
+      },
+      "demo:call6": {
+        "sound": 1006
+      },
+      "demo:call7": {
+        "sound": 1007
+      },
+      "demo:call8": {
+        "sound": 1008
+      },
+      "demo:call9": {
+        "sound": 1009
+      },
+      "demo:call10": {
+        "sound": 1010
+      },
+      "demo:call11": {
+        "sound": 1011
+      },
+      "demo:call12": {
+        "sound": 1012
+      },
+      "demo:call13": {
+        "sound": 1013
+      },
+      "demo:call14": {
+        "sound": 1014
+      },
+      "demo:call15": {
+        "sound": 1015
+      },
+      "demo:call16": {
+        "sound": 1016
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "opc": "0.1",
+  "id": "demo/pet",
+  "name": "Pip",
+  "species": "penguin chick",
+  "body": "bird",
+  "colors": {
+    "coat": "#ffffff"
+  },
+  "wear": [
+    "head",
+    "face",
+    "neck",
+    "feet",
+    "wings"
+  ],
+  "acquire": "free",
+  "portable": "cosmetic",
+  "proof": {
+    "kind": "none"
+  },
+  "source": {
+    "creator": "demo",
+    "game": "Cat café"
+  },
+  "origin": {
+    "universe": 1,
+    "place": 2,
+    "game": "Cat café",
+    "creator": {
+      "kind": "group",
+      "id": 3
+    },
+    "createdAt": "2024-02-29T12:30:00Z",
+    "revision": 1,
+    "home": "https://www.roblox.com/games/2",
+    "art": {
+      "credit": "Cat café",
+      "license": "CC0-1.0"
+    }
+  },
+  "anatomy": {
+    "plan": "biped",
+    "mouth": {
+      "kind": "beak",
+      "beak": "short"
+    },
+    "wings": {
+      "kind": "flipper"
+    },
+    "tail": {
+      "kind": "stub"
+    },
+    "feet": {
+      "fore": "none",
+      "hind": "webbed"
+    },
+    "covering": {
+      "kind": "feathers",
+      "patterns": [
+        "mask"
+      ]
+    }
+  },
+  "dyeSlots": [
+    "coat",
+    "accent",
+    "beak",
+    "pattern"
+  ],
+  "model": {
+    "rig": "opc-biped-0",
+    "addons": [
+      "opc-wing-0"
+    ]
+  },
+  "moves": [
+    {
+      "id": "waddle",
+      "kind": "signature",
+      "name": "Waddle",
+      "base": "dance",
+      "show": {
+        "durationMs": 1200,
+        "cues": [
+          {
+            "kind": "sparkle",
+            "atMs": 0,
+            "forMs": 400,
+            "color": "coat"
+          }
+        ],
+        "frames": [
+          {
+            "atMs": 300,
+            "bone": "LegUpL",
+            "angles": [
+              0,
+              0,
+              10
+            ]
+          },
+          {
+            "atMs": 600,
+            "bone": "LegUpR",
+            "angles": [
+              0,
+              0,
+              -10
+            ]
+          },
+          {
+            "atMs": 900,
+            "bone": "WingUpL",
+            "angles": [
+              0,
+              0,
+              25
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "behaviour": {
+    "carry": {
+      "mode": "follow",
+      "point": "ground"
+    },
+    "reactions": {
+      "entersWater": {
+        "base": "jump",
+        "show": {
+          "durationMs": 1200,
+          "cues": [
+            {
+              "kind": "sparkle",
+              "atMs": 0,
+              "forMs": 400,
+              "color": "coat"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "voice": {
+    "kind": "squawk",
+    "events": {
+      "greet": {
+        "sound": 1001,
+        "volume": 0.4
+      },
+      "happy": {
+        "sound": 1002,
+        "pitch": [
+          0.9,
+          1.2
+        ]
+      }
+    },
+    "body": {
+      "footstep": {
+        "sound": 1003,
+        "cooldownMs": 200
+      },
+      "splash": {
+        "sound": 1004
+      }
+    }
+  }
+}

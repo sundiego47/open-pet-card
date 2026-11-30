@@ -8,20 +8,23 @@ OPC.VERSION = "0.1"
 OPC.API_VERSION = "1.0.0"
 OPC.BODIES = { "quad", "upright", "bird", "snake", "lizard", "turtle", "frog", "fish", "crab", "sloth", "other" }
 OPC.RARITIES = { "common", "uncommon", "rare", "epic", "legendary" }
-OPC.SLOTS = { "head", "face", "neck", "back", "body", "paws" }
+OPC.SLOTS = { "head", "face", "neck", "back", "body", "paws", "saddle", "feet", "hands", "wings", "tail", "horns", "pouch" }
+OPC.LEGACY_SLOTS = { "head", "face", "neck", "back", "body", "paws" }
 OPC.ACQUIRE = { "free", "earned", "event", "softCurrency", "robux" }
 OPC.PORTABLE = { "none", "cosmetic" }
 OPC.PROOFS = { "none", "badge", "ugc", "token", "wearable" }
 -- top-level fields a v0.1 writer may use (extension data belongs under "x")
 OPC.FIELDS = { "opc", "id", "name", "title", "species", "body", "rarity", "blurb", "origin", "colors", "dyeSlots", "size",
-	"wear", "moves", "habitat", "behaviour", "pack", "model", "acquire", "portable", "proof", "source", "x" }
+	"wear", "moves", "habitat", "behaviour", "pack", "model", "anatomy", "treats", "voice", "acquire", "portable", "proof",
+	"source", "x" }
 -- field order when writing a card, so exports diff cleanly
 OPC.ORDER = {
 	card = OPC.FIELDS,
 	colors = { "coat", "accent", "extra" },
 	size = { "length", "unit" },
 	move = { "id", "kind", "name", "base", "icon", "group", "order", "rarity", "legendary", "show" },
-	model = { "rig", "asset" },
+	model = { "rig", "addons", "asset" },
+	anatomy = { "plan", "mouth", "head", "tail", "feet", "wings", "covering", "extras", "custom" },
 	proof = { "kind", "badges", "assetId", "issuer" },
 	badge = { "universe", "badge" },
 	source = { "creator", "game", "universes" },
@@ -90,6 +93,13 @@ local function validate(rule, value, path)
 	if rule.const ~= nil and value ~= rule.const then return fail("unexpected value") end
 	if rule.enum and not table.find(rule.enum, value) then return fail("unknown value") end
 	if rule["not"] and not validate(rule["not"], value, path) then return fail("is reserved") end
+	if rule.anyOf then
+		local matched = false
+		for _, choice in rule.anyOf do
+			if not validate(choice, value, path) then matched = true break end
+		end
+		if not matched then return fail("matches no allowed form") end
+	end
 	if rule.oneOf then
 		local count = 0
 		for _, choice in rule.oneOf do
@@ -148,7 +158,7 @@ local function validate(rule, value, path)
 end
 
 local points = {
-	follow = {"ground"}, swim = {"ground"}, hover = {"ground"}, backpack = {"back"},
+	follow = {"ground"}, swim = {"ground"}, hover = {"ground"}, backpack = {"back"}, bowl = {"ground","back","handL","handR"},
 	shoulder = {"shoulderL","shoulderR"}, perch = {"headTop","shoulderL","shoulderR"}, hand = {"handL","handR"}
 }
 local function dateValid(value)
@@ -159,6 +169,271 @@ local function dateValid(value)
 	return y > 0 and days[m] and d >= 1 and d <= days[m] and h < 24 and min < 60 and sec < 60
 end
 
+---------------------------------------------------------------- anatomy defaults (spec §5.4)
+-- Every anatomy member is optional. A missing member takes the default derived from body, so a minimal card stays tiny.
+local MOUTH = {
+	snout = { kind = "snout", length = "medium", tongue = "normal", teeth = "small", whiskers = false, wattle = false, jowls = false },
+	muzzle = { kind = "muzzle", length = "short", tongue = "normal", teeth = "small", whiskers = true, wattle = false, jowls = false },
+	beak = { kind = "beak", beak = "short", tongue = "none", teeth = "none", whiskers = false, wattle = false, jowls = false },
+	bill = { kind = "bill", beak = "wide", tongue = "none", teeth = "none", whiskers = false, wattle = false, jowls = false },
+	trunk = { kind = "trunk", length = "long", tongue = "normal", teeth = "small", whiskers = false, wattle = false, jowls = false },
+	mandibles = { kind = "mandibles", tongue = "none", teeth = "none", whiskers = false, wattle = false, jowls = false },
+	mouth = { kind = "mouth", tongue = "none", teeth = "none", whiskers = false, wattle = false, jowls = false },
+}
+-- tail kind -> default bone count and length (neutral body lengths)
+local TAIL = {
+	none = { 0, 0 }, stub = { 1, 0.1 }, small = { 2, 0.25 }, medium = { 2, 0.45 }, long = { 4, 0.8 }, fluffy = { 2, 0.6 },
+	curled = { 3, 0.35 }, prehensile = { 6, 1 }, fan = { 2, 0.5 }, flat = { 2, 0.4 }, club = { 3, 0.8 }, rattle = { 4, 0.8 },
+	plume = { 3, 0.8 }, thick = { 4, 0.8 }, fin = { 2, 0.3 },
+}
+local WINGS = {
+	none = "none", feathered = "fly", membrane = "fly", insect = "fly", flipper = "none", tiny = "none",
+}
+local PLAN_FEET = { quad = { "paws", "paws" }, biped = { "paws", "paws" }, none = { "none", "none" } }
+local HEAD = { ears = "pointy", horns = "none", antlers = "none", crest = "none", comb = false, mane = "none", frill = false,
+	antennae = "none", nose = "wet" }
+-- body -> { plan, mouth kind, mouth overrides, head overrides, tail kind, fore, hind, wings, covering, length, extras }
+local BODY = {
+	quad = { "quad", "snout", {}, {}, "medium", "paws", "paws", "none", "fur", "short", {} },
+	upright = { "biped", "snout", { length = "short" }, { ears = "rounded" }, "medium", "paws", "paws", "none", "fur", "short", {} },
+	bird = { "biped", "beak", {}, { ears = "none", nose = "nares" }, "fan", "none", "talons", "feathered", "feathers", nil, {} },
+	snake = { "none", "snout", { length = "short", tongue = "forked" }, { ears = "none", nose = "slit" }, "long", "none", "none", "none", "scales", nil, {} },
+	lizard = { "quad", "snout", { tongue = "forked" }, { ears = "none", nose = "slit" }, "long", "claws", "claws", "none", "scales", nil, {} },
+	turtle = { "quad", "beak", {}, { ears = "none", nose = "slit" }, "stub", "claws", "claws", "none", "shell", nil, { "shell" } },
+	frog = { "quad", "mouth", { tongue = "long" }, { ears = "none", nose = "slit", eyes = { size = "big" } }, "none", "webbed", "webbed", "none", "skin", nil, {} },
+	fish = { "none", "mouth", {}, { ears = "none", nose = "none" }, "fin", "none", "none", "none", "scales", nil, {} },
+	crab = { "none", "mandibles", {}, { ears = "none", nose = "none", eyes = { stalks = true } }, "none", "claws", "claws", "none", "shell", nil, { "shell" } },
+	sloth = { "biped", "snout", { length = "flat" }, { ears = "tiny" }, "stub", "claws", "claws", "none", "fur", "long", {} },
+}
+BODY.other = BODY.quad
+
+local function overlay(base, top)
+	local out = table.clone(base)
+	for k, v in top or {} do out[k] = v end
+	return out
+end
+
+-- Resolved anatomy: every member filled. Pure function of body and the card's anatomy object.
+function OPC.anatomy(card)
+	local b = BODY[card.body] or BODY.quad
+	local a = card.anatomy or {}
+	local plan = a.plan or b[1]
+	local mouthIn = a.mouth or {}
+	local mouth = if mouthIn.kind and mouthIn.kind ~= b[2] then MOUTH[mouthIn.kind] else overlay(MOUTH[b[2]], b[3])
+	mouth = overlay(mouth, mouthIn)
+	local head = overlay(overlay(HEAD, b[4]), a.head)
+	head.eyes = overlay(overlay({ count = 2, size = "normal", stalks = false }, b[4].eyes), (a.head or {}).eyes)
+	local tailIn = a.tail or {}
+	local tailKind = tailIn.kind or b[5]
+	local tail = { kind = tailKind, bones = tailIn.bones or TAIL[tailKind][1], length = tailIn.length or TAIL[tailKind][2] }
+	local feetBase = if plan == b[1] then { b[6], b[7] } else PLAN_FEET[plan]
+	local feet = { fore = (a.feet or {}).fore or feetBase[1], hind = (a.feet or {}).hind or feetBase[2] }
+	local wingsIn = a.wings or {}
+	local wingKind = wingsIn.kind or b[8]
+	local wings = { kind = wingKind, flight = wingsIn.flight or WINGS[wingKind], feathers = wingsIn.feathers or 0 }
+	local covIn = a.covering or {}
+	local covKind = covIn.kind or b[9]
+	local covering = {
+		kind = covKind,
+		length = covIn.length or (if covKind == b[9] then b[10] elseif covKind == "fur" then "short" elseif covKind == "wool" then "curly" else nil),
+		patterns = table.clone(covIn.patterns or {}),
+	}
+	local extras = {}
+	for _, e in a.extras or b[11] do extras[e] = true end
+	return { plan = plan, mouth = mouth, head = head, tail = tail, feet = feet, wings = wings, covering = covering,
+		extras = extras, custom = table.clone(a.custom or {}) }
+end
+
+local function hasTail(r) return r.tail.kind ~= "none" and r.tail.kind ~= "stub" end
+local function hasShell(r) return r.covering.kind == "shell" or r.extras.shell == true end
+-- slot -> whether the resolved anatomy offers it (legacy head/face/neck/back/body are always offered)
+local OFFER = {
+	head = function() return true end, face = function() return true end, neck = function() return true end,
+	back = function() return true end, body = function() return true end,
+	paws = function(r) return r.plan == "quad" end,
+	saddle = function(r) return r.plan == "quad" end,
+	feet = function(r) return r.plan == "biped" and r.feet.hind ~= "none" end,
+	hands = function(r) return r.plan == "biped" and r.feet.fore ~= "none" end,
+	wings = function(r) return r.wings.kind ~= "none" end,
+	tail = hasTail,
+	horns = function(r) return r.head.horns ~= "none" or r.head.antlers ~= "none" end,
+	pouch = function(r) return r.extras.pouch == true end,
+}
+function OPC.slots(card)
+	local r, out = OPC.anatomy(card), {}
+	for _, slot in OPC.SLOTS do
+		if OFFER[slot](r) then table.insert(out, slot) end
+	end
+	return out
+end
+
+local CHANNEL = {
+	coat = true, accent = true, belly = true, eyes = function(r) return r.head.eyes.count > 0 end,
+	muzzle = function(r) return r.mouth.kind == "snout" or r.mouth.kind == "muzzle" or r.mouth.kind == "trunk" end,
+	nose = function(r) return r.head.nose ~= "none" end,
+	ears = function(r) return r.head.ears ~= "none" end,
+	mane = function(r) return r.head.mane ~= "none" end,
+	crest = function(r) return r.head.crest ~= "none" or r.head.comb end,
+	horns = OFFER.horns,
+	beak = function(r) return r.mouth.kind == "beak" or r.mouth.kind == "bill" end,
+	wing = OFFER.wings,
+	tail = function(r) return r.tail.kind ~= "none" end,
+	tailTip = hasTail,
+	feet = function(r) return r.feet.fore ~= "none" or r.feet.hind ~= "none" end,
+	shell = hasShell,
+	pattern = function(r) return #r.covering.patterns > 0 end,
+	glow = function(r) return r.extras.glow == true end,
+}
+local function channelOk(r, name)
+	local rule = CHANNEL[name]
+	return rule == true or (type(rule) == "function" and rule(r))
+end
+
+local BODY_SOUND = {
+	footstep = function(r) return r.plan ~= "none" end,
+	wingFlap = OFFER.wings,
+	tailThump = hasTail,
+	splash = function() return true end,
+	shellClack = hasShell,
+	rattle = function(r) return r.tail.kind == "rattle" end,
+	shake = function(r) local k = r.covering.kind return k == "fur" or k == "feathers" or k == "wool" or k == "quills" end,
+}
+
+-- default eat animation for a treat, chosen by mouth (§4.3)
+function OPC.eatStyle(card, treat)
+	if treat and treat.eat then return treat.eat end
+	local m = OPC.anatomy(card).mouth
+	if m.kind == "trunk" then return "trunk"
+	elseif m.kind == "beak" or m.kind == "bill" then return "peck"
+	elseif m.tongue == "long" or m.tongue == "forked" then return "lick"
+	elseif m.kind == "snout" or m.kind == "muzzle" then return "chomp"
+	elseif m.kind == "mandibles" then return "nibble"
+	end
+	return "gulp"
+end
+
+local DIET = { quad = "omnivore", crab = "omnivore", other = "omnivore", upright = "herbivore", turtle = "herbivore",
+	bird = "seed", snake = "carnivore", lizard = "insectivore", frog = "insectivore", fish = "pellet", sloth = "leaf" }
+-- the pet's diet tags (§4.3)
+function OPC.diet(card)
+	if card.treats and card.treats.diet then return table.clone(card.treats.diet) end
+	return { DIET[card.body] or "omnivore" }
+end
+
+-- default local voice family, chosen by features (§4.4)
+function OPC.voiceKind(card)
+	if card.voice and card.voice.kind then return card.voice.kind end
+	local r = OPC.anatomy(card)
+	local m = r.mouth
+	if m.tongue == "forked" then return "hiss"
+	elseif m.kind == "trunk" then return "trumpet"
+	elseif m.kind == "beak" then return if hasShell(r) then "hiss" else "chirp"
+	elseif m.kind == "bill" then return "quack"
+	elseif m.kind == "muzzle" then return "meow"
+	elseif m.kind == "snout" then return if m.length == "flat" or m.length == "short" then "snort" else "bark"
+	elseif m.kind == "mandibles" then return "click"
+	end
+	return if m.tongue == "long" then "croak" else "bubble"
+end
+
+local CORE_EVENTS = { playerIdle = true, playerJumps = true, playerSits = true, playerEmotes = true, petNearby = true,
+	day = true, night = true, entersWater = true, afterMove = true }
+OPC.CORE_EVENTS = CORE_EVENTS
+local function prefixed(name) return type(name) == "string" and name:find(":", 1, true) ~= nil end
+OPC.isPrefixed = prefixed
+local KNOWN_RIG_PLAN = { ["opc-quad-0"] = "quad", ["opc-biped-0"] = "biped" }
+
+local function checkAnatomy(c, bad)
+	local r = OPC.anatomy(c)
+	local a = c.anatomy
+	if a then
+		local m = a.mouth or {}
+		local mk = r.mouth.kind
+		if m.beak and mk ~= "beak" and mk ~= "bill" then bad("beak shape needs a beak or bill mouth") end
+		if m.length and mk ~= "snout" and mk ~= "muzzle" and mk ~= "trunk" then bad("mouth length needs a snout, muzzle or trunk") end
+		if r.tail.kind == "none" and r.tail.bones > 0 then bad("a missing tail has no tail bones") end
+		if r.tail.kind ~= "none" and r.tail.bones == 0 then bad("a tail needs at least one bone") end
+		if r.wings.kind == "none" and (r.wings.flight ~= "none" or r.wings.feathers > 0) then bad("flight or feathers without wings") end
+		if (r.wings.kind == "flipper" or r.wings.kind == "tiny") and r.wings.flight ~= "none" then bad("flippers and tiny wings cannot fly") end
+		if r.wings.feathers > 0 and r.wings.kind ~= "feathered" then bad("feather bones need feathered wings") end
+		if r.plan == "quad" and (r.feet.fore == "none" or r.feet.hind == "none") then bad("a quad plan needs four feet") end
+		if r.plan == "biped" and r.feet.hind == "none" then bad("a biped plan needs two feet") end
+		if r.covering.length and r.covering.kind ~= "fur" and r.covering.kind ~= "wool" then bad("covering length is for fur or wool") end
+		local seen = {}
+		for _, f in r.custom do
+			if seen[f.id] then bad("duplicate custom feature") end
+			seen[f.id] = true
+		end
+	end
+	-- wear slots: legacy slots stay valid on legacy cards; new slots always need their rig or feature
+	for _, slot in c.wear do
+		local legacy = table.find(OPC.LEGACY_SLOTS, slot) ~= nil
+		if not OFFER[slot](r) and (not legacy or a ~= nil) then bad("slot " .. slot .. " without its feature") end
+	end
+	for _, name in c.dyeSlots or {} do
+		if not channelOk(r, name) then bad("dye channel " .. name .. " without its feature") end
+	end
+	for name in (c.colors.parts or {}) do
+		if not channelOk(r, name) then bad("colour part " .. name .. " without its feature") end
+	end
+	local model = c.model
+	if model then
+		local plan = KNOWN_RIG_PLAN[model.rig]
+		if plan and plan ~= r.plan and (a ~= nil or plan ~= "quad") then bad("rig " .. model.rig .. " does not match plan " .. r.plan) end
+		for _, addon in model.addons or {} do
+			if addon == "opc-wing-0" and (r.wings.kind == "none" or not plan) then bad("opc-wing-0 needs wings on opc-quad-0 or opc-biped-0") end
+		end
+	end
+	local carry = c.behaviour and c.behaviour.carry
+	if carry then
+		local v = carry.vessel
+		if v and (v.idle == "swim" or v.idle == "float") and v.water ~= true then bad("swimming needs a vessel with water") end
+		if a and r.plan == "none" and carry.mode == "follow" then bad("a legless pet travels in a vessel, not on foot") end
+	end
+	return r
+end
+
+local function checkCue(cue, bad)
+	if prefixed(cue.kind) and not cue.fallback then bad("custom cue needs a core fallback") end
+	if not prefixed(cue.kind) and cue.fallback then bad("core cue cannot declare a fallback") end
+end
+
+local function checkTreatsVoice(c, r, colors, bad)
+	local treats = c.treats
+	if treats then
+		local ids = {}
+		for _, t in treats.items or {} do
+			if ids[t.id] then bad("duplicate treat id") end
+			ids[t.id] = true
+			if t.reaction and t.move then bad("treat names a reaction or a move, not both") end
+			if t.reaction and not (c.behaviour and c.behaviour.reactions[t.reaction]) then bad("treat reaction not declared") end
+			if t.move then
+				local found = false
+				for _, move in c.moves or {} do
+					if move.id == t.move then found = true end
+				end
+				if not found then bad("treat move not declared") end
+			end
+			if t.color then
+				local index = tonumber(t.color:match("^extra([1-8])$"))
+				if not (colors[t.color] or (index and colors.extra and colors.extra[index])) then bad("missing palette color") end
+			end
+		end
+	end
+	local voice = c.voice
+	if voice then
+		local function entry(e)
+			if e.pitch and e.pitch[1] > e.pitch[2] then bad("voice pitch range is reversed") end
+		end
+		for _, e in voice.events or {} do entry(e) end
+		for name, e in voice.body or {} do
+			entry(e)
+			if not BODY_SOUND[name](r) then bad("body sound " .. name .. " without its feature") end
+		end
+		if voice.kind == "silent" and voice.events and next(voice.events) then bad("a silent voice declares no events") end
+	end
+end
+
 local function checkShow(show, colors, bad)
 	local previous = {}
 	for _, frame in show.frames or {} do
@@ -166,6 +441,7 @@ local function checkShow(show, colors, bad)
 		previous[frame.bone] = frame.atMs
 	end
 	for _, cue in show.cues do
+		checkCue(cue, bad)
 		if cue.atMs + cue.forMs > show.durationMs then bad("cue exceeds duration") end
 		local index = tonumber(cue.color:match("^extra([1-8])$"))
 		if not (colors[cue.color] or (index and colors.extra and colors.extra[index])) then bad("missing palette color") end
@@ -200,8 +476,13 @@ function OPC.check(c)
 	if c.behaviour then
 		local carry = c.behaviour.carry
 		if not table.find(points[carry.mode], carry.point) then bad("incompatible attachment") end
-		for _, reaction in c.behaviour.reactions do checkShow(reaction.show, c.colors, bad) end
+		for event, reaction in c.behaviour.reactions do
+			checkShow(reaction.show, c.colors, bad)
+			if reaction.fallback and not prefixed(event) then bad("only a prefixed custom event declares a fallback") end
+		end
 	end
+	local resolved = checkAnatomy(c, bad)
+	checkTreatsVoice(c, resolved, c.colors, bad)
 	return errors
 end
 
@@ -298,7 +579,8 @@ local function num(n: number): string
 end
 
 -- order: which key list (OPC.ORDER) orders this object's keys; children pick theirs by key name
-local CHILD = { x = "x", colors = "colors", size = "size", moves = "move", model = "model", proof = "proof", badges = "badge", source = "source" }
+local CHILD = { x = "x", colors = "colors", size = "size", moves = "move", model = "model", proof = "proof", badges = "badge", source = "source",
+	anatomy = "anatomy" }
 local function encode(v: any, ind: string, order: string?): string
 	local t = type(v)
 	if t == "string" then
