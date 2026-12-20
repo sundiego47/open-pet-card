@@ -1,17 +1,18 @@
--- Open Pet Card (OPC) v0.1: the rules, in one place. SPEC.md is the prose; this is what tools/check.luau runs.
+-- Open Pet Card (OPC) v0.2: the rules, in one place. SPEC.md is the prose; this is what tools/check.luau runs.
 -- Plain Luau, no Roblox types: a card is just a JSON-shaped table. Usable from Lune or inside a Roblox game.
 local OPC = {}
 
 OPC.array, OPC.object = {}, {}
 OPC.null = newproxy()
-OPC.VERSION = "0.1"
+OPC.VERSION = "0.2" -- what we write
+OPC.VERSIONS = { "0.1", "0.2" } -- what we read: 0.2 only added a rig (opc-quad-1, a live face), so a 0.1 card is still good
 OPC.BODIES = { "quad", "upright", "bird", "snake", "lizard", "turtle", "frog", "fish", "crab", "sloth", "other" }
 OPC.RARITIES = { "common", "uncommon", "rare", "epic", "legendary" }
 OPC.SLOTS = { "head", "face", "neck", "back", "body", "paws" }
 OPC.ACQUIRE = { "free", "earned", "event", "softCurrency", "robux" }
 OPC.PORTABLE = { "none", "cosmetic" }
 OPC.PROOFS = { "none", "badge", "ugc", "token" }
--- top-level fields a v0.1 writer may use (readers ignore anything else; writers put their own data under "x")
+-- top-level fields a writer may use (readers ignore anything else; writers put their own data under "x")
 OPC.FIELDS = { "opc", "id", "name", "title", "species", "body", "rarity", "blurb", "origin", "colors", "dyeSlots", "size",
 	"wear", "moves", "model", "acquire", "portable", "proof", "source", "x" }
 -- field order when writing a card, so exports diff cleanly
@@ -77,8 +78,8 @@ function OPC.check(c: any): { string }
 	if not isObject(c) then
 		return { "a card must be an object" }
 	end
-	if c.opc ~= OPC.VERSION then
-		bad(`opc must be "{OPC.VERSION}" (got {tostring(c.opc)})`)
+	if not has(OPC.VERSIONS, c.opc) then
+		bad(`opc must be "{table.concat(OPC.VERSIONS, '" or "')}" (got {tostring(c.opc)})`)
 	end
 	if type(c.id) ~= "string" or not string.match(c.id, ID) or #c.id > 80 then
 		bad(`id must be "creator/pet" in lowercase letters, digits and dashes (got {tostring(c.id)})`)
@@ -280,7 +281,7 @@ end
 
 ---------------------------------------------------------------- JSON with stable key order
 local function esc(s: string): string
-	s = string.gsub(s, '[%z\001-\031"\\]', function(ch)
+	s = string.gsub(s, '[%c"\\]', function(ch)
 		local map = { ['"'] = '\\"', ["\\"] = "\\\\", ["\n"] = "\\n", ["\r"] = "\\r", ["\t"] = "\\t" }
 		return map[ch] or string.format("\\u%04x", string.byte(ch))
 	end)
@@ -291,8 +292,7 @@ local function num(n: number): string
 	if n % 1 == 0 and math.abs(n) < 2 ^ 53 then
 		return string.format("%d", n)
 	end
-	local rounded = string.gsub(string.format("%.4f", n), "%.?0+$", "")
-	return if tonumber(rounded) == n then rounded else string.format("%.17g", n)
+	return (string.gsub(string.format("%.4f", n), "%.?0+$", ""))
 end
 
 -- order: which key list (OPC.ORDER) orders this object's keys; children pick theirs by key name
@@ -305,7 +305,7 @@ local function encode(v: any, ind: string, order: string?): string
 		return num(v)
 	elseif t == "boolean" then
 		return tostring(v)
-	elseif v == nil or v == OPC.null then
+	elseif v == nil then
 		return "null"
 	end
 	local inner = ind .. "  "
@@ -347,8 +347,7 @@ local function encode(v: any, ind: string, order: string?): string
 	end
 	local parts = {}
 	for _, k in keys do
-		local childOrder = if order == "x" then "extension" elseif order == "extension" or not order then nil else CHILD[k]
-		table.insert(parts, esc(k) .. ": " .. encode(v[k], inner, childOrder))
+		table.insert(parts, esc(k) .. ": " .. encode(v[k], inner, if order == "x" then "extension" else CHILD[k]))
 	end
 	if #parts == 0 then
 		return "{}"

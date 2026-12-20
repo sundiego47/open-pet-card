@@ -1,6 +1,6 @@
 [
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/penny",
     "name": "Penny",
     "species": "poodle",
@@ -38,7 +38,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "free",
     "portable": "cosmetic",
@@ -59,7 +59,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/snowball",
     "name": "Snowball (Run-as)",
     "species": "cat",
@@ -118,7 +118,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/pepper",
     "name": "Pepper",
     "species": "poodle",
@@ -176,7 +176,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/chicken",
     "name": "Chicken",
     "species": "cat",
@@ -234,7 +234,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/friend-snowball",
     "name": "Snowball (Shop Friend)",
     "species": "cat",
@@ -261,7 +261,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/corgi",
     "name": "Corgi",
     "species": "corgi",
@@ -327,7 +327,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/shiba",
     "name": "Shiba Inu",
     "species": "shiba inu",
@@ -371,7 +371,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -393,7 +393,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/dachshund",
     "name": "Dachshund",
     "species": "dachshund",
@@ -459,7 +459,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/chihuahua",
     "name": "Chihuahua",
     "species": "chihuahua",
@@ -525,7 +525,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/pug",
     "name": "Pug",
     "species": "pug",
@@ -591,7 +591,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/frenchie",
     "name": "French Bulldog",
     "species": "french bulldog",
@@ -635,7 +635,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -657,7 +657,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/husky",
     "name": "Husky Pup",
     "species": "husky pup",
@@ -701,7 +701,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -723,7 +723,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/dalmatian",
     "name": "Dalmatian Pup",
     "species": "dalmatian pup",
@@ -789,7 +789,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/beagle",
     "name": "Beagle",
     "species": "beagle",
@@ -855,7 +855,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/golden",
     "name": "Golden Retriever Pup",
     "species": "golden retriever pup",
@@ -899,7 +899,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -921,7 +921,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/chocolab",
     "name": "Chocolate Lab",
     "species": "chocolate lab",
@@ -965,7 +965,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -987,7 +987,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/shepherd",
     "name": "German Shepherd Pup",
     "species": "german shepherd pup",
@@ -1053,7 +1053,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/bordercollie",
     "name": "Border Collie",
     "species": "border collie",
@@ -1097,7 +1097,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -1119,7 +1119,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/pomeranian",
     "name": "Pomeranian",
     "species": "pomeranian",
@@ -1163,7 +1163,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -1185,7 +1185,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/yorkie",
     "name": "Yorkshire Terrier",
     "species": "yorkshire terrier",
@@ -1229,7 +1229,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -1251,7 +1251,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/cavalier",
     "name": "Cavalier King Charles",
     "species": "cavalier king charles",
@@ -1295,7 +1295,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -1317,7 +1317,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/bernese",
     "name": "Bernese Mountain Pup",
     "species": "bernese mountain pup",
@@ -1361,7 +1361,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -1383,7 +1383,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/samoyed",
     "name": "Samoyed",
     "species": "samoyed",
@@ -1427,7 +1427,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -1449,7 +1449,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/bostonterrier",
     "name": "Boston Terrier",
     "species": "boston terrier",
@@ -1493,7 +1493,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -1515,7 +1515,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/schnauzer",
     "name": "Mini Schnauzer",
     "species": "mini schnauzer",
@@ -1559,7 +1559,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -1581,7 +1581,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/shihtzu",
     "name": "Shih Tzu",
     "species": "shih tzu",
@@ -1625,7 +1625,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -1647,7 +1647,73 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
+    "id": "pennyfriends/shorkie",
+    "name": "Benji",
+    "species": "shorkie (shih tzu x yorkshire terrier)",
+    "body": "quad",
+    "blurb": "Shorkie (Shih Tzu x Yorkie). Shaggy black, silver and white, with floppy black ears, a white beard and the best poker face in the store. Small enough for your lap, brave enough to bark at the mailman.",
+    "origin": "USA",
+    "colors": {
+      "coat": "#3a3c41",
+      "accent": "#ecece8"
+    },
+    "size": {
+      "length": 1.25,
+      "unit": "studs"
+    },
+    "wear": ["head", "face", "neck", "back", "body", "paws"],
+    "moves": [
+      {
+        "id": "headtilt",
+        "name": "Teddy Head Tilt",
+        "icon": "❓"
+      },
+      {
+        "id": "zoomies",
+        "name": "Shorkie Zoomies",
+        "icon": "💨"
+      },
+      {
+        "id": "scratch",
+        "name": "Ear Scratch",
+        "icon": "🦶"
+      },
+      {
+        "id": "shakeoff",
+        "name": "Shake Off",
+        "icon": "💦"
+      },
+      {
+        "id": "playbow",
+        "name": "Play Bow",
+        "icon": "🙇"
+      }
+    ],
+    "model": {
+      "rig": "opc-quad-1"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+      "kind": "none"
+    },
+    "source": {
+      "creator": "pennyfriends",
+      "game": "Penny & Friends Pet Adventures",
+      "universes": [10775431255, 10774468435]
+    },
+    "x": {
+      "pennyfriends": {
+        "habitat": "dogs",
+        "key": "shorkie",
+        "plan": "quad",
+        "skin": "kit:shorkie"
+      }
+    }
+  },
+  {
+    "opc": "0.2",
     "id": "pennyfriends/akita",
     "name": "Akita Pup",
     "species": "akita pup",
@@ -1691,7 +1757,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -1713,7 +1779,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/bulldog",
     "name": "English Bulldog",
     "species": "english bulldog",
@@ -1779,7 +1845,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/greyhound",
     "name": "Italian Greyhound",
     "species": "italian greyhound",
@@ -1845,7 +1911,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/basset",
     "name": "Basset Hound",
     "species": "basset hound",
@@ -1911,7 +1977,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/aussie",
     "name": "Australian Shepherd",
     "species": "australian shepherd",
@@ -1955,7 +2021,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -1977,7 +2043,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/siamese",
     "name": "Siamese Cat",
     "species": "siamese cat",
@@ -2043,7 +2109,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/mainecoon",
     "name": "Maine Coon",
     "species": "maine coon",
@@ -2087,7 +2153,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -2109,7 +2175,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/sphynx",
     "name": "Sphynx Cat",
     "species": "sphynx cat",
@@ -2175,7 +2241,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/calico",
     "name": "Calico Cat",
     "species": "calico cat",
@@ -2241,7 +2307,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/domino",
     "name": "Domino",
     "species": "domino",
@@ -2307,7 +2373,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/blackcat",
     "name": "Black Cat",
     "species": "black cat",
@@ -2351,7 +2417,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -2373,7 +2439,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/tabby",
     "name": "Orange Tabby",
     "species": "orange tabby",
@@ -2417,7 +2483,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -2439,7 +2505,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/persian",
     "name": "Persian Cat",
     "species": "persian cat",
@@ -2483,7 +2549,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -2505,7 +2571,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/bengal",
     "name": "Bengal Cat",
     "species": "bengal cat",
@@ -2571,7 +2637,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/ragdoll",
     "name": "Ragdoll Cat",
     "species": "ragdoll cat",
@@ -2615,7 +2681,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -2637,7 +2703,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/scottishfold",
     "name": "Scottish Fold",
     "species": "scottish fold",
@@ -2681,7 +2747,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -2703,7 +2769,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/russianblue",
     "name": "Russian Blue",
     "species": "russian blue",
@@ -2769,7 +2835,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/britishshorthair",
     "name": "British Shorthair",
     "species": "british shorthair",
@@ -2813,7 +2879,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -2835,7 +2901,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/tuxedo",
     "name": "Tuxedo Cat",
     "species": "tuxedo cat",
@@ -2879,7 +2945,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -2901,7 +2967,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/abyssinian",
     "name": "Abyssinian",
     "species": "abyssinian",
@@ -2967,7 +3033,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/forestcat",
     "name": "Norwegian Forest Cat",
     "species": "norwegian forest cat",
@@ -3033,7 +3099,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/munchkin",
     "name": "Munchkin Cat",
     "species": "munchkin cat",
@@ -3099,7 +3165,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/mau",
     "name": "Egyptian Mau",
     "species": "egyptian mau",
@@ -3165,7 +3231,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/koala",
     "name": "Koala",
     "species": "koala",
@@ -3231,7 +3297,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/joey",
     "name": "Kangaroo Joey",
     "species": "kangaroo joey",
@@ -3297,7 +3363,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/wombat",
     "name": "Wombat",
     "species": "wombat",
@@ -3363,7 +3429,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/quokka",
     "name": "Quokka",
     "species": "quokka",
@@ -3429,7 +3495,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/platypus",
     "name": "Platypus",
     "species": "platypus",
@@ -3495,7 +3561,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/sugarglider",
     "name": "Sugar Glider",
     "species": "sugar glider",
@@ -3561,7 +3627,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/bunny",
     "name": "Bunny",
     "species": "bunny",
@@ -3605,7 +3671,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -3627,7 +3693,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/lopbunny",
     "name": "Lop Bunny",
     "species": "lop bunny",
@@ -3671,7 +3737,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -3693,7 +3759,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/hamster",
     "name": "Hamster",
     "species": "hamster",
@@ -3737,7 +3803,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -3759,7 +3825,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/guineapig",
     "name": "Guinea Pig",
     "species": "guinea pig",
@@ -3803,7 +3869,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -3825,7 +3891,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/chinchilla",
     "name": "Chinchilla",
     "species": "chinchilla",
@@ -3869,7 +3935,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -3891,7 +3957,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/hedgehog",
     "name": "Hedgehog",
     "species": "hedgehog",
@@ -3957,7 +4023,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/ferret",
     "name": "Ferret",
     "species": "ferret",
@@ -4023,7 +4089,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/squirrel",
     "name": "Red Squirrel",
     "species": "red squirrel",
@@ -4089,7 +4155,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/chipmunk",
     "name": "Chipmunk",
     "species": "chipmunk",
@@ -4133,7 +4199,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -4155,7 +4221,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/badger",
     "name": "Badger",
     "species": "badger",
@@ -4221,7 +4287,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/fennec",
     "name": "Fennec Fox",
     "species": "fennec fox",
@@ -4265,7 +4331,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -4287,7 +4353,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/meerkat",
     "name": "Meerkat",
     "species": "meerkat",
@@ -4353,7 +4419,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/otter",
     "name": "Otter",
     "species": "otter",
@@ -4397,7 +4463,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -4419,7 +4485,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/armadillo",
     "name": "Armadillo",
     "species": "armadillo",
@@ -4485,7 +4551,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/redpanda",
     "name": "Red Panda",
     "species": "red panda",
@@ -4551,7 +4617,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/sloth",
     "name": "Sloth",
     "species": "sloth",
@@ -4613,7 +4679,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/lemur",
     "name": "Ring-tailed Lemur",
     "species": "ring-tailed lemur",
@@ -4679,7 +4745,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/capybara",
     "name": "Capybara",
     "species": "capybara",
@@ -4723,7 +4789,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -4745,7 +4811,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/pandacub",
     "name": "Panda Cub",
     "species": "panda cub",
@@ -4789,7 +4855,7 @@
       }
     ],
     "model": {
-      "rig": "opc-quad-0"
+      "rig": "opc-quad-1"
     },
     "acquire": "softCurrency",
     "portable": "none",
@@ -4811,7 +4877,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/piglet",
     "name": "Mini Piglet",
     "species": "mini piglet",
@@ -4877,7 +4943,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/lamb",
     "name": "Lamb",
     "species": "lamb",
@@ -4943,7 +5009,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/alpaca",
     "name": "Alpaca",
     "species": "alpaca",
@@ -5009,7 +5075,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/cornsnake",
     "name": "Corn Snake",
     "species": "corn snake",
@@ -5071,7 +5137,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/ballpython",
     "name": "Ball Python",
     "species": "ball python",
@@ -5133,7 +5199,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/treepython",
     "name": "Green Tree Python",
     "species": "green tree python",
@@ -5195,7 +5261,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/beardie",
     "name": "Bearded Dragon",
     "species": "bearded dragon",
@@ -5261,7 +5327,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/gecko",
     "name": "Leopard Gecko",
     "species": "leopard gecko",
@@ -5327,7 +5393,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/chameleon",
     "name": "Chameleon",
     "species": "chameleon",
@@ -5393,7 +5459,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/iguana",
     "name": "Green Iguana",
     "species": "green iguana",
@@ -5459,7 +5525,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/tortoise",
     "name": "Galápagos Tortoise",
     "species": "galápagos tortoise",
@@ -5525,7 +5591,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/boxturtle",
     "name": "Box Turtle",
     "species": "box turtle",
@@ -5591,7 +5657,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/dartfrog",
     "name": "Poison Dart Frog",
     "species": "poison dart frog",
@@ -5653,7 +5719,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/macaw",
     "name": "Scarlet Macaw",
     "species": "scarlet macaw",
@@ -5719,7 +5785,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/cockatiel",
     "name": "Cockatiel",
     "species": "cockatiel",
@@ -5785,7 +5851,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/budgie",
     "name": "Budgie",
     "species": "budgie",
@@ -5851,7 +5917,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/owl",
     "name": "Snowy Owl",
     "species": "snowy owl",
@@ -5917,7 +5983,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/kiwi",
     "name": "Kiwi",
     "species": "kiwi",
@@ -5983,7 +6049,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/duckling",
     "name": "Duckling",
     "species": "duckling",
@@ -6049,7 +6115,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/penguin",
     "name": "Penguin Chick",
     "species": "penguin chick",
@@ -6115,7 +6181,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/flamingo",
     "name": "Flamingo",
     "species": "flamingo",
@@ -6181,7 +6247,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/clownfish",
     "name": "Clownfish",
     "species": "clownfish",
@@ -6243,7 +6309,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/goldfish",
     "name": "Goldfish",
     "species": "goldfish",
@@ -6305,7 +6371,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/betta",
     "name": "Betta Fish",
     "species": "betta fish",
@@ -6367,7 +6433,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/puffer",
     "name": "Pufferfish",
     "species": "pufferfish",
@@ -6429,7 +6495,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/axolotl",
     "name": "Axolotl",
     "species": "axolotl",
@@ -6491,7 +6557,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/seahorse",
     "name": "Seahorse",
     "species": "seahorse",
@@ -6553,7 +6619,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/octopus",
     "name": "Baby Octopus",
     "species": "baby octopus",
@@ -6615,7 +6681,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/hermitcrab",
     "name": "Hermit Crab",
     "species": "hermit crab",
@@ -6677,7 +6743,7 @@
     }
   },
   {
-    "opc": "0.1",
+    "opc": "0.2",
     "id": "pennyfriends/auroraalien",
     "name": "Querb",
     "title": "Querb the Aurora Alien",

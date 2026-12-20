@@ -4,14 +4,14 @@
 
 Every Roblox pet game keeps its pets in its own Lua table, its own models and its own save data. A pet can never leave the game it came from, and an outfit made for one game's pets never fits another's. Open Pet Card is a draft shared format to change that.
 
-> **Status: v0.1 draft, open for comments.** Penny & Friends exports 104 cards and runs a local regression test. Its Palace and Pet Adventures editions have a TEST-gated visiting-pet reader.
+> **Status: v0.2 draft, open for comments.** New in 0.2: [`opc-quad-1`](SPEC.md#opc-quad-1-the-same-pet-with-a-live-face-38-bones), a rig whose face moves: eyes that look, lids that blink, a mouth that opens. Every 0.1 card is still valid. Penny & Friends exports 105 cards and runs a local regression test. Its Palace and Pet Adventures editions have a TEST-gated visiting-pet reader.
 
 ## The four layers
 
 | | Layer | What it is |
 |:-:|---|---|
 | 1 | **Pet card** | A small JSON record: a permanent `creator/pet` id, species, body plan, colours, wear slots, move names, how you got it, and whether it may travel. |
-| 2 | **Standard rig** | Fixed bone, attachment and animation names, so outfits fit any pet built on it. The first one, `opc-quad-0`, is a real 23-bone quadruped skeleton already shared by 38 pets. |
+| 2 | **Standard rig** | Fixed bone, attachment and animation names, so outfits fit any pet built on it. The first one, `opc-quad-0`, is a real 23-bone quadruped skeleton already shared by 39 pets. `opc-quad-1` adds 15 face bones to it, so one face script brings any pet to life. |
 | 3 | **Ownership proof** | Games can't read each other's DataStores, so ownership is a badge, a UGC item, or a signed token. Badges work today with `UserHasBadgeAsync`. |
 | 4 | **Your code stays yours** | No stats and no code in a card. A move is just a name: if your game knows it, it plays its own version; if not, it skips it. |
 
@@ -27,7 +27,7 @@ Every Roblox pet game keeps its pets in its own Lua table, its own models and it
 | [`tools/opc.luau`](tools/opc.luau) | The rules as one plain-Luau module. Works in [Lune](https://lune-org.github.io/docs) or inside a Roblox game. |
 | [`playground/`](playground/) | A Roblox Studio playground for browsing, validating and trying pet cards. |
 | [`examples/querb.json`](examples/querb.json) | One card: Querb, a legendary event pet whose ownership is proved by a badge. |
-| [`examples/pennyfriends.cards.json`](examples/pennyfriends.cards.json) | A whole game's catalog (104 cards). |
+| [`examples/pennyfriends.cards.json`](examples/pennyfriends.cards.json) | A whole game's catalog (105 cards). |
 
 ## Check your cards
 

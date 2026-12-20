@@ -121,7 +121,7 @@ inkGradient.Color = ColorSequence.new(color("141B34"), color("080C18"))
 local page = scroll(root)
 local layout = make("Frame", page, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(.5, 0) })
 local header = make("Frame", layout, { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 76) })
-label(header, "OPEN PET CARD  /  v0.1", 12, palette.mint, Enum.Font.GothamBold)
+label(header, "OPEN PET CARD  /  v0.2", 12, palette.mint, Enum.Font.GothamBold)
 local heading = label(header, "Pet Playground", 37, palette.text, Enum.Font.GothamBold, 50)
 heading.Position = UDim2.fromOffset(0, 17)
 

@@ -1,13 +1,13 @@
-# Open Pet Card · v0.1 draft
+# Open Pet Card · v0.2 draft
 
 > **One small JSON card per pet, so any Roblox game can read it.**
 > The card says what the pet is, what it can wear, what moves it knows, how you got it, and how another game checks that you own it. It never carries code or stats.
 
 | | |
 |---|---|
-| **Version** | 0.1 (draft, open for comments) |
+| **Version** | 0.2 (draft, open for comments). New in 0.2: [`opc-quad-1`](#opc-quad-1-the-same-pet-with-a-live-face-38-bones), a rig with a face that moves. Every 0.1 card is still valid. |
 | **Home** | [github.com/sundiego47/open-pet-card](https://github.com/sundiego47/open-pet-card) · comments and ideas in its Issues and Discussions |
-| **Status** | Penny & Friends exports 104 pet cards and checks them with a local regression test. The two editions have a TEST-gated visiting-pet reader. |
+| **Status** | Penny & Friends exports 105 pet cards and checks them with a local regression test. The two editions have a TEST-gated visiting-pet reader. |
 | **Schema** | [`pet-card.schema.json`](schema/pet-card.schema.json) (JSON Schema 2020-12) |
 | **Checker** | `lune run tools/check.luau <file.json>` |
 | **Example catalog** | [`pennyfriends.cards.json`](examples/pennyfriends.cards.json), generated from the game's own pet lists |
@@ -43,10 +43,10 @@ This card fills that gap. It stays small on purpose: it describes a pet, and eac
 
 ## 2. The four layers
 
-| # | Layer | What it is | Status in v0.1 |
+| # | Layer | What it is | Status in v0.2 |
 |:-:|---|---|---|
 | 1 | **Pet card** | A JSON record per pet: id, name, species, body, colours, wear slots, moves, how you get it. | **Defined** (this doc + schema) |
-| 2 | **Model pack** | The pet's model, built on a standard rig: fixed bone names, attachment names and animation names. | **Drafted** from Penny's skeleton (§6). Template Package not published yet. |
+| 2 | **Model pack** | The pet's model, built on a standard rig: fixed bone names, attachment names and animation names. | **Drafted** from Penny's skeleton, now with a live face (§6). Template Package not published yet. |
 | 3 | **Proof of ownership** | How another game checks you own the pet: a badge, a UGC item, or a signed token. | **Defined** (§7). Badge works today. |
 | 4 | **Game code** | What a move does, how fast a pet is, what it costs. | **Never in the card.** Each game decides. |
 
@@ -67,7 +67,7 @@ This card fills that gap. It stays small on purpose: it describes a pet, and eac
 
 | Field | Req | Type | Meaning |
 |---|:-:|---|---|
-| `opc` | ✅ | `"0.1"` | Format version. |
+| `opc` | ✅ | `"0.2"` | Format version. Readers accept `"0.1"` too. |
 | `id` | ✅ | `creator/pet` | Permanent id, lowercase letters, digits and dashes. The prefix must equal `source.creator`, so two games can never clash. **Never change it**: saves and other games key on it. |
 | `name` | ✅ | text ≤ 40 | What players see. Can change. |
 | `title` | | text ≤ 80 | Long name, e.g. "Querb the Aurora Alien". |
@@ -86,7 +86,7 @@ This card fills that gap. It stays small on purpose: it describes a pet, and eac
 | `colors.extra` | | up to 8 × `#rrggbb` | Any more. |
 | `dyeSlots` | | `["coat","accent"]` | Which colours a game may let players recolour. |
 | `size.length` | | studs (0–100] | Nose to tail, at scale 1. `size.unit` is always `"studs"`. |
-| `model.rig` | | `opc-<body>-<n>` | The rig template the model follows, e.g. `opc-quad-0`. |
+| `model.rig` | | `opc-<body>-<n>` | The rig template the model follows, e.g. `opc-quad-0`, or `opc-quad-1` when it has a live face. |
 | `model.asset` | | asset id | A public model or Package, if there is one. |
 
 ### What it can do
@@ -114,7 +114,7 @@ Querb, the legendary Aurora Alien from the Black Friday login drop. The game req
 
 ```json
 {
-  "opc": "0.1",
+  "opc": "0.2",
   "id": "pennyfriends/auroraalien",
   "name": "Querb",
   "title": "Querb the Aurora Alien",
@@ -176,7 +176,7 @@ A slot is a place on the body where one item goes. A model offers a slot by havi
 
 ## 6. The standard rig
 
-> **Draft.** These names come from Penny's own skeleton, which 38 Pet Store pets already share in our game. The template Package isn't published yet.
+> **Draft.** These names come from Penny's own skeleton, which 39 Pet Store pets share in our game. Those 39 and Penny also have the live face of `opc-quad-1`, in testing. The template Package isn't published yet.
 
 ### `opc-quad-0`: four-legged pets (23 bones)
 
@@ -187,6 +187,36 @@ A slot is a place on the body where one item goes. A model offers a slot by havi
 | Front legs | `ForeUpL` → `ForeLoL` → `ForePawL` · `ForeUpR` → `ForeLoR` → `ForePawR` |
 | Back legs | `HindUpL` → `HindLoL` → `HindPawL` · `HindUpR` → `HindLoR` → `HindPawR` |
 | Tail | `Tail1` → `Tail2` (longer tails continue `Tail3`, `Tail4`…) |
+
+### `opc-quad-1`: the same pet with a live face (38 bones)
+
+Every bone of `opc-quad-0` with the same names and parents, plus 15 face bones. **An `opc-quad-1` pet is also a valid `opc-quad-0` pet:** a game that only knows the old rig plays its clips as before and the face holds its sculpted look.
+
+| Bone | Parent | Sits at | Does |
+|---|---|---|---|
+| `EyeL` `EyeR` | `Head` | the centre of each eyeball | turns to look. Real balls, with the iris and glint painted on |
+| `LidUpL` `LidUpR` | `Head` | the same centre as the eye | pitches down over the eye to blink, rolls to look sad or cross |
+| `LidLoL` `LidLoR` | `Head` | the same centre as the eye | pitches up: a squint, or a happy closed eye |
+| `BrowL` `BrowR` | `Head` | the middle of each brow | slides up and down, rolls |
+| `LipL` `LipR` | `Head` | each corner of the mouth | slides up for a smile, down for a frown |
+| `Nose` | `Head` | the nose | a twitch |
+| `Chin` | `Jaw` (or `Head` when there's no `Jaw`) | the hinge of the mouth | pitches down to open a real mouth, with an inside |
+| `Tongue1` → `Tongue2` → `Tongue3` | `Chin` | root, middle and tip of the tongue | slides out, hangs, curls up to the nose |
+
+**How they're built, so one face script fits every pet:**
+
+| Rule | Value |
+|---|---|
+| Turns | given in the model's own axes: X pitch (+ is up), Y yaw (+ is to its left), Z roll. The pet's left is −X. If a bone rests turned, undo it: `Transform = rest:Inverse() * turn * rest` |
+| Slides | measured in **eye widths**: the distance from `EyeL` to `EyeR`. A smile that lifts the lips 0.15 works on a hamster and a husky |
+| Lids at rest | the eye is open: the upper lid's edge sits 52° above straight ahead, the lower one's 46° below |
+| Lids shut | both edges meet 22° below straight ahead. So shut = upper lid pitched −74°, lower lid +24° |
+| Chin | 0° is shut. 5° rests, 15° pants, 35° is the widest yawn |
+| Tongue | at 0 it lies inside. Never slide it out further than the chin is open for |
+| Body clips | never key a face bone. Head and ear turns from the face go on top of the clip's, where the clip is applied, so a hat on `Head` goes with them |
+
+**Mood names.** A card carries none of this. These are the names our own face uses, offered so that games can share poses:
+`look` · `blink` · `wink` · `smile` · `grin` · `sad` · `cross` · `surprised` · `pant` · `bark` · `yawn` · `lick` · `sniff` · `eat` · `drink` · `asleep`
 
 ### Facing and scale
 
@@ -258,7 +288,7 @@ A card that breaks any of these fails the checker.
 
 | Change | Version bump | Old readers |
 |---|---|---|
-| A new optional field, a new enum value at the end, a new rig template | 0.1 → 0.2 | keep working (they ignore it) |
+| A new optional field, a new enum value at the end, a new rig template | 0.2 → 0.3 | keep working (they ignore it) |
 | Renaming or removing a field, changing a meaning | 0.x → 1.0 | must update |
 
 Your own data goes under `x`, keyed by your creator name:
@@ -290,7 +320,8 @@ The rules live in one file, `tools/opc.luau`, which the checker uses. Penny & Fr
 | 2 | Our own games share pets through cards: Palace ↔ Pet Adventures (Penny’s Rescue is a story mode) | Penny & Friends | Implemented behind the TEST-only default; real joins pending |
 | 3 | One partner game honours Penny pets and we honour theirs | Penny & Friends + 1 dev | |
 | 4 | Publish the spec on GitHub, open for comments | everyone | ✅ done |
-| 5 | Publish the `opc-quad-0` rig template as a free Roblox Package | Penny & Friends | |
+| 5 | A rig with a live face, `opc-quad-1` | Penny & Friends | Names and rules here; 72 of our pets have the face (40 on this skeleton, 32 on an older one), in testing |
+| 6 | Publish the `opc-quad-1` rig template as a free Roblox Package | Penny & Friends | |
 
 ---
 
@@ -302,4 +333,5 @@ Palace (10774468435) and Pet Adventures (10775431255) keep separate saves. Palac
 2. **Move ids.** Should there be a shared starter list (`sit`, `rollover`, `playbow`…) so the same trick lights up everywhere?
 3. **Token proofs.** Who runs the issuer for small creators? One shared service, or each creator their own?
 4. **Other bodies.** Which rig comes after quad: bird or fish?
-5. **Discovery.** Where do cards live so other games can find them: a Package per creator, a public URL, or both?
+5. **Faces on other bodies.** Birds, reptiles and fish could share the eye and lid bones. Do beaks get a `Chin` and no lips?
+6. **Discovery.** Where do cards live so other games can find them: a Package per creator, a public URL, or both?
