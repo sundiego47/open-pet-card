@@ -6,6 +6,10 @@ Every Roblox pet game keeps its pets in its own Lua table, its own models and it
 
 > **Status: v0.2 draft, open for comments.** New in 0.2: [`opc-quad-1`](SPEC.md#opc-quad-1-the-same-pet-with-a-live-face-38-bones), a rig whose face moves: eyes that look, lids that blink, a mouth that opens. Every 0.1 card is still valid. Penny & Friends exports 105 cards and runs a local regression test. Its Palace and Pet Adventures editions have a TEST-gated visiting-pet reader.
 
+## Try it in Roblox
+
+**[Open Pet Market](https://www.roblox.com/games/111227315077762)** is this project's own experience (16+). Walk in and the pet you're wearing goes on show. Paste a card into the pet checker, make one for your own pet, or set up a kiosk for the pets you make. How it works and how to add yours: [`market/`](market/).
+
 ## The four layers
 
 | | Layer | What it is |
@@ -25,6 +29,7 @@ Every Roblox pet game keeps its pets in its own Lua table, its own models and it
 | [`schema/pet-card.schema.json`](schema/pet-card.schema.json) | JSON Schema (2020-12) for a card. |
 | [`tools/check.luau`](tools/check.luau) | Checker for your own cards. Prints every problem, exits 1 if any. |
 | [`tools/opc.luau`](tools/opc.luau) | The rules as one plain-Luau module. Works in [Lune](https://lune-org.github.io/docs) or inside a Roblox game. |
+| [`market/`](market/) | Open Pet Market, the Roblox experience: source, build and how to add your pets. |
 | [`playground/`](playground/) | A Roblox Studio playground for browsing, validating and trying pet cards. |
 | [`examples/querb.json`](examples/querb.json) | One card: Querb, a legendary event pet whose ownership is proved by a badge. |
 | [`examples/pennyfriends.cards.json`](examples/pennyfriends.cards.json) | A whole game's catalog (105 cards). |

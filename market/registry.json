@@ -1,0 +1,1882 @@
+{
+ "about": "What stands in Open Pet Market. Open a pull request to add a pet: see market/README.md.",
+ "pets": [
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/corgi",
+    "name": "Corgi",
+    "species": "corgi",
+    "body": "quad",
+    "blurb": "Short legs, big ears, bigger heart. Wiggles its loaf of a bottom.",
+    "origin": "Wales",
+    "colors": {
+     "coat": "#e1823c",
+     "accent": "#faf8f4"
+    },
+    "size": {
+     "length": 2.2,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back",
+     "body",
+     "paws"
+    ],
+    "moves": [
+     {
+      "id": "sploot",
+      "name": "Corgi Sploot",
+      "icon": "🐸"
+     },
+     {
+      "id": "scratch",
+      "name": "Ear Scratch",
+      "icon": "🦶"
+     },
+     {
+      "id": "shakeoff",
+      "name": "Shake Off",
+      "icon": "💦"
+     },
+     {
+      "id": "playbow",
+      "name": "Play Bow",
+      "icon": "🙇"
+     },
+     {
+      "id": "rollover",
+      "name": "Belly Up",
+      "icon": "🙃"
+     }
+    ],
+    "model": {
+     "rig": "opc-quad-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "dogs",
+      "key": "corgi",
+      "plan": "quad",
+      "skin": "kit:corgi"
+     }
+    }
+   },
+   "look": "corgi"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/capybara",
+    "name": "Capybara",
+    "species": "capybara",
+    "body": "quad",
+    "blurb": "The chillest friend there is. Wears an orange as a hat.",
+    "origin": "Brazil",
+    "colors": {
+     "coat": "#a07346",
+     "accent": "#faf8f4"
+    },
+    "size": {
+     "length": 2,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back",
+     "body",
+     "paws"
+    ],
+    "moves": [
+     {
+      "id": "loaf",
+      "name": "Chill",
+      "icon": "🧘"
+     },
+     {
+      "id": "graze",
+      "name": "Graze",
+      "icon": "🌱"
+     },
+     {
+      "id": "headspin",
+      "name": "Capy Chill Spin",
+      "icon": "🌀"
+     },
+     {
+      "id": "washface",
+      "name": "Wash Face",
+      "icon": "🧼"
+     },
+     {
+      "id": "nibble",
+      "name": "Nibble a Snack",
+      "icon": "🥜"
+     }
+    ],
+    "model": {
+     "rig": "opc-quad-1"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "jungle",
+      "key": "capybara",
+      "plan": "quad",
+      "skin": "kit:capybara"
+     }
+    }
+   },
+   "look": "capybara"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/redpanda",
+    "name": "Red Panda",
+    "species": "red panda",
+    "body": "quad",
+    "blurb": "Rusty red, ringed tail, and a stand-up-tall surprise move.",
+    "origin": "Nepal",
+    "colors": {
+     "coat": "#c85528",
+     "accent": "#faf8f4"
+    },
+    "size": {
+     "length": 1.7,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back",
+     "body",
+     "paws"
+    ],
+    "moves": [
+     {
+      "id": "sentry",
+      "name": "Surprise Stand",
+      "icon": "🙌"
+     },
+     {
+      "id": "nibble",
+      "name": "Bamboo Munch",
+      "icon": "🎋"
+     },
+     {
+      "id": "washface",
+      "name": "Wash Face",
+      "icon": "🧼"
+     },
+     {
+      "id": "sniff",
+      "name": "Sniff Around",
+      "icon": "👃"
+     },
+     {
+      "id": "scratch",
+      "name": "Scratch",
+      "icon": "🦶"
+     }
+    ],
+    "model": {
+     "rig": "opc-quad-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "jungle",
+      "key": "redpanda",
+      "plan": "quad",
+      "skin": "kit:redpanda"
+     }
+    }
+   },
+   "look": "redpanda"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/owl",
+    "name": "Snowy Owl",
+    "species": "snowy owl",
+    "body": "bird",
+    "blurb": "Big golden eyes and silent wings. Turns its head way round.",
+    "origin": "Arctic",
+    "colors": {
+     "coat": "#faf8f4",
+     "accent": "#f0eee6"
+    },
+    "size": {
+     "length": 0.85,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck"
+    ],
+    "moves": [
+     {
+      "id": "headspin",
+      "name": "Head Spin",
+      "icon": "🦉"
+     },
+     {
+      "id": "mantle",
+      "name": "Wing Mantle",
+      "icon": "🦅"
+     },
+     {
+      "id": "headbob",
+      "name": "Depth Bob",
+      "icon": "👀"
+     },
+     {
+      "id": "preen",
+      "name": "Preen",
+      "icon": "🦚"
+     },
+     {
+      "id": "wingstretch",
+      "name": "Wing Stretch",
+      "icon": "🦅"
+     }
+    ],
+    "model": {
+     "rig": "opc-bird-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "aviary",
+      "key": "owl",
+      "plan": "bird",
+      "skin": "kit:owl"
+     }
+    }
+   },
+   "look": "owl"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/shiba",
+    "name": "Shiba Inu",
+    "species": "shiba inu",
+    "body": "quad",
+    "blurb": "Fox-faced, proud and very sure it's the main character.",
+    "origin": "Japan",
+    "colors": {
+     "coat": "#dc8c46",
+     "accent": "#f0e1c3"
+    },
+    "size": {
+     "length": 2,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back",
+     "body",
+     "paws"
+    ],
+    "moves": [
+     {
+      "id": "howl",
+      "name": "Shiba Scream",
+      "icon": "📢"
+     },
+     {
+      "id": "scratch",
+      "name": "Ear Scratch",
+      "icon": "🦶"
+     },
+     {
+      "id": "shakeoff",
+      "name": "Shake Off",
+      "icon": "💦"
+     },
+     {
+      "id": "playbow",
+      "name": "Play Bow",
+      "icon": "🙇"
+     },
+     {
+      "id": "rollover",
+      "name": "Belly Up",
+      "icon": "🙃"
+     }
+    ],
+    "model": {
+     "rig": "opc-quad-1"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "dogs",
+      "key": "shiba",
+      "plan": "quad",
+      "skin": "kit:shiba"
+     }
+    }
+   },
+   "look": "shiba"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/axolotl",
+    "name": "Axolotl",
+    "species": "axolotl",
+    "body": "fish",
+    "blurb": "A pink smiling salamander with feathery gills. Forever a baby.",
+    "origin": "Mexico",
+    "colors": {
+     "coat": "#ffaacd",
+     "accent": "#faf8f4"
+    },
+    "wear": [
+     "head",
+     "face"
+    ],
+    "moves": [
+     {
+      "id": "bottomwalk",
+      "name": "Bottom Walk",
+      "icon": "🦎"
+     },
+     {
+      "id": "glass",
+      "name": "Smile at the Glass",
+      "icon": "😊"
+     },
+     {
+      "id": "bubble",
+      "name": "Blow Bubbles",
+      "icon": "💭"
+     },
+     {
+      "id": "dart",
+      "name": "Speedy Lap",
+      "icon": "💨"
+     },
+     {
+      "id": "hover",
+      "name": "Fin Fan",
+      "icon": "🐠"
+     }
+    ],
+    "model": {
+     "rig": "opc-fish-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "aquarium",
+      "key": "axolotl",
+      "plan": "bowl",
+      "skin": "kit:axolotl"
+     }
+    }
+   },
+   "look": "axolotl"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/bunny",
+    "name": "Bunny",
+    "species": "bunny",
+    "body": "quad",
+    "blurb": "Soft, twitchy-nosed and powered by carrots. Hops after you.",
+    "origin": "Holland",
+    "colors": {
+     "coat": "#f5f0eb",
+     "accent": "#eb8ca0"
+    },
+    "size": {
+     "length": 1.3,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back",
+     "body",
+     "paws"
+    ],
+    "moves": [
+     {
+      "id": "binky",
+      "name": "Binky",
+      "icon": "✨"
+     },
+     {
+      "id": "thump",
+      "name": "Thump",
+      "icon": "🦶"
+     },
+     {
+      "id": "rollover",
+      "name": "Bunny Flop",
+      "icon": "🙃"
+     },
+     {
+      "id": "washface",
+      "name": "Wash Face",
+      "icon": "🧼"
+     },
+     {
+      "id": "nibble",
+      "name": "Nibble a Snack",
+      "icon": "🥜"
+     }
+    ],
+    "model": {
+     "rig": "opc-quad-1"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "critters",
+      "key": "bunny",
+      "plan": "quad",
+      "skin": "kit:bunny"
+     }
+    }
+   },
+   "look": "bunny"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/penguin",
+    "name": "Penguin Chick",
+    "species": "penguin chick",
+    "body": "bird",
+    "blurb": "A tuxedo baby that slides on its belly when you run.",
+    "origin": "Antarctica",
+    "colors": {
+     "coat": "#23232d",
+     "accent": "#faf8f4"
+    },
+    "size": {
+     "length": 0.85,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck"
+    ],
+    "moves": [
+     {
+      "id": "bellyslide",
+      "name": "Belly Slide",
+      "icon": "🛷"
+     },
+     {
+      "id": "display",
+      "name": "Ecstatic Call",
+      "icon": "📢"
+     },
+     {
+      "id": "preen",
+      "name": "Preen",
+      "icon": "🦚"
+     },
+     {
+      "id": "wingstretch",
+      "name": "Wing Stretch",
+      "icon": "🦅"
+     },
+     {
+      "id": "ruffle",
+      "name": "Fluff Up",
+      "icon": "💨"
+     }
+    ],
+    "model": {
+     "rig": "opc-bird-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "aviary",
+      "key": "penguin",
+      "plan": "bird",
+      "skin": "kit:penguin"
+     }
+    }
+   },
+   "look": "penguin"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/otter",
+    "name": "Otter",
+    "species": "otter",
+    "body": "quad",
+    "blurb": "Holds hands while it sleeps. Juggles pebbles for fun.",
+    "origin": "Scotland",
+    "colors": {
+     "coat": "#6e4b32",
+     "accent": "#d7bea0"
+    },
+    "size": {
+     "length": 2,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back",
+     "body",
+     "paws"
+    ],
+    "moves": [
+     {
+      "id": "chestcrack",
+      "name": "Crack a Nut",
+      "icon": "🌰"
+     },
+     {
+      "id": "juggle",
+      "name": "Pebble Juggle",
+      "icon": "🥌"
+     },
+     {
+      "id": "floatback",
+      "name": "Float on Back",
+      "icon": "🌊"
+     },
+     {
+      "id": "washface",
+      "name": "Face Wash",
+      "icon": "🧼"
+     },
+     {
+      "id": "rollball",
+      "name": "Otter Roll",
+      "icon": "🌀"
+     }
+    ],
+    "model": {
+     "rig": "opc-quad-1"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "critters",
+      "key": "otter",
+      "plan": "quad",
+      "skin": "kit:otter"
+     }
+    }
+   },
+   "look": "otter"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/calico",
+    "name": "Calico Cat",
+    "species": "calico cat",
+    "body": "quad",
+    "blurb": "Three colours, nine lives, and a lucky paw for good measure.",
+    "origin": "Japan",
+    "colors": {
+     "coat": "#faf8f4",
+     "accent": "#faf8f4"
+    },
+    "size": {
+     "length": 1.9,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back",
+     "body",
+     "paws"
+    ],
+    "moves": [
+     {
+      "id": "loaf",
+      "name": "Cat Loaf",
+      "icon": "🍞"
+     },
+     {
+      "id": "lickpaw",
+      "name": "Lick Paw",
+      "icon": "👅"
+     },
+     {
+      "id": "earwash",
+      "name": "Wash Behind Ear",
+      "icon": "🧼"
+     },
+     {
+      "id": "pounce",
+      "name": "Pounce",
+      "icon": "🐾"
+     },
+     {
+      "id": "knead",
+      "name": "Make Biscuits",
+      "icon": "🍞"
+     }
+    ],
+    "model": {
+     "rig": "opc-quad-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "cats",
+      "key": "calico",
+      "plan": "quad",
+      "skin": "kit:calico"
+     }
+    }
+   },
+   "look": "calico"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/macaw",
+    "name": "Scarlet Macaw",
+    "species": "scarlet macaw",
+    "body": "bird",
+    "blurb": "Red, yellow and blue, loud and proud. Flies alongside you.",
+    "origin": "Brazil",
+    "colors": {
+     "coat": "#dc2328",
+     "accent": "#e6c828"
+    },
+    "size": {
+     "length": 0.9,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck"
+    ],
+    "moves": [
+     {
+      "id": "footwave",
+      "name": "Foot Wave",
+      "icon": "👋"
+     },
+     {
+      "id": "headbob",
+      "name": "Dance",
+      "icon": "🎵"
+     },
+     {
+      "id": "loop",
+      "name": "Loop-the-Loop",
+      "icon": "🔄"
+     },
+     {
+      "id": "preen",
+      "name": "Preen",
+      "icon": "🦚"
+     },
+     {
+      "id": "wingstretch",
+      "name": "Wing Stretch",
+      "icon": "🦅"
+     }
+    ],
+    "model": {
+     "rig": "opc-bird-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "aviary",
+      "key": "macaw",
+      "plan": "bird",
+      "skin": "kit:macaw"
+     }
+    }
+   },
+   "look": "macaw"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/pug",
+    "name": "Pug",
+    "species": "pug",
+    "body": "quad",
+    "blurb": "Squishy face, curly tail, snores like a tractor.",
+    "origin": "China",
+    "colors": {
+     "coat": "#e1c396",
+     "accent": "#faf8f4"
+    },
+    "size": {
+     "length": 1.6,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back",
+     "body",
+     "paws"
+    ],
+    "moves": [
+     {
+      "id": "sneeze",
+      "name": "Snort Sneeze",
+      "icon": "🤧"
+     },
+     {
+      "id": "scratch",
+      "name": "Ear Scratch",
+      "icon": "🦶"
+     },
+     {
+      "id": "shakeoff",
+      "name": "Shake Off",
+      "icon": "💦"
+     },
+     {
+      "id": "playbow",
+      "name": "Play Bow",
+      "icon": "🙇"
+     },
+     {
+      "id": "rollover",
+      "name": "Belly Up",
+      "icon": "🙃"
+     }
+    ],
+    "model": {
+     "rig": "opc-quad-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "dogs",
+      "key": "pug",
+      "plan": "quad",
+      "skin": "kit:pug"
+     }
+    }
+   },
+   "look": "pug"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/hedgehog",
+    "name": "Hedgehog",
+    "species": "hedgehog",
+    "body": "quad",
+    "blurb": "A pincushion with a button nose. Curls up when shy.",
+    "origin": "Europe",
+    "colors": {
+     "coat": "#6e5541",
+     "accent": "#ebd7b9"
+    },
+    "size": {
+     "length": 1.3,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back",
+     "body"
+    ],
+    "moves": [
+     {
+      "id": "rollball",
+      "name": "Ball Up",
+      "icon": "🦔"
+     },
+     {
+      "id": "sniff",
+      "name": "Snuffle",
+      "icon": "👃"
+     },
+     {
+      "id": "washface",
+      "name": "Wash Face",
+      "icon": "🧼"
+     },
+     {
+      "id": "nibble",
+      "name": "Nibble a Snack",
+      "icon": "🥜"
+     },
+     {
+      "id": "scratch",
+      "name": "Scratch",
+      "icon": "🦶"
+     }
+    ],
+    "model": {
+     "rig": "opc-quad-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "critters",
+      "key": "hedgehog",
+      "plan": "quad",
+      "skin": "kit:hedgehog"
+     }
+    }
+   },
+   "look": "hedgehog"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/koala",
+    "name": "Koala",
+    "species": "koala",
+    "body": "upright",
+    "blurb": "Fluffy ears, big nose, eucalyptus breath. Sleeps 20 hours a day.",
+    "origin": "Australia",
+    "colors": {
+     "coat": "#a0a0a8",
+     "accent": "#e6e4e1"
+    },
+    "size": {
+     "length": 1.5,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back"
+    ],
+    "moves": [
+     {
+      "id": "hug",
+      "name": "Tree Hug",
+      "icon": "🌳"
+     },
+     {
+      "id": "scratch",
+      "name": "Koala Scratch",
+      "icon": "🦶"
+     },
+     {
+      "id": "nibble",
+      "name": "Eucalyptus Munch",
+      "icon": "🌿"
+     },
+     {
+      "id": "washface",
+      "name": "Wash Face",
+      "icon": "🧼"
+     },
+     {
+      "id": "sentry",
+      "name": "Stand Tall",
+      "icon": "👀"
+     }
+    ],
+    "model": {
+     "rig": "opc-upright-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "outback",
+      "key": "koala",
+      "plan": "quad",
+      "skin": "kit:koala"
+     }
+    }
+   },
+   "look": "koala"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/husky",
+    "name": "Husky Pup",
+    "species": "husky pup",
+    "body": "quad",
+    "blurb": "Ice-blue eyes and a dramatic howl for every occasion.",
+    "origin": "Siberia",
+    "colors": {
+     "coat": "#5f6473",
+     "accent": "#faf8f4"
+    },
+    "size": {
+     "length": 2,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back",
+     "body",
+     "paws"
+    ],
+    "moves": [
+     {
+      "id": "howl",
+      "name": "Husky Howl",
+      "icon": "🐺"
+     },
+     {
+      "id": "scratch",
+      "name": "Ear Scratch",
+      "icon": "🦶"
+     },
+     {
+      "id": "shakeoff",
+      "name": "Shake Off",
+      "icon": "💦"
+     },
+     {
+      "id": "playbow",
+      "name": "Play Bow",
+      "icon": "🙇"
+     },
+     {
+      "id": "rollover",
+      "name": "Belly Up",
+      "icon": "🙃"
+     }
+    ],
+    "model": {
+     "rig": "opc-quad-1"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "dogs",
+      "key": "husky",
+      "plan": "quad",
+      "skin": "kit:husky"
+     }
+    }
+   },
+   "look": "husky"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/octopus",
+    "name": "Baby Octopus",
+    "species": "baby octopus",
+    "body": "fish",
+    "blurb": "Eight arms, three hearts, and it's figured out the lid already.",
+    "origin": "Pacific",
+    "colors": {
+     "coat": "#ffaacd",
+     "accent": "#faf8f4"
+    },
+    "wear": [
+     "head",
+     "face"
+    ],
+    "moves": [
+     {
+      "id": "jet",
+      "name": "Jet Away",
+      "icon": "💨"
+     },
+     {
+      "id": "fishjump",
+      "name": "Octopus Cartwheel",
+      "icon": "🤸"
+     },
+     {
+      "id": "bubble",
+      "name": "Blow Bubbles",
+      "icon": "💭"
+     },
+     {
+      "id": "glass",
+      "name": "Hi at the Glass",
+      "icon": "👋"
+     },
+     {
+      "id": "dart",
+      "name": "Speedy Lap",
+      "icon": "💨"
+     }
+    ],
+    "model": {
+     "rig": "opc-fish-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "aquarium",
+      "key": "octopus",
+      "plan": "bowl",
+      "skin": "kit:octopus"
+     }
+    }
+   },
+   "look": "octopus"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/fennec",
+    "name": "Fennec Fox",
+    "species": "fennec fox",
+    "body": "quad",
+    "blurb": "The biggest ears for the smallest fox. Hears you open a snack.",
+    "origin": "Sahara",
+    "colors": {
+     "coat": "#f0d2a0",
+     "accent": "#f0e1c3"
+    },
+    "size": {
+     "length": 1.4,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back",
+     "body",
+     "paws"
+    ],
+    "moves": [
+     {
+      "id": "earswivel",
+      "name": "Ear Swivel",
+      "icon": "👂"
+     },
+     {
+      "id": "pounce",
+      "name": "Snow Dive",
+      "icon": "❄️"
+     },
+     {
+      "id": "washface",
+      "name": "Wash Face",
+      "icon": "🧼"
+     },
+     {
+      "id": "nibble",
+      "name": "Nibble a Snack",
+      "icon": "🥜"
+     },
+     {
+      "id": "sniff",
+      "name": "Sniff Around",
+      "icon": "👃"
+     }
+    ],
+    "model": {
+     "rig": "opc-quad-1"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "critters",
+      "key": "fennec",
+      "plan": "quad",
+      "skin": "kit:fennec"
+     }
+    }
+   },
+   "look": "fennec"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/flamingo",
+    "name": "Flamingo",
+    "species": "flamingo",
+    "body": "bird",
+    "blurb": "Pink, leggy and balances on one foot for fun.",
+    "origin": "Chile",
+    "colors": {
+     "coat": "#fa8caa",
+     "accent": "#f5789b"
+    },
+    "size": {
+     "length": 1.1,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck"
+    ],
+    "moves": [
+     {
+      "id": "oneleg",
+      "name": "One-Leg Rest",
+      "icon": "🦩"
+     },
+     {
+      "id": "march",
+      "name": "Flamingo March",
+      "icon": "🥁"
+     },
+     {
+      "id": "twirl",
+      "name": "Pirouette",
+      "icon": "💃"
+     },
+     {
+      "id": "preen",
+      "name": "Preen",
+      "icon": "🦚"
+     },
+     {
+      "id": "wingstretch",
+      "name": "Wing Stretch",
+      "icon": "🦅"
+     }
+    ],
+    "model": {
+     "rig": "opc-bird-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "aviary",
+      "key": "flamingo",
+      "plan": "bird",
+      "skin": "kit:flamingo"
+     }
+    }
+   },
+   "look": "flamingo"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/golden",
+    "name": "Golden Retriever Pup",
+    "species": "golden retriever pup",
+    "body": "quad",
+    "blurb": "Golden smile, golden heart. Carries your shoe everywhere, proudly.",
+    "origin": "Scotland",
+    "colors": {
+     "coat": "#e1a555",
+     "accent": "#f0cd8c"
+    },
+    "size": {
+     "length": 2.1,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back",
+     "body",
+     "paws"
+    ],
+    "moves": [
+     {
+      "id": "rollover",
+      "name": "Grass Roll",
+      "icon": "🌱"
+     },
+     {
+      "id": "scratch",
+      "name": "Ear Scratch",
+      "icon": "🦶"
+     },
+     {
+      "id": "shakeoff",
+      "name": "Shake Off",
+      "icon": "💦"
+     },
+     {
+      "id": "playbow",
+      "name": "Play Bow",
+      "icon": "🙇"
+     },
+     {
+      "id": "dig",
+      "name": "Dig",
+      "icon": "🕳️"
+     }
+    ],
+    "model": {
+     "rig": "opc-quad-1"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "dogs",
+      "key": "golden",
+      "plan": "quad",
+      "skin": "kit:golden"
+     }
+    }
+   },
+   "look": "golden"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/tortoise",
+    "name": "Galápagos Tortoise",
+    "species": "galápagos tortoise",
+    "body": "turtle",
+    "blurb": "A tiny tortoise with a 100-year plan. In no hurry at all.",
+    "origin": "Ecuador",
+    "colors": {
+     "coat": "#645a46",
+     "accent": "#96825f"
+    },
+    "size": {
+     "length": 1.7,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back"
+    ],
+    "moves": [
+     {
+      "id": "neckstretch",
+      "name": "Neck Stretch",
+      "icon": "🦒"
+     },
+     {
+      "id": "shellspin",
+      "name": "Tortoise Breakdance",
+      "icon": "🕺"
+     },
+     {
+      "id": "tuckin",
+      "name": "Hide in Shell",
+      "icon": "🐢"
+     },
+     {
+      "id": "paddle",
+      "name": "Swim Strokes",
+      "icon": "🏊"
+     },
+     {
+      "id": "munch",
+      "name": "Munch Greens",
+      "icon": "🥬"
+     }
+    ],
+    "model": {
+     "rig": "opc-turtle-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "reptiles",
+      "key": "tortoise",
+      "plan": "turtle",
+      "skin": "kit:tortoise"
+     }
+    }
+   },
+   "look": "tortoise"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/lamb",
+    "name": "Lamb",
+    "species": "lamb",
+    "body": "quad",
+    "blurb": "A fluffy cloud on four little black legs. Baa!",
+    "origin": "New Zealand",
+    "colors": {
+     "coat": "#faf8f0",
+     "accent": "#faf8f4"
+    },
+    "size": {
+     "length": 1.6,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back",
+     "body",
+     "paws"
+    ],
+    "moves": [
+     {
+      "id": "binky",
+      "name": "Pronk",
+      "icon": "✨"
+     },
+     {
+      "id": "graze",
+      "name": "Graze",
+      "icon": "🌱"
+     },
+     {
+      "id": "bonk",
+      "name": "Headbutt",
+      "icon": "💥"
+     },
+     {
+      "id": "washface",
+      "name": "Wash Face",
+      "icon": "🧼"
+     },
+     {
+      "id": "nibble",
+      "name": "Nibble a Snack",
+      "icon": "🥜"
+     }
+    ],
+    "model": {
+     "rig": "opc-quad-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "jungle",
+      "key": "lamb",
+      "plan": "quad",
+      "skin": "kit:lamb"
+     }
+    }
+   },
+   "look": "lamb"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/blackcat",
+    "name": "Black Cat",
+    "species": "black cat",
+    "body": "quad",
+    "blurb": "Sleek, mysterious and secretly a big cuddle bug.",
+    "origin": "Scotland",
+    "colors": {
+     "coat": "#1e1c22",
+     "accent": "#3c3237"
+    },
+    "size": {
+     "length": 1.9,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back",
+     "body",
+     "paws"
+    ],
+    "moves": [
+     {
+      "id": "arch",
+      "name": "Spooky Arch",
+      "icon": "🎃"
+     },
+     {
+      "id": "lickpaw",
+      "name": "Lick Paw",
+      "icon": "👅"
+     },
+     {
+      "id": "earwash",
+      "name": "Wash Behind Ear",
+      "icon": "🧼"
+     },
+     {
+      "id": "pounce",
+      "name": "Pounce",
+      "icon": "🐾"
+     },
+     {
+      "id": "knead",
+      "name": "Make Biscuits",
+      "icon": "🍞"
+     }
+    ],
+    "model": {
+     "rig": "opc-quad-1"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "cats",
+      "key": "blackcat",
+      "plan": "quad",
+      "skin": "kit:blackcat"
+     }
+    }
+   },
+   "look": "blackcat"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/dachshund",
+    "name": "Dachshund",
+    "species": "dachshund",
+    "body": "quad",
+    "blurb": "A hot dog with legs. Fits under everything.",
+    "origin": "Germany",
+    "colors": {
+     "coat": "#783c23",
+     "accent": "#aa693c"
+    },
+    "size": {
+     "length": 2.3,
+     "unit": "studs"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back",
+     "body",
+     "paws"
+    ],
+    "moves": [
+     {
+      "id": "dig",
+      "name": "Burrow",
+      "icon": "🕳️"
+     },
+     {
+      "id": "scratch",
+      "name": "Ear Scratch",
+      "icon": "🦶"
+     },
+     {
+      "id": "shakeoff",
+      "name": "Shake Off",
+      "icon": "💦"
+     },
+     {
+      "id": "playbow",
+      "name": "Play Bow",
+      "icon": "🙇"
+     },
+     {
+      "id": "rollover",
+      "name": "Belly Up",
+      "icon": "🙃"
+     }
+    ],
+    "model": {
+     "rig": "opc-quad-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "dogs",
+      "key": "dachshund",
+      "plan": "quad",
+      "skin": "kit:dachshund"
+     }
+    }
+   },
+   "look": "dachshund"
+  },
+  {
+   "card": {
+    "opc": "0.2",
+    "id": "pennyfriends/sloth",
+    "name": "Sloth",
+    "species": "sloth",
+    "body": "sloth",
+    "blurb": "Too slow to walk, so it rides a skateboard. Smiling, always.",
+    "origin": "Costa Rica",
+    "colors": {
+     "coat": "#a58c6e",
+     "accent": "#dccdb4"
+    },
+    "wear": [
+     "head",
+     "face",
+     "neck",
+     "back"
+    ],
+    "moves": [
+     {
+      "id": "kickflip",
+      "name": "Sloth Kickflip",
+      "icon": "🛹"
+     },
+     {
+      "id": "slowwave",
+      "name": "Slooow Wave",
+      "icon": "👋"
+     },
+     {
+      "id": "yawn",
+      "name": "Big Yawn",
+      "icon": "😮"
+     },
+     {
+      "id": "slowscratch",
+      "name": "Slow Scratch",
+      "icon": "🦶"
+     },
+     {
+      "id": "slowspin",
+      "name": "Slow-Mo Spin",
+      "icon": "🌀"
+     }
+    ],
+    "model": {
+     "rig": "opc-sloth-0"
+    },
+    "acquire": "softCurrency",
+    "portable": "none",
+    "proof": {
+     "kind": "none"
+    },
+    "source": {
+     "creator": "pennyfriends",
+     "game": "Penny & Friends Pet Adventures",
+     "universes": [
+      10775431255,
+      10774468435
+     ]
+    },
+    "x": {
+     "pennyfriends": {
+      "habitat": "jungle",
+      "key": "sloth",
+      "plan": "sloth",
+      "skin": "kit:sloth"
+     }
+    }
+   },
+   "look": "sloth"
+  }
+ ],
+ "shelf": [
+  82066034791148,
+  106741318631189,
+  80378048520639,
+  116413223238794
+ ],
+ "games": [
+  {
+   "name": "Penny & Friends Pet Adventures",
+   "by": "quicksketchdaily",
+   "blurb": "Adopt 100+ pets",
+   "placeId": 79578472307836
+  },
+  {
+   "name": "Penny's Wanderlust",
+   "by": "quicksketchdaily",
+   "blurb": "Ski, surf and dive with your pets",
+   "placeId": 95879349497439
+  }
+ ]
+}
