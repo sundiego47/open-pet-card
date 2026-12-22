@@ -24,7 +24,7 @@ No GitHub account? Email works for all of these. GitHub accounts are for people 
    lune run tools/check.luau examples/querb.json examples/pennyfriends.cards.json
    ```
 
-4. Open a pull request and say **who it helps** and **whether existing cards still work**. Once an outside game is using the format, changes to the rules stay open for at least 7 days. Until then they merge when they're ready.
+4. Open a pull request and say **who it helps** and **whether existing cards still work**. Once an outside game is using the format, changes to the rules stay open for 7 days, or [until enough of us say yes](GOVERNANCE.md#how-many-yeses-skip-the-wait). Until then they merge when they're ready.
 
 `examples/pennyfriends.cards.json` is generated from the Penny & Friends game, so please report a mistake in it instead of editing it.
 
