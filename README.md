@@ -53,7 +53,7 @@ The open questions are at the end of [`SPEC.md`](SPEC.md#12-open-questions): rar
 
 ## Who decides
 
-Anyone can propose a change or object to one, and rule changes stay open for at least 7 days. For now Scott Jenkins, who started this, settles anything we can't agree on. Once two other games join, each game gets one vote and we get one too.
+Anyone can propose a change or object to one. We're still building, so changes merge when they're ready. Once an outside game uses the format, rule changes stay open for at least 7 days. For now Scott Jenkins, who started this, settles anything we can't agree on. Once two other games join, each game gets one vote and we get one too.
 
 - [How decisions get made](GOVERNANCE.md)
 - [How to contribute](CONTRIBUTING.md)

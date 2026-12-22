@@ -2,7 +2,7 @@
 
 Open Pet Card only works if other games want to use it, so no one game should own the rules, including ours.
 
-**Status: proposed.** These rules are open for comment like everything else here.
+**Right now we're still building.** Nobody outside Penny & Friends uses the format yet, so changes merge as soon as they're ready and the 7-day wait below is off. It switches on for good when the first outside game starts using the format or asks to join. You can comment on anything at any time, including things already merged.
 
 ## Who does what
 
@@ -18,7 +18,7 @@ Scott started the project and is a **temporary sole editor**. Anyone who has giv
 
 1. **Talk first if you like.** Start a [discussion](https://github.com/sundiego47/open-pet-card/discussions) or open an issue.
 2. **Open a pull request.** Every change goes through one, including the editors' own.
-3. **Wait.** A change to what a card or a reader must do, or to this page, stays open for **at least 7 days**. A big rewrite during that time starts the 7 days again. Typos, examples and tool fixes that change no rule can merge right away.
+3. **Wait (once the first outside game is here).** A change to what a card or a reader must do, or to this page, stays open for **at least 7 days**. A big rewrite during that time starts the 7 days again. Typos, examples and tool fixes that change no rule can merge right away.
 4. **No objection means yes.** This is called lazy consensus. If nobody has objected when the time is up, the change goes in.
 5. **An objection needs a reason**, such as a case that breaks, a safety problem or a simpler way. We try to fix the reason. "I don't like it" is welcome feedback, but it doesn't block.
 6. **The decision gets written in the pull request**, with the reason. Anyone can ask to reopen it if they have something new.
