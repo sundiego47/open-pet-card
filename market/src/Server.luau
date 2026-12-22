@@ -16,6 +16,7 @@ local Plan = require(shared.Plan)
 local Pets = require(shared.Pets)
 local Rental = require(shared.Rental)
 local OPC = require(shared.OPC)
+local Galleries = require(script.Parent.Galleries)
 
 local REGISTRY = "https://raw.githubusercontent.com/sundiego47/open-pet-card/main/market/registry.json"
 local BOOK, TOPIC = "Kiosks_v1", "KiosksChanged"
@@ -167,6 +168,7 @@ local function publish()
 			table.insert(out.shelf, want(info))
 		end
 	end
+	Galleries.publish(want)
 	state.Value = HttpService:JSONEncode(out)
 	for _, m in models:GetChildren() do
 		if not used[m.Name] then
@@ -234,6 +236,7 @@ local function join(p: Player)
 		local ok, policy = pcall(PolicyService.GetPolicyInfoForPlayerAsync, PolicyService, p)
 		p:SetAttribute("Ads", ok and policy.AreAdsAllowed == true)
 	end)
+	task.spawn(Galleries.join, p)
 	readWorn(s)
 	if seats[p] == s then
 		p:SetAttribute("Ready", true)
@@ -296,6 +299,27 @@ local function made(p: Player, i: Info): boolean
 	return ok and rank == 255
 end
 
+-- may this visitor put this item on show? Something they're wearing, own or made
+local function canShow(p: Player, s: Seat, id: any): (Info?, string?)
+	if type(id) ~= "number" or id % 1 ~= 0 or id <= 0 then
+		return nil, "That isn't an item."
+	end
+	local info = infoOf(id)
+	if not info or not ACCESSORY[info.kind] then
+		return nil, "Only avatar accessories fit on a plinth."
+	end
+	for _, w in s.worn do
+		if w.id == id then
+			return info, nil
+		end
+	end
+	local ok, owns = pcall(MarketplaceService.PlayerOwnsAssetAsync, MarketplaceService, p, id)
+	if (ok and owns == true) or made(p, info) then
+		return info, nil
+	end
+	return nil, "You don't own that one yet."
+end
+
 ---------------------------------------------------------------- what a device may ask for
 local OPS: { [string]: (Player, Seat, any) -> any } = {}
 
@@ -309,29 +333,14 @@ end
 
 -- put a pet on your plinth: something you're wearing, or something you own
 function OPS.show(p, s, req)
-	local id = req.id
-	if id == nil then
+	if req.id == nil then
 		s.show = nil
 		changed()
 		return { ok = true }
 	end
-	if type(id) ~= "number" or id % 1 ~= 0 or id <= 0 then
-		return { why = "That isn't an item." }
-	end
-	local info = infoOf(id)
-	if not info or not ACCESSORY[info.kind] then
-		return { why = "Only avatar accessories fit on a plinth." }
-	end
-	local mine = false
-	for _, w in s.worn do
-		mine = mine or w.id == id
-	end
-	if not mine then
-		local ok, owns = pcall(MarketplaceService.PlayerOwnsAssetAsync, MarketplaceService, p, id)
-		mine = ok and owns == true
-	end
-	if not mine then
-		return { why = "You don't own that one yet." }
+	local info, why = canShow(p, s, req.id)
+	if not info then
+		return { why = why }
 	end
 	s.show = info
 	changed()
@@ -417,6 +426,10 @@ function OPS.visit(p, _s, req)
 	return { ok = true }
 end
 
+for name, f in Galleries.OPS do
+	OPS[name] = f
+end
+
 local busy: { [Player]: boolean } = {}
 local last: { [Player]: number } = {}
 local function handle(p: Player, op: any, req: any): any
@@ -439,11 +452,13 @@ end
 call.OnServerInvoke = handle
 
 ---------------------------------------------------------------- go
+Galleries.start({ infoOf = infoOf, brief = brief, made = made, canShow = canShow, changed = changed, ourGame = function() return registry.games[1] and registry.games[1].placeId end }, live)
 live.Parent = shared
 publishPets()
 Players.PlayerAdded:Connect(join)
 Players.PlayerRemoving:Connect(function(p)
 	seats[p], busy[p], last[p] = nil, nil, nil
+	task.spawn(Galleries.leave, p)
 	changed()
 end)
 for _, p in Players:GetPlayers() do

@@ -59,7 +59,7 @@ end
 local rs = service("ReplicatedStorage")
 local shared = Instance.new("Folder")
 shared.Name = "OpenPetMarket"
-for _, m in { "Plan", "Pets", "Rental" } do
+for _, m in { "Plan", "Pets", "Rental", "Gallery", "GalleryView" } do
 	src("ModuleScript", m, "market/src/" .. m .. ".luau", shared)
 end
 src("ModuleScript", "OPC", "tools/opc.luau", shared)
@@ -77,6 +77,7 @@ starter.Name = "Market"
 starter.Source = "require(script.Server)"
 starter.Parent = service("ServerScriptService")
 src("ModuleScript", "Server", "market/src/Server.luau", starter)
+src("ModuleScript", "Galleries", "market/src/Galleries.luau", starter)
 local sps = Instance.new("StarterPlayerScripts")
 sps.Parent = service("StarterPlayer", { CameraMaxZoomDistance = 40 })
 src("LocalScript", "Market", "market/src/Market.client.luau", sps)

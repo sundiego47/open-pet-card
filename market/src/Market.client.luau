@@ -128,7 +128,10 @@ local function grid(parent: Instance, items: { any }, sub: (any) -> string, act:
 		local b = make("TextButton", { LayoutOrder = n, Text = "", BackgroundColor3 = RAISED, AutoButtonColor = true }, g)
 		round(b, 14)
 		strokes[item] = make("UIStroke", { Color = MINT, Thickness = 3, Enabled = false, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
-		make("ImageLabel", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 4), Size = UDim2.fromOffset(98, 98), Image = thumb(item.id) }, b)
+		make("ImageLabel", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 4), Size = UDim2.fromOffset(98, 98), Image = if item.tint then "" else thumb(item.id) }, b)
+		if item.tint then -- a pet card: its coat
+			round(make("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 18), Size = UDim2.fromOffset(70, 70), BackgroundColor3 = Color3.fromHex(item.tint) }, b), 35)
+		end
 		text(b, item.name, 13, CREAM, { Position = UDim2.fromOffset(8, 104), Size = UDim2.new(1, -16, 0, 32), AutomaticSize = Enum.AutomaticSize.None, TextTruncate = Enum.TextTruncate.AtEnd, TextYAlignment = Enum.TextYAlignment.Top })
 		text(b, sub(item), 13, MINT, { Position = UDim2.fromOffset(8, 141), Size = UDim2.new(1, -16, 0, 16), AutomaticSize = Enum.AutomaticSize.None, TextTruncate = Enum.TextTruncate.AtEnd, Font = Enum.Font.GothamBold })
 		b.Activated:Connect(function()
@@ -148,6 +151,7 @@ end
 local now: any = { visitors = {}, kiosks = {}, shelf = {}, games = {} } -- Live.State, decoded
 local openChecker: (any?) -> ()
 local openMine: () -> ()
+local View: any = nil -- the galleries (GalleryView)
 
 local function buy(item: any)
 	if not item.sale then
@@ -273,6 +277,28 @@ function openMine()
 	end)
 end
 
+-- the avatar accessories you've made, on sale or not
+local function creations(): { any }
+	local out = {}
+	local ok, err = pcall(function()
+		local params = CatalogSearchParams.new()
+		params.CreatorName = player.Name
+		params.CreatorType = Enum.CreatorTypeFilter.User
+		params.IncludeOffSale = true
+		local pages = AvatarEditorService:SearchCatalogAsync(params)
+		for _, a in pages:GetCurrentPage() do
+			local kind = tostring(if typeof(a.AssetType) == "EnumItem" then a.AssetType.Name else a.AssetType)
+			if TYPE_ID[kind] then
+				table.insert(out, { id = a.Id, name = a.Name, by = player.Name, sale = a.Price ~= nil, price = a.Price, pet = Pets.score(a.Name, TYPE_ID[kind]) })
+			end
+		end
+	end)
+	if not ok then
+		warn("[Market] catalog: " .. tostring(err))
+	end
+	return out
+end
+
 local openKiosk: () -> ()
 local function openMarket()
 	local b = openPanel("market", "The pet market")
@@ -324,26 +350,13 @@ function openKiosk()
 	for _, i in mine.items or {} do
 		add(i)
 	end
-	local ok, err = pcall(function()
-		local params = CatalogSearchParams.new()
-		params.CreatorName = player.Name
-		params.CreatorType = Enum.CreatorTypeFilter.User
-		params.IncludeOffSale = true
-		local pages = AvatarEditorService:SearchCatalogAsync(params)
-		for _, a in pages:GetCurrentPage() do
-			local kind = tostring(if typeof(a.AssetType) == "EnumItem" then a.AssetType.Name else a.AssetType)
-			if TYPE_ID[kind] then
-				add({ id = a.Id, name = a.Name, by = player.Name, sale = a.Price ~= nil, price = a.Price, pet = Pets.score(a.Name, TYPE_ID[kind]) })
-			end
-		end
-	end)
+	for _, i in creations() do
+		add(i)
+	end
 	if current ~= "kiosk" then
 		return
 	end
 	wait_:Destroy()
-	if not ok then
-		warn("[Market] catalog: " .. tostring(err))
-	end
 	if mine.why then
 		text(b, mine.why, 16, CREAM)
 		return
@@ -457,6 +470,8 @@ function openChecker(item: any?)
 	round(box, 12)
 	make("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12), PaddingTop = UDim.new(0, 10), PaddingBottom = UDim.new(0, 10) }, box)
 	local result: TextLabel
+	local hang: TextButton
+	local passed = ""
 	local view: ViewportFrame = make("ViewportFrame", { Size = UDim2.new(1, 0, 0, 230), BackgroundColor3 = Color3.fromRGB(33, 40, 78), Visible = false, LayoutOrder = 5 }, b)
 	round(view, 16)
 	local stage: any = nil
@@ -467,7 +482,7 @@ function openChecker(item: any?)
 		end
 	end
 	local function check()
-		view.Visible = false
+		view.Visible, hang.Visible = false, false
 		local function say(s: string, good: boolean)
 			result.Text, result.TextColor3 = s, if good then MINT else Color3.fromRGB(255, 170, 150)
 		end
@@ -494,6 +509,9 @@ function openChecker(item: any?)
 			return
 		end
 		say(if #list == 1 then "✓ " .. list[1].name .. " passes every rule." else ("✓ All %d cards pass."):format(#list), true)
+		if #list == 1 and View and View.canHang() then
+			passed, hang.Visible = OPC.encode(list[1], "card"), true
+		end
 		view.Visible = true
 		if not stage then
 			stage = Stage.new(view)
@@ -506,6 +524,9 @@ function openChecker(item: any?)
 	end
 	button(b, "Check it", MINT, INK, { LayoutOrder = 3 }, check)
 	result = text(b, "", 15, MINT, { LayoutOrder = 4 })
+	hang = button(b, "Put it in my gallery", PINK, INK, { LayoutOrder = 4, Visible = false }, function()
+		View.hangCard(passed)
+	end)
 	-- a card for a pet you're wearing or looking at
 	local COATS = { "#b8794a", "#f2e3c9", "#5b4636", "#8f949c", "#22252e", "#ffffff", "#f29ac0", "#86c8ff", "#8ee6b0", "#f4c467" }
 	text(b, if item then "Main colour of " .. item.name .. ":" else "Make a card for the pet on your plinth. Pick its main colour:", 15, MUTED, { LayoutOrder = 6 })
@@ -535,14 +556,14 @@ function openChecker(item: any?)
 	end
 end
 
----------------------------------------------------------------- three buttons down the right edge
+---------------------------------------------------------------- four buttons down the right edge
 -- (Roblox's player list would sit on top of them on a computer)
 pcall(function()
 	game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
 end)
-local dock = make("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 8), Size = UDim2.fromOffset(112, 150) }, gui)
+local dock = make("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 8), Size = UDim2.fromOffset(112, 200) }, gui)
 make("UIListLayout", { Padding = UDim.new(0, 8), HorizontalAlignment = Enum.HorizontalAlignment.Right }, dock)
-for _, d in { { "My pet", MINT, function() openMine() end }, { "Market", PINK, openMarket }, { "Checker", CREAM, function() openChecker(nil) end } } do
+for _, d in { { "My gallery", Color3.fromRGB(255, 214, 120), function() if View then View.open() end end }, { "My pet", MINT, function() openMine() end }, { "Market", PINK, openMarket }, { "Checker", CREAM, function() openChecker(nil) end } } do
 	local b = button(dock, d[1], INK, d[2], { Size = UDim2.fromOffset(104, 42), BackgroundTransparency = 0.15 }, d[3])
 	make("UIStroke", { Color = d[2], Thickness = 1.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Transparency = 0.2 }, b)
 end
@@ -625,6 +646,14 @@ local function setPrompt(part: Instance?, action: string?, object: string, fn: (
 	p.Enabled = action ~= nil
 	p.ActionText, p.ObjectText = action or "", object
 	actions[p] = fn
+end
+
+local function dropPrompt(part: Instance)
+	local p = prompts[part]
+	if p then
+		prompts[part], actions[p] = nil, nil
+		p:Destroy()
+	end
 end
 
 local visitorsM, kiosksM, storeM, stageM = room:WaitForChild("Visitors"), room:WaitForChild("Kiosks"), room:WaitForChild("Store"), room:WaitForChild("Stage")
@@ -817,9 +846,22 @@ local function readPets()
 			table.insert(petList, p)
 		end
 	end
+	if View then
+		View.repaint()
+	end
 end
 readPets()
 ;(live:WaitForChild("Pets") :: StringValue):GetPropertyChangedSignal("Value"):Connect(readPets)
+
+---------------------------------------------------------------- the galleries on the arcade
+View = require(shared:WaitForChild("GalleryView"))({
+	player = player, shared = shared, live = live, room = room, shown = shown, Plan = Plan, Pets = Pets, Stage = Stage, RAISED = RAISED,
+	ask = ask, make = make, round = round, text = text, button = button, toast = toast, priceText = priceText, grid = grid, body = body, openPanel = openPanel, close = close,
+	isOpen = function(name) return current == name end, openItem = openItem, openChecker = function(i) openChecker(i) end, inventory = inventory, creations = creations,
+	spots = spots, spot = spot, put = put, label = label, setPrompt = setPrompt, dropPrompt = dropPrompt, House = function() return House end,
+	cardOf = function(look) for _, p in petList do if p.look == look then return p.card end end return nil end,
+	ourGame = function() return now.games[1] end,
+})
 
 ---------------------------------------------------------------- every frame
 local stageAt, stageItem = 0, nil :: any
@@ -879,6 +921,7 @@ RunService.Heartbeat:Connect(function(dt)
 			s.model:PivotTo((s.base :: CFrame) * CFrame.new(0, lift + 0.06, 0) * CFrame.Angles(0, s.turn + (if name == "stage" then s.spin else math.sin(s.spin) * 0.9), 0))
 		end
 	end
+	View.step(dt, t, eye)
 	-- the six nearest house pets move; the others hold their pose
 	local near = {}
 	for _, d in displays do
@@ -914,6 +957,7 @@ RunService.Heartbeat:Connect(function(dt)
 end)
 
 readState()
+View.start()
 if player:GetAttribute("Ready") ~= true then
 	player:GetAttributeChangedSignal("Ready"):Wait()
 end

@@ -60,4 +60,35 @@ for i = 1, 20 do many[tostring(i)] = { name = "x", till = t + D, live = true, it
 local count = {}
 for k = 0, 4 do for _, r in Rental.upNow(Rental.open(many, t), k * Rental.TURN) do count[r.user] = (count[r.user] or 0) + 1 end end
 for i = 1, 20 do ok(count[i] == 2, "equal turns " .. i) end
+
+-- galleries
+local G = load("market/src/Gallery.luau")
+local g = G.clean(nil, "Ann")
+ok(g.name == "Ann" and #g.items == 0 and g.theme == 1 and not g.claimed, "a new gallery")
+g = G.clean({ name = 5, title = {}, theme = 8, layout = 99, paws = -3, gave = 0 / 0, items = { { id = 1.5 }, { id = 12 }, "x", { card = {} }, { card = { name = "Bo", colors = { coat = "#aabbcc" } } } }, place = "x", claimed = true }, "Ann")
+ok(g.name == "Ann" and g.title == "" and g.theme == 1 and g.layout == 1 and g.paws == 0 and g.gave == 0 and #g.items == 2 and g.place == nil and g.claimed, "a broken record is made safe")
+local lots = {} for i = 1, 30 do lots[i] = { id = i } end
+ok(#G.clean({ items = lots }, "A").items == G.ITEMS, "never more than fits")
+ok(G.unlocked({ gave = 0, paws = 0 }, 1) and not G.unlocked({ gave = 2 }, 5) and G.unlocked({ gave = 3 }, 5) and not G.unlocked({ paws = 24 }, 8) and G.unlocked({ paws = 25 }, 8), "looks open with paws")
+ok(not G.unlocked({}, 0) and not G.unlocked({}, 99) and not G.unlocked({}, "1") and not G.unlocked({}, nil), "no such look")
+local merged = G.merge({ paws = 9, gave = 1, title = "old" }, { paws = 2, gave = 4, title = "new", items = {}, claimed = true })
+ok(merged.paws == 9 and merged.gave == 4 and merged.title == "new", "paws given meanwhile aren't lost")
+ok(G.merge(nil, { items = {} }).paws == 0, "first save")
+ok(table.concat(G.remember({ 3, 7, 4 }, 7), ",") == "7,3,4", "newest first, once")
+ok(#G.remember(table.create(100, 1), 2) == G.RECENT, "a short memory")
+ok(G.week(4 * 86400) == 0 and G.week(11 * 86400 - 1) == 0 and G.week(11 * 86400) == 1, "weeks turn over on Monday") -- 5 Jan 1970 was a Monday
+ok(G.placeIn("https://www.roblox.com/games/111227315077762/Open-Pet-Market") == 111227315077762 and G.placeIn(" 95879349497439 ") == 95879349497439 and G.placeIn("roblox.com/games/start?placeId=77&x=1") == 77, "links and numbers")
+ok(G.placeIn("https://example.com") == nil and G.placeIn({}) == nil and G.placeIn("games/0") == nil and G.placeIn(string.rep("9", 40)) == nil, "not a link")
+local function kinds(f) local t = {} for i = 1, G.UNITS do t[i] = string.sub(f[i].kind, 1, 1) end return table.concat(t) end
+ok(kinds(G.fill({}, {}, 4)) == "ffhhhhffffff", "an empty server: two to claim, then ours")
+ok(kinds(G.fill({ [1] = 7 }, { 7, 8, 9 }, 4)) == "lffaahhhhfff", "an owner who's here isn't away too, and two stay free")
+local full = {} for i = 1, 12 do full[i] = i end
+ok(kinds(G.fill(full, { 99 }, 4)) == "llllllllllll", "a full server: a shop each")
+local many2 = {} for i = 1, 30 do many2[i] = 100 + i end
+ok(kinds(G.fill({ [2] = 5 }, many2, 4)) == "flfaaaaaaaaa", "busy galleries before ours")
+local known = {} for _, p in reg.pets do known[p.look or ""] = true end
+for _, h in G.HOUSE do ok(G.THEMES[h.theme] and G.LAYOUTS[h.layout] and #h.looks <= G.ITEMS, h.title) for _, l in h.looks do ok(known[l], h.title .. ": " .. l) end end
+local slim = G.slim(reg.pets[1].card)
+ok(slim.name and slim.body and slim.colors.coat and slim.moves == nil, "a card on a pad is small")
+
 print("ok, " .. n .. " checks")

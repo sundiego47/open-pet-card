@@ -9,7 +9,7 @@ Plan.WALL_H = 26
 Plan.VAULT_H = 24 -- how far the glass vault rises above the walls
 Plan.RIBS = 16 -- segments in each arch of the vault
 
-Plan.SPAWN = Vector3.new(0, 4, 64)
+Plan.SPAWN = Vector3.new(0, 4, 268) -- the far end of the arcade, looking down it to the hall
 
 -- a night showroom: dark polished stone and brass, lit by mint, pink and violet
 Plan.INK = Color3.fromRGB(13, 18, 32)
@@ -63,6 +63,29 @@ Plan.STORE_TOP = 3
 Plan.store = {}
 for i = 1, 4 do
 	Plan.store[i] = CFrame.new(40 + (i - 1) * 12, 0, -62)
+end
+
+-- the arcade: a glass-roofed street of galleries from the front doors out to the entrance. Shops 1 and 2 are the first you
+-- pass. A shop's frame stands in the middle of its front, looking out at the street (-Z); its room is behind it (+Z)
+Plan.ARCADE = { from = Plan.HALF_Z + 1, to = 282, half = 22, wall = 17, rise = 12, pitch = 30, last = 99 }
+Plan.SHOP = { wide = 29, deep = 28, tall = 14, door = 12 }
+Plan.shop = {}
+for i = 1, 12 do
+	local left = i % 2 == 1
+	local z = Plan.ARCADE.last + (6 - math.ceil(i / 2)) * Plan.ARCADE.pitch
+	local p = Vector3.new(if left then -Plan.ARCADE.half else Plan.ARCADE.half, 0, z)
+	Plan.shop[i] = CFrame.lookAt(p, p + Vector3.new(if left then 1 else -1, 0, 0))
+end
+Plan.PAD_R = 2.2
+-- where a shop's eight pads stand, per layout: { x, z, top, size of the pet }. The first is the star of the show
+Plan.pads = {
+	{ { 0, 13.5, 2, 6.4 }, { -10.6, 9, 2.4, 4.4 }, { 10.6, 9, 2.4, 4.4 }, { -10.6, 15.6, 2.4, 4.4 }, { 10.6, 15.6, 2.4, 4.4 }, { -10.6, 22.2, 2.4, 4.4 }, { 10.6, 22.2, 2.4, 4.4 }, { 0, 22.6, 1.4, 4 } },
+	{ { 0, 14.5, 2.6, 6.8 } },
+	{ { -5.6, 23, 4, 4.8 }, { 5.6, 23, 4, 4.8 }, { -5.6, 17.6, 3.2, 4.6 }, { 5.6, 17.6, 3.2, 4.6 }, { -5.6, 12.2, 2.4, 4.4 }, { 5.6, 12.2, 2.4, 4.4 }, { -5.6, 6.8, 1.6, 4.2 }, { 5.6, 6.8, 1.6, 4.2 } },
+}
+for _, k in { 2, 4, 1, 5, 0, 6, 3 } do -- the way in left open; straight behind the star comes last
+	local a = math.rad(48 + (312 - 48) * k / 6)
+	table.insert(Plan.pads[2], { math.sin(a) * 11, 14.5 - math.cos(a) * 9.6, 1.8, 4 })
 end
 
 -- a point on the vault's arch, t = 0 (left wall) .. 1 (right wall)

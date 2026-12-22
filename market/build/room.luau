@@ -381,11 +381,22 @@ return function(Plan)
 	for k = 0, FN - 1 do
 		local w = HX * 2 / FN
 		local x = -HX + (k + 0.5) * w
+		if k == FN / 2 - 1 or k == FN / 2 then
+			-- the way through to the arcade
+			part(front, "Window", V(w, WH - 14, 0.3), CF(x, 14 + (WH - 14) / 2, HZ + 0.5), Color3.fromRGB(206, 232, 244), "Glass", { t = 0.82 })
+			if k == FN / 2 - 1 then
+				part(front, "Mullion", V(0.8, WH - 1, 1), CF(x - w / 2, (WH - 1) / 2, HZ + 0.5), WHITE, "Metal")
+			end
+			continue
+		end
 		part(front, "Window", V(w, WH - 1, 0.3), CF(x, (WH - 1) / 2, HZ + 0.5), Color3.fromRGB(206, 232, 244), "Glass", { t = 0.82 })
 		part(front, "Mullion", V(0.8, WH - 1, 1), CF(x - w / 2, (WH - 1) / 2, HZ + 0.5), WHITE, "Metal")
 	end
 	part(front, "Transom", V(HX * 2, 0.6, 0.9), CF(0, 14, HZ + 0.5), WHITE, "Metal")
-	part(front, "Plinth", V(HX * 2, 1, 1.4), CF(0, 0.5, HZ + 0.3), Plan.INK, "Marble")
+	for _, s in { -1, 1 } do
+		local gap = HX * 2 / FN -- half the doorway
+		part(front, "Plinth", V(HX - gap, 1, 1.4), CF(s * (gap + (HX - gap) / 2), 0.5, HZ + 0.3), Plan.INK, "Marble")
+	end
 
 	-- planters and benches
 	local green = group("Green")
@@ -422,7 +433,6 @@ return function(Plan)
 	-- outside: lawn, a path and soft hills, seen through the glass
 	local garden = group("Garden")
 	disc(garden, "Lawn", 420, 2, CF(0, -1.6, 0), Color3.fromRGB(118, 164, 92), "Grass")
-	part(garden, "Path", V(16, 0.4, 200), CF(0, -0.7, HZ + 101), Plan.STONE, "Cobblestone")
 	for i = 0, 17 do
 		local a = i / 18 * PI * 2 + rand() * 0.2
 		local d = 330 + rand() * 90
@@ -433,7 +443,7 @@ return function(Plan)
 		local a = i / 28 * PI * 2 + rand() * 0.15
 		local d = 165 + rand() * 90
 		local x, z, k = math.sin(a) * d, math.cos(a) * d, 0.8 + rand() * 0.7
-		if math.abs(x) > 24 or z < 0 then
+		if math.abs(x) > 74 or z < 0 then -- clear of the arcade
 			part(garden, "Trunk", V(16 * k, 2.4 * k, 2.4 * k), CF(x, 8 * k - 1, z) * ANG(0, 0, PI / 2), Color3.fromRGB(122, 92, 70), "Wood", { shape = "Cylinder", deco = true })
 			for j = 1, 6 do
 				local b = j * 1.05
@@ -442,5 +452,6 @@ return function(Plan)
 			end
 		end
 	end
+	require("./arcade")(Plan, { group = group, part = part, disc = disc, light = light, sign = sign, planter = planter, span = span })
 	return root
 end
