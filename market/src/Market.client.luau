@@ -536,6 +536,10 @@ function openChecker(item: any?)
 end
 
 ---------------------------------------------------------------- three buttons down the right edge
+-- (Roblox's player list would sit on top of them on a computer)
+pcall(function()
+	game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+end)
 local dock = make("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 8), Size = UDim2.fromOffset(112, 150) }, gui)
 make("UIListLayout", { Padding = UDim.new(0, 8), HorizontalAlignment = Enum.HorizontalAlignment.Right }, dock)
 for _, d in { { "My pet", MINT, function() openMine() end }, { "Market", PINK, openMarket }, { "Checker", CREAM, function() openChecker(nil) end } } do
