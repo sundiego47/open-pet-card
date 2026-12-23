@@ -4,7 +4,7 @@
 
 Every Roblox pet game keeps its pets in its own Lua table, its own models and its own save data. A pet can never leave the game it came from, and an outfit made for one game's pets never fits another's. Open Pet Card is a draft shared format to change that.
 
-> **Status: v0.2 draft, open for comments.** New in 0.2: [`opc-quad-1`](SPEC.md#opc-quad-1-the-same-pet-with-a-live-face-38-bones), a rig whose face moves: eyes that look, lids that blink, a mouth that opens. Every 0.1 card is still valid. Penny & Friends exports 105 cards and runs a local regression test. Its Palace and Pet Adventures editions have a TEST-gated visiting-pet reader.
+> **Status: v0.3 draft, open for comments.** New in 0.3: [the rigs](SPEC.md#6-the-standard-rig) are written from the bones our shipped pets really have, with one each for birds, reptiles, fish and the rest. See [what changed](SPEC.md#what-03-changed). Every older card is still valid. Penny & Friends exports 105 cards and runs a local regression test. Its Palace and Pet Adventures editions have a TEST-gated visiting-pet reader.
 
 ## The four layers
 

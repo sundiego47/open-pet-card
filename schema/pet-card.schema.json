@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/sundiego47/open-pet-card/schema/pet-card.schema.json",
-  "title": "Open Pet Card v0.2",
+  "title": "Open Pet Card v0.3",
   "description": "One pet, described so any Roblox game can read it. Prose: SPEC.md. Reference checker: tools/check.luau. A reader must ignore fields it doesn't know; this schema is strict for writers.",
   "type": "object",
   "required": ["opc", "id", "name", "species", "body", "colors", "wear", "acquire", "portable", "proof", "source"],
   "additionalProperties": false,
   "properties": {
-    "opc": { "enum": ["0.1", "0.2"], "description": "Format version." },
+    "opc": { "enum": ["0.1", "0.2", "0.3"], "description": "Format version." },
     "id": {
       "type": "string", "maxLength": 80,
       "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$",
