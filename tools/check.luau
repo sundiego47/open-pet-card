@@ -1,4 +1,4 @@
--- Checks Open Pet Card files against the v0.2 rules (SPEC.md). Takes a single card, a list of cards,
+-- Checks Open Pet Card files against the v0.3 rules (SPEC.md). Takes a single card, a list of cards,
 -- or { "cards": [...] }. Prints every problem and exits 1 if there are any. Anyone can run it on their own cards.
 --   lune run tools/check.luau <file.json> [more.json ...]
 local fs = require("@lune/fs")

@@ -1,13 +1,13 @@
-# Open Pet Card · v0.2 draft
+# Open Pet Card · v0.3 draft
 
 > **One small JSON card per pet, so any Roblox game can read it.**
 > The card says what the pet is, what it can wear, what moves it knows, how you got it, and how another game checks that you own it. It never carries code or stats.
 
 | | |
 |---|---|
-| **Version** | 0.2 (draft, open for comments). New in 0.2: [`opc-quad-1`](#opc-quad-1-the-same-pet-with-a-live-face-38-bones), a rig with a face that moves. Every 0.1 card is still valid. |
+| **Version** | 0.3 (draft, open for comments). New in 0.3: the rigs in [§6](#6-the-standard-rig) are now written from the bones our shipped pets really have, so there is one for birds, reptiles, fish and the rest, and each says which bones may be missing. See [what changed](#what-03-changed). Every older card is still valid. |
 | **Home** | [github.com/sundiego47/open-pet-card](https://github.com/sundiego47/open-pet-card) · comments and ideas in its Issues and Discussions |
-| **Status** | Penny & Friends exports 105 pet cards and checks them with a local regression test. The two editions have a TEST-gated visiting-pet reader. |
+| **Status** | Penny & Friends exports 105 pet cards and checks them, and the bones of every shipped body, with a local regression test. The two editions have a TEST-gated visiting-pet reader. |
 | **Schema** | [`pet-card.schema.json`](schema/pet-card.schema.json) (JSON Schema 2020-12) |
 | **Checker** | `lune run tools/check.luau <file.json>` |
 | **Example catalog** | [`pennyfriends.cards.json`](examples/pennyfriends.cards.json), generated from the game's own pet lists |
@@ -43,10 +43,10 @@ This card fills that gap. It stays small on purpose: it describes a pet, and eac
 
 ## 2. The four layers
 
-| # | Layer | What it is | Status in v0.2 |
+| # | Layer | What it is | Status in v0.3 |
 |:-:|---|---|---|
 | 1 | **Pet card** | A JSON record per pet: id, name, species, body, colours, wear slots, moves, how you get it. | **Defined** (this doc + schema) |
-| 2 | **Model pack** | The pet's model, built on a standard rig: fixed bone names, attachment names and animation names. | **Drafted** from Penny's skeleton, now with a live face (§6). Template Package not published yet. |
+| 2 | **Model pack** | The pet's model, built on a standard rig: fixed bone names and animation names, and where things are worn. | **Drafted** (§6): two four-legged skeletons and eight other bodies, all with a live face. Template Package not published yet. |
 | 3 | **Proof of ownership** | How another game checks you own the pet: a badge, a UGC item, or a signed token. | **Defined** (§7). Badge works today. |
 | 4 | **Game code** | What a move does, how fast a pet is, what it costs. | **Never in the card.** Each game decides. |
 
@@ -67,12 +67,12 @@ This card fills that gap. It stays small on purpose: it describes a pet, and eac
 
 | Field | Req | Type | Meaning |
 |---|:-:|---|---|
-| `opc` | ✅ | `"0.2"` | Format version. Readers accept `"0.1"` too. |
+| `opc` | ✅ | `"0.3"` | Format version. Readers accept `"0.1"` and `"0.2"` too. |
 | `id` | ✅ | `creator/pet` | Permanent id, lowercase letters, digits and dashes. The prefix must equal `source.creator`, so two games can never clash. **Never change it**: saves and other games key on it. |
 | `name` | ✅ | text ≤ 40 | What players see. Can change. |
 | `title` | | text ≤ 80 | Long name, e.g. "Querb the Aurora Alien". |
 | `species` | ✅ | text ≤ 40 | "poodle", "corgi", "aurora alien". Free text. |
-| `body` | ✅ | enum | Body plan: `quad` `upright` `bird` `snake` `lizard` `turtle` `frog` `fish` `crab` `sloth` `other`. Picks the rig (§6). |
+| `body` | ✅ | enum | What shape of animal: `quad` `upright` `bird` `snake` `lizard` `turtle` `frog` `fish` `crab` `sloth` `other`. The bones are `model.rig`'s job: our koala is `upright` on a four-legged rig. |
 | `rarity` | | enum | `common` `uncommon` `rare` `epic` `legendary`. Leave it out if your game has no rarity for this pet. |
 | `blurb` | | text ≤ 300 | One or two lines about the pet. |
 | `origin` | | text ≤ 60 | Where it's from ("Wales", "the Northern Lights"). |
@@ -85,8 +85,8 @@ This card fills that gap. It stays small on purpose: it describes a pet, and eac
 | `colors.accent` | | `#rrggbb` | Second colour. |
 | `colors.extra` | | up to 8 × `#rrggbb` | Any more. |
 | `dyeSlots` | | `["coat","accent"]` | Which colours a game may let players recolour. |
-| `size.length` | | studs (0–100] | Nose to tail, at scale 1. `size.unit` is always `"studs"`. |
-| `model.rig` | | `opc-<body>-<n>` | The rig template the model follows, e.g. `opc-quad-0`, or `opc-quad-1` when it has a live face. |
+| `size.length` | | studs (0–100] | Nose to tail tip, standing in its game at scale 1. Measure the model, not its trunk. `size.unit` is always `"studs"`. |
+| `model.rig` | | `opc-<body>-<n>` | The rig the model's bones follow (§6), e.g. `opc-quad-1`. Leave `model` out for a pet built from plain parts with no bones. |
 | `model.asset` | | asset id | A public model or Package, if there is one. |
 
 ### What it can do
@@ -114,7 +114,7 @@ Querb, the legendary Aurora Alien from the Black Friday login drop. The game req
 
 ```json
 {
-  "opc": "0.2",
+  "opc": "0.3",
   "id": "pennyfriends/auroraalien",
   "name": "Querb",
   "title": "Querb the Aurora Alien",
@@ -123,14 +123,12 @@ Querb, the legendary Aurora Alien from the Black Friday login drop. The game req
   "rarity": "legendary",
   "origin": "the Northern Lights",
   "colors": { "coat": "#4af7c9", "accent": "#5fcfff", "extra": ["#917dff", "#f590e4"] },
-  "size": { "length": 1.34, "unit": "studs" },
   "wear": [],
   "moves": [
     { "id": "dialhome", "name": "Dial Home", "icon": "📡" },
     { "id": "starcatch", "name": "Star Catch", "icon": "🌟" },
     { "id": "skypaint", "name": "Paint the Sky", "icon": "🌌", "legendary": true }
   ],
-  "model": { "rig": "opc-quad-0" },
   "acquire": "event",
   "portable": "cosmetic",
   "proof": {
@@ -144,89 +142,159 @@ Querb, the legendary Aurora Alien from the Black Friday login drop. The game req
 }
 ```
 
-*(Shortened: the real card lists all 7 of Querb's moves and his blurb. See [`pennyfriends.cards.json`](examples/pennyfriends.cards.json).)*
+*(Shortened: the real card lists all 7 of Querb's moves and his blurb. He is built from parts, so he has no `model`. See [`pennyfriends.cards.json`](examples/pennyfriends.cards.json).)*
 
 ---
 
 ## 5. Wear slots
 
-A slot is a place on the body where one item goes. A model offers a slot by having an `Attachment` with the slot's name (§6). A pet whose body has no level back, like a sitting koala, simply doesn't list `back` or `body`.
+A slot is a place on the body where one item goes. **The card's `wear` list says which ones a pet has.** A pet whose body has no level back, like a sitting koala, simply doesn't list `back` or `body`.
 
-| Slot | What goes there | Attachment | Penny & Friends shop |
+| Slot | What goes there | Rides on | Penny & Friends shop |
 |---|---|---|---|
-| `head` | hats, crowns, helmets | `OPC_head` | 🎩 Hat Shop |
-| `face` | glasses, masks | `OPC_face` | 🕶️ Specs Bar |
-| `neck` | collars, bandanas, scarves | `OPC_neck` | 💎 Collar Case |
-| `back` | capes, wings, saddles | `OPC_back` | 🦸 Cape Closet |
-| `body` | coats, sweaters | `OPC_body` | 🧥 Coat Rack |
-| `paws` | booties (one on each paw) | `OPC_pawFL` `OPC_pawFR` `OPC_pawBL` `OPC_pawBR` | 👢 Bootie Bench |
+| `head` | hats, crowns, helmets | the head | 🎩 Hat Shop |
+| `face` | glasses, masks | the head, between the eyes | 🕶️ Specs Bar |
+| `neck` | collars, bandanas, scarves | the neck (the head, on a body with no neck bone) | 💎 Collar Case |
+| `back` | capes, wings, saddles | the trunk | 🦸 Cape Closet |
+| `body` | coats, sweaters | the trunk | 🧥 Coat Rack |
+| `paws` | booties (one on each paw) | each leg's last bone | 👢 Bootie Bench |
 
-**Penny & Friends today:**
+**Where exactly a slot sits is a *spot*:** a bone, an offset from the middle of the body, and a size, with every length a **fraction of the body's height**, so the spot holds at any scale. Two ways to give one:
 
-| Wears | Pets |
-|---|:-:|
-| all 6 slots | 63 |
-| 5 | 4 |
-| 4 | 12 |
-| 3 | 12 |
-| 2 | 8 |
-| none yet | 5 (both Snowballs, Pepper, Chicken, Querb) |
+| Way | How | Who does it |
+|---|---|---|
+| In the model | an `Attachment` named `OPC_head`, `OPC_face`, `OPC_neck`, `OPC_back`, `OPC_body`, `OPC_pawFL`, `OPC_pawFR`, `OPC_pawBL` or `OPC_pawBR` | anyone who wants other games' items to fit without measuring |
+| In the game | a table of spots, measured on each body | Penny & Friends. **None of our models has the attachments** |
+
+So a reader looks for the attachment first, and measures the body when it isn't there.
+
+- **A new head needs new spots.** When we rebuilt our pets' faces, the glasses alone had to move on 48 of them.
+- **Cloth isn't hung on a spot.** Our coats, capes and booties can be a skinned mesh cut for one body and moved by that body's bones. It fits that body and no other.
 
 ---
 
 ## 6. The standard rig
 
-> **Draft.** These names come from Penny's own skeleton, which 39 Pet Store pets share in our game. Those 39 and Penny also have the live face of `opc-quad-1`, in testing. The template Package isn't published yet.
+> **Draft, written from what shipped.** We read the bones back from Roblox for every pet body in our game, and these tables are what they have. The template Package isn't published yet.
 
-### `opc-quad-0`: four-legged pets (23 bones)
+| Rig | For | Trunk |
+|---|---|---|
+| [`opc-quad-0`](#opc-quad-0-four-legged-the-long-skeleton) | four-legged and upright pets that play animation clips | the long skeleton, three bones a leg |
+| [`opc-quad-1`](#opc-quad-1-the-same-pet-with-a-live-face) | the same, with a live face | the long skeleton |
+| [`opc-quad-2`](#opc-quad-2-four-legged-the-short-skeleton) | four-legged and upright pets moved by code, with a live face | the short skeleton, one bone a leg |
+| [`opc-bird-1` · `opc-lizard-1` · `opc-turtle-1` · `opc-frog-1` · `opc-snake-1` · `opc-fish-1` · `opc-crab-1` · `opc-sloth-1`](#the-other-bodies) | everyone else, with a live face | their own short skeletons |
 
-| Group | Bones |
-|---|---|
-| Spine | `Root` → `Hips` → `Spine` → `Chest` → `Neck` → `Head` → `Jaw` |
-| Ears | `EarL` · `EarR` |
-| Front legs | `ForeUpL` → `ForeLoL` → `ForePawL` · `ForeUpR` → `ForeLoR` → `ForePawR` |
-| Back legs | `HindUpL` → `HindLoL` → `HindPawL` · `HindUpR` → `HindLoR` → `HindPawR` |
-| Tail | `Tail1` → `Tail2` (longer tails continue `Tail3`, `Tail4`…) |
+**Three rules for reading any of them:**
 
-### `opc-quad-1`: the same pet with a live face (38 bones)
+1. **Look a bone up, never assume it.** Each rig has bones that are always there and bones that are there *when the animal has the part*. Roblox drops a bone that no point of the mesh hangs on, so a guinea pig arrives without ears or a tail.
+2. **Bones can hang on a second part.** A model with two meshes (a fish and its bowl) comes in with its bones under a separate `RootPart`.
+3. **Ignore bones you don't know.**
 
-Every bone of `opc-quad-0` with the same names and parents, plus 15 face bones. **An `opc-quad-1` pet is also a valid `opc-quad-0` pet:** a game that only knows the old rig plays its clips as before and the face holds its sculpted look.
+### `opc-quad-0`: four-legged, the long skeleton
 
-| Bone | Parent | Sits at | Does |
+| Group | Bones | |
+|---|---|---|
+| Spine | `Root` → `Hips` → `Spine` → `Chest` → `Neck` → `Head` | always |
+| Front legs | `Chest` → `ForeUpL` → `ForeLoL` → `ForePawL` · `Chest` → `ForeUpR` → `ForeLoR` → `ForePawR` | always |
+| Back legs | `Hips` → `HindUpL` → `HindLoL` → `HindPawL` · `Hips` → `HindUpR` → `HindLoR` → `HindPawR` | always |
+| Jaw | `Head` → `Jaw` | when it has one: some cats don't |
+| Ears | `Head` → `EarL` · `EarR` | when it has them |
+| Tail | `Hips` → `Tail1` → `Tail2` (longer tails continue `Tail3`, `Tail4`…) | when it has one |
+
+### `opc-quad-1`: the same pet with a live face
+
+`opc-quad-0` plus the face bones. **An `opc-quad-1` pet is also a valid `opc-quad-0` pet:** a game that only knows the old rig plays its clips as before and the face holds its sculpted look.
+
+| Bone | Parent | | Sits at | Does |
+|---|---|---|---|---|
+| `EyeL` `EyeR` | `Head` | always | the centre of each eyeball | turns to look. Real balls, with the iris and glint painted on |
+| `LidUpL` `LidUpR` | `Head` | always | the same centre as the eye | pitches down over the eye to blink, rolls to look sad or cross |
+| `LidLoL` `LidLoR` | `Head` | always | the same centre as the eye | pitches up: a squint, or a happy closed eye |
+| `Chin` | `Jaw` or `Head` | always | the hinge of the mouth | pitches down to open a real mouth, with an inside |
+| `Tongue1` → `Tongue2` → `Tongue3` | `Chin` | always | root, middle and tip of the tongue | slides out, hangs, curls up to the nose |
+| `BrowL` `BrowR` | `Head` | when it has brows | the middle of each brow | slides up and down, rolls |
+| `LipL` `LipR` | `Head` | when it has lips (a platypus doesn't) | each corner of the mouth | slides up for a smile, down for a frown |
+| `Nose` | `Head` | when it moves | the nose | a twitch |
+
+**Check the `Chin`'s parent; a `Jaw` bone doesn't settle it.** On most pets with a `Jaw` the chin hangs on it, so a bark clip opens the mouth. Some of our cats have a `Jaw` and still hang the chin on `Head`: there the clip's jaw opens nothing, and your code has to turn the `Chin`.
+
+### `opc-quad-2`: four-legged, the short skeleton
+
+One bone a leg and no hips. About half of our four-legged pets are on it. The face bones are `opc-quad-1`'s, with the `Chin` always on `Head`.
+
+| Group | Bones | |
+|---|---|---|
+| Trunk | `Body` → `Neck` → `Head` | always |
+| Legs | `Body` → `LegFL` · `LegFR` · `LegBL` · `LegBR` | always |
+| Ears | `Head` → `Ear_L` · `Ear_R` (with the underscore) | when they move |
+| Tail | `Body` → `Tail` → `Tail2` → `Tail3` → `Tail4` | when it has one, as many as it needs |
+
+**It plays no clips.** Clips made for the long skeleton don't fit it: the game swings these bones itself.
+
+### The other bodies
+
+Every one has `Body` and `Head`, both eyes (`EyeL` `EyeR`) and a `Chin` on the `Head`. The rest:
+
+| Rig | Always | When the animal has it | Its face |
 |---|---|---|---|
-| `EyeL` `EyeR` | `Head` | the centre of each eyeball | turns to look. Real balls, with the iris and glint painted on |
-| `LidUpL` `LidUpR` | `Head` | the same centre as the eye | pitches down over the eye to blink, rolls to look sad or cross |
-| `LidLoL` `LidLoR` | `Head` | the same centre as the eye | pitches up: a squint, or a happy closed eye |
-| `BrowL` `BrowR` | `Head` | the middle of each brow | slides up and down, rolls |
-| `LipL` `LipR` | `Head` | each corner of the mouth | slides up for a smile, down for a frown |
-| `Nose` | `Head` | the nose | a twitch |
-| `Chin` | `Jaw` (or `Head` when there's no `Jaw`) | the hinge of the mouth | pitches down to open a real mouth, with an inside |
-| `Tongue1` → `Tongue2` → `Tongue3` | `Chin` | root, middle and tip of the tongue | slides out, hangs, curls up to the nose |
+| `opc-bird-1` | `Body` → `Head` · `LegBL` · `LegBR` | `Body` → `WingL` · `WingR` · `Tail`. Long legs that fold: `LegBL` → `AnkleL` → `ToeL` · `LegBR` → `AnkleR` → `ToeR`. A long neck that bends: `Body` → `Neck` → `Neck2` → `Neck3` → `Head` | lids and tongue. **A beak:** `Chin` is the lower half, `Nose` the upper half, and both pitch open. `LipL` `LipR` puff the cheeks, `BrowL` `BrowR` raise a crest |
+| `opc-lizard-1` | `Body` → `Neck` → `Head` · four legs as `opc-quad-2` | `Body` → `Tail` → `Tail2`… · `Chin` → `Throat` | lids and tongue. No lips, brows or nose. A chameleon's lids hang on its `EyeL` and `EyeR`, and turn with them |
+| `opc-turtle-1` | the same as the lizard | `Body` → `Tail` · `Chin` → `Throat` | lids and tongue |
+| `opc-frog-1` | `Body` → `Head` · four legs | `LegBL` → `KneeL` → `AnkleL` · `LegBR` → `KneeR` → `AnkleR` · `Chin` → `Throat` | lids and tongue |
+| `opc-snake-1` | `Body` → `Seg1` → `Seg2` → … · `Seg1` → `Head` | | tongue, **no lids** |
+| `opc-fish-1` | `Body` → `Head` | see below | **no tongue**, and no lids except the octopus |
+| `opc-crab-1` | `Body` → `Head` · `ClawL` · `ClawR` · `LegFL` · `LegFR` · `Head` → `StalkL` → `EyeL` · `StalkR` → `EyeR` | `ClawL` → `PincerL` · `ClawR` → `PincerR` · on the `Head`: feelers `FeelL` `FeelR` `AntL` `AntR`, mouth feet `MothL` `MothR` | **eyes on stalks**, no lids, no tongue |
+| `opc-sloth-1` | `Body` → `Head` · four legs (no neck) | | all of `opc-quad-1`'s |
 
-**How they're built, so one face script fits every pet:**
+`opc-fish-1` is everything that lives in the bowl, so it has the most optional bones:
+
+| Animal | Bones |
+|---|---|
+| any of them | `Body` → `Tail` · `FinL` · `FinR` · `Head` → `LipL` · `LipR` · `Nose` |
+| fish | `Head` → `GillL` · `GillR` |
+| puffer | `Body` → `PuffL` · `PuffR` · `PuffT` · `PuffB`, each with its `SpikeL` · `SpikeR` · `SpikeT` · `SpikeB`. Its `FinL` and `FinR` hang on `PuffL` and `PuffR` |
+| seahorse | `Body` → `Dorsal` |
+| axolotl | `Head` → `GillL1` `GillL2` `GillL3` · `GillR1` `GillR2` `GillR3` · `Body` → `PadFL` `PadFR` `PadBL` `PadBR` |
+| octopus | `Body` → `Mantle` · arms `ArmL1` `ArmL2` `ArmL3` `ArmL4` · `ArmR1` `ArmR2` `ArmR3` `ArmR4`, each with its tip `TipL1` `TipL2` `TipL3` `TipL4` · `TipR1` `TipR2` `TipR3` `TipR4`. Lids `LidUpL` `LidUpR` `LidLoL` `LidLoR` |
+
+### How a face moves
 
 | Rule | Value |
 |---|---|
 | Turns | given in the model's own axes: X pitch (+ is up), Y yaw (+ is to its left), Z roll. The pet's left is −X. If a bone rests turned, undo it: `Transform = rest:Inverse() * turn * rest` |
 | Slides | measured in **eye widths**: the distance from `EyeL` to `EyeR`. A smile that lifts the lips 0.15 works on a hamster and a husky |
-| Lids at rest | the eye is open: the upper lid's edge sits 52° above straight ahead, the lower one's 46° below |
-| Lids shut | both edges meet 22° below straight ahead. So shut = upper lid pitched −74°, lower lid +24° |
-| Chin | 0° is shut. 5° rests, 15° pants, 35° is the widest yawn |
-| Tongue | at 0 it lies inside. Never slide it out further than the chin is open for |
-| Body clips | never key a face bone. Head and ear turns from the face go on top of the clip's, where the clip is applied, so a hat on `Head` goes with them |
+| At rest | **mouth shut, tongue in, no smile** (Penny keeps a hint of one). Smiling, panting and a tongue out are things a pet *does*: running, being petted, barking |
+| Chin | 0° is shut and is how it rests. About 15° pants, up to 38° is a yawn or a loud call |
+| Tongue | at 0 it lies inside. Never slide it out further than the chin is open for. The one exception is a thin tongue that comes through a shut mouth: a snake's |
+| Body clips | never key a face bone. The face may turn `Head`, `EarL`, `EarR` and `Jaw` as well: add that on top of the clip, where the clip is applied, so a hat on `Head` goes with it |
+
+**Lids depend on the animal.** Degrees from straight ahead, + is up:
+
+| Face | Upper lid rests | Lower lid rests | They meet | Hinge turned out to the side |
+|---|:-:|:-:|:-:|:-:|
+| dogs, cats, furry pets | 52° | −46° | −22° | 0° |
+| birds | 52° | −46° | 8° (owl −22°) | 8° to 24° |
+| lizards, turtles, frogs | 72° | −64° | 8° | 38° to 60° |
+| chameleon | 52° | −46° | 8° | 60° |
+| octopus | 52° | −46° | about −5° | 0° |
+
+So a dog shuts its eye with the upper lid pitched −74° and the lower one +24°. **The hinge** is for eyes on the sides of a head: turn the lid's axis out by that much before you pitch it, or the shut eye leaves a gap. It is set for each body.
 
 **Mood names.** A card carries none of this. These are the names our own face uses, offered so that games can share poses:
-`look` · `blink` · `wink` · `smile` · `grin` · `sad` · `cross` · `surprised` · `pant` · `bark` · `yawn` · `lick` · `sniff` · `eat` · `drink` · `asleep`
+`look` · `blink` · `wink` · `smile` · `grin` · `sad` · `cross` · `surprised` · `pant` · `bark` · `snarl` · `yawn` · `lick` · `sniff` · `eat` · `drink` · `asleep`
 
 ### Facing and scale
 
 | Rule | Value |
 |---|---|
 | Faces | −Z (Roblox's forward) |
-| Stands on | y = 0 |
-| Scale 1 | `size.length` studs nose to tail |
+| Stands on | y = 0, once your game has placed it. A sloth hangs and a fish floats in its bowl |
+| Scale 1 | `size.length` studs, nose to tail tip |
+| As imported | **trust neither the size nor the origin.** Our models come in at about a hundredth of their size, centred on the body. Scale to `size.length`, then put the lowest point on the floor |
 
 ### Animation names
+
+For the long skeleton, `opc-quad-0` and `opc-quad-1`. The other rigs have no clips: the game moves their bones.
 
 | Name | Required | What |
 |---|:-:|---|
@@ -238,7 +306,20 @@ Every bone of `opc-quad-0` with the same names and parents, plus 15 face bones. 
 | `snooze_curl` | | asleep |
 | `eat` · `drink` | | at a bowl |
 
-Other bodies (`bird`, `snake`, `fish`…) get their own `opc-<body>-0` templates in a later version.
+### What 0.3 changed
+
+| 0.2 said | What our pets really have | 0.3 says |
+|---|---|---|
+| `opc-quad-1` always has 38 bones | several arrive without ears, a tail, a jaw or brows | those bones are there when the animal has the part |
+| `Chin` hangs on `Jaw` when there is one | four cats have a `Jaw` and a `Chin` on `Head` | either; check |
+| every four-legged pet is on the long skeleton | about half are on a shorter one | `opc-quad-2` |
+| `opc-bird-0`, `opc-snake-0` and the rest, named on cards and never defined | birds, reptiles, sea pets and the sloth have their own bones and faces | a `-1` rig for each. Read an old `-0` as the same bones with no face |
+| a mouth rests 5° open | they rest shut | 0° |
+| one set of lid angles | side-facing eyes need others | a table by animal |
+| a slot is an `Attachment` in the model | none of our models has one | a spot, from the model or measured |
+| `size.length` is nose to tail | our cards gave the trunk alone | the same meaning; the cards are now measured |
+
+If you wrote a face script for 0.2, check each bone exists before you use it.
 
 ---
 
@@ -288,7 +369,8 @@ A card that breaks any of these fails the checker.
 
 | Change | Version bump | Old readers |
 |---|---|---|
-| A new optional field, a new enum value at the end, a new rig template | 0.2 → 0.3 | keep working (they ignore it) |
+| A new optional field, a new enum value at the end, a new rig template | 0.3 → 0.4 | keep working (they ignore it) |
+| Correcting a draft rig to match real models | 0.2 → 0.3 | cards still read; code that moves bones must look each one up |
 | Renaming or removing a field, changing a meaning | 0.x → 1.0 | must update |
 
 Your own data goes under `x`, keyed by your creator name:
@@ -305,10 +387,10 @@ Your own data goes under `x`, keyed by your creator name:
 |---|---|
 | `lune run tools/check.luau <file.json> …` | Checks any card file (a single card, a list, or `{ "cards": [...] }`). Prints every problem, exits 1 if any. |
 | *(Penny & Friends only)* | Our catalog is generated from the game's own pet lists by an exporter that lives with the game. |
-| *(Penny & Friends only)* | Local regression test in the game repo: every pet exports, the catalog is current, and the rules hold. |
+| *(Penny & Friends only)* | Local regression test in the game repo: every pet exports, every shipped body matches its rig, the catalog is current, and the rules hold. |
 | any JSON Schema tool + `pet-card.schema.json` | Same rules, outside Lune. |
 
-The rules live in one file, `tools/opc.luau`, which the checker uses. Penny & Friends' exporter and local test use the same file.
+The rules live in one file, `tools/opc.luau`, which the checker uses. Penny & Friends' exporter and local test use the same file. `OPC.checkBones(rig, bones)` in it tells you how a model differs from a rig.
 
 ---
 
@@ -320,8 +402,8 @@ The rules live in one file, `tools/opc.luau`, which the checker uses. Penny & Fr
 | 2 | Our own games share pets through cards: Palace ↔ Pet Adventures (Penny’s Rescue is a story mode) | Penny & Friends | Implemented behind the TEST-only default; real joins pending |
 | 3 | One partner game honours Penny pets and we honour theirs | Penny & Friends + 1 dev | |
 | 4 | Publish the spec on GitHub, open for comments | everyone | ✅ done |
-| 5 | A rig with a live face, `opc-quad-1` | Penny & Friends | Names and rules here; 72 of our pets have the face (40 on this skeleton, 32 on an older one), in testing |
-| 6 | Publish the `opc-quad-1` rig template as a free Roblox Package | Penny & Friends | |
+| 5 | Rigs with a live face, for every kind of body | Penny & Friends | Names and rules here. Penny and every Pet Store pet have one; the newest faces are still in testing |
+| 6 | Publish the `opc-quad-1` and `opc-quad-2` rig templates as free Roblox Packages | Penny & Friends | |
 
 ---
 
@@ -332,6 +414,6 @@ Palace (10774468435) and Pet Adventures (10775431255) keep separate saves. Palac
 1. **Rarity scale.** Five levels is the common pattern. Do games need `mythic` or a numeric tier?
 2. **Move ids.** Should there be a shared starter list (`sit`, `rollover`, `playbow`…) so the same trick lights up everywhere?
 3. **Token proofs.** Who runs the issuer for small creators? One shared service, or each creator their own?
-4. **Other bodies.** Which rig comes after quad: bird or fish?
-5. **Faces on other bodies.** Birds, reptiles and fish could share the eye and lid bones. Do beaks get a `Chin` and no lips?
+4. **Two four-legged skeletons.** Should new pets all use the long one, or is the short one worth keeping for small games?
+5. **Per-body numbers.** The lids' hinge and the wear spots differ on every body. Should a card carry them, so another game doesn't have to measure?
 6. **Discovery.** Where do cards live so other games can find them: a Package per creator, a public URL, or both?

@@ -1,11 +1,11 @@
--- Open Pet Card (OPC) v0.2: the rules, in one place. SPEC.md is the prose; this is what tools/check.luau runs.
+-- Open Pet Card (OPC) v0.3: the rules, in one place. SPEC.md is the prose; this is what tools/check.luau runs.
 -- Plain Luau, no Roblox types: a card is just a JSON-shaped table. Usable from Lune or inside a Roblox game.
 local OPC = {}
 
 OPC.array, OPC.object = {}, {}
 OPC.null = newproxy()
-OPC.VERSION = "0.2" -- what we write
-OPC.VERSIONS = { "0.1", "0.2" } -- what we read: 0.2 only added a rig (opc-quad-1, a live face), so a 0.1 card is still good
+OPC.VERSION = "0.3" -- what we write
+OPC.VERSIONS = { "0.1", "0.2", "0.3" } -- what we read: 0.2 added a rig, 0.3 more rigs and which bones may be missing, so older cards are still good
 OPC.BODIES = { "quad", "upright", "bird", "snake", "lizard", "turtle", "frog", "fish", "crab", "sloth", "other" }
 OPC.RARITIES = { "common", "uncommon", "rare", "epic", "legendary" }
 OPC.SLOTS = { "head", "face", "neck", "back", "body", "paws" }
@@ -277,6 +277,94 @@ function OPC.checkAll(cards: { any }): { string }
 		end
 	end
 	return out
+end
+
+---------------------------------------------------------------- the rigs (SPEC.md §6)
+-- What bones a body on each rig has. needs: always there. may: there when the animal has the part (Roblox drops a bone
+-- that no point of the mesh hangs on: a guinea pig arrives without ears or tail). bone -> its parent, or a list when it
+-- can hang on either ("" = the top). "Tail#" and "Seg#" count up: each hangs on the one before.
+local LEGS = { LegFL = "Body", LegFR = "Body", LegBL = "Body", LegBR = "Body" }
+local TAILS = { Tail = "Body", ["Tail#"] = "Tail" }
+local EYES = { EyeL = "Head", EyeR = "Head", Chin = "Head" }
+local LIDS = { LidUpL = "Head", LidUpR = "Head", LidLoL = "Head", LidLoR = "Head" }
+local TONGUE = { Tongue1 = "Chin", Tongue2 = "Tongue1", Tongue3 = "Tongue2" }
+local TRIM = { BrowL = "Head", BrowR = "Head", LipL = "Head", LipR = "Head", Nose = "Head" }
+local NECKED = { Body = "", Neck = "Body", Head = "Neck" }
+local PLAIN = { Body = "", Head = "Body" }
+local LONG = { Root = "", Hips = "Root", Spine = "Hips", Chest = "Spine", Neck = "Chest", Head = "Neck",
+	ForeUpL = "Chest", ForeLoL = "ForeUpL", ForePawL = "ForeLoL", ForeUpR = "Chest", ForeLoR = "ForeUpR", ForePawR = "ForeLoR",
+	HindUpL = "Hips", HindLoL = "HindUpL", HindPawL = "HindLoL", HindUpR = "Hips", HindLoR = "HindUpR", HindPawR = "HindLoR" }
+local LONG_MAY = { Jaw = "Head", EarL = "Head", EarR = "Head", Tail1 = "Hips", ["Tail#"] = "Tail1" }
+local function join(...: any): { [string]: any }
+	local out = {}
+	for _, t in { ... } do
+		for k, v in t do
+			out[k] = v
+		end
+	end
+	return out
+end
+local function pairsOf(list: { [string]: string }): { [string]: string } -- "Fin" -> FinL, FinR
+	local out = {}
+	for k, v in list do
+		out[k .. "L"], out[k .. "R"] = v, v
+	end
+	return out
+end
+local SEA_ARMS = {}
+for _, side in { "L", "R" } do
+	for i = 1, 4 do
+		SEA_ARMS[`Arm{side}{i}`], SEA_ARMS[`Tip{side}{i}`] = "Body", `Arm{side}{i}`
+	end
+	for i = 1, 3 do
+		SEA_ARMS[`Gill{side}{i}`] = "Head"
+	end
+end
+OPC.RIGS = {
+	["opc-quad-0"] = { needs = LONG, may = LONG_MAY },
+	["opc-quad-1"] = { needs = join(LONG, EYES, LIDS, TONGUE, { Chin = { "Jaw", "Head" } }), may = join(LONG_MAY, TRIM) },
+	["opc-quad-2"] = { needs = join(NECKED, LEGS, EYES, LIDS, TONGUE), may = join(TAILS, TRIM, { Ear_L = "Head", Ear_R = "Head" }) },
+	["opc-sloth-1"] = { needs = join(PLAIN, LEGS, EYES, LIDS, TONGUE), may = TRIM },
+	["opc-bird-1"] = { needs = join({ Body = "", Head = { "Body", "Neck3" } }, { LegBL = "Body", LegBR = "Body" }, EYES, LIDS, TONGUE), may = join(TRIM, { WingL = "Body", WingR = "Body", Tail = "Body" },
+		{ AnkleL = "LegBL", AnkleR = "LegBR", ToeL = "AnkleL", ToeR = "AnkleR", Neck = "Body", Neck2 = "Neck", Neck3 = "Neck2" }) }, -- (a wader: legs that fold, a long neck that bends)
+	["opc-lizard-1"] = { needs = join(NECKED, LEGS, EYES, TONGUE, { LidUpL = { "Head", "EyeL" }, LidUpR = { "Head", "EyeR" }, LidLoL = { "Head", "EyeL" }, LidLoR = { "Head", "EyeR" } }),
+		may = join(TAILS, { Throat = "Chin" }) },
+	["opc-turtle-1"] = { needs = join(NECKED, LEGS, EYES, LIDS, TONGUE), may = join(TAILS, { Throat = "Chin" }) },
+	["opc-frog-1"] = { needs = join(PLAIN, LEGS, EYES, LIDS, TONGUE), may = { KneeL = "LegBL", KneeR = "LegBR", AnkleL = "KneeL", AnkleR = "KneeR", Throat = "Chin" } },
+	["opc-snake-1"] = { needs = join(EYES, TONGUE, { Body = "", Seg1 = "Body", ["Seg#"] = "Seg1", Head = "Seg1" }), may = {} },
+	["opc-fish-1"] = { needs = join(PLAIN, EYES), may = join(LIDS, { LipL = "Head", LipR = "Head", Nose = "Head", Tail = "Body", Dorsal = "Body", Mantle = "Body",
+		FinL = { "Body", "PuffL" }, FinR = { "Body", "PuffR" }, PuffT = "Body", PuffB = "Body", SpikeT = "PuffT", SpikeB = "PuffB", SpikeL = "PuffL", SpikeR = "PuffR",
+		PadFL = "Body", PadFR = "Body", PadBL = "Body", PadBR = "Body" }, pairsOf({ Gill = "Head", Puff = "Body" }), SEA_ARMS) },
+	["opc-crab-1"] = { needs = join(PLAIN, pairsOf({ Claw = "Body", LegF = "Body", Stalk = "Head" }), { EyeL = "StalkL", EyeR = "StalkR", Chin = "Head" }),
+		may = join(pairsOf({ Feel = "Head", Ant = "Head", Moth = "Head" }), { PincerL = "ClawL", PincerR = "ClawR" }) },
+} :: { [string]: { needs: { [string]: any }, may: { [string]: any } } }
+
+-- every way a body's bones (name -> parent's name, "" at the top) differ from a rig's ({} = it's on that rig)
+function OPC.checkBones(rig: string, bones: { [string]: string }): { string }
+	local R, e = OPC.RIGS[rig], {}
+	if not R then
+		return { `no rig called {rig}` }
+	end
+	for name in R.needs do
+		if not string.find(name, "#", 1, true) and not bones[name] then
+			table.insert(e, `{rig} needs a bone called {name}`)
+		end
+	end
+	for name, parent in bones do
+		local want = R.needs[name] or R.may[name]
+		local stem, n = string.match(name, "^(%a+)(%d+)$")
+		if not want and stem and (R.needs[stem .. "#"] or R.may[stem .. "#"]) then
+			local first = R.needs[stem .. "#"] or R.may[stem .. "#"]
+			want = if tonumber(n) == 2 then first else `{stem}{(tonumber(n) :: number) - 1}`
+		end
+		if not want then
+			table.insert(e, `{rig} has no bone called {name}`)
+		elseif parent ~= want and not (type(want) == "table" and table.find(want, parent)) then
+			table.insert(e, `{name} hangs on {if parent == "" then "nothing" else parent}, {rig} says {if type(want) == "table" then table.concat(want, " or ") else want}`)
+		end
+	end
+	table.sort(e)
+	return e
 end
 
 ---------------------------------------------------------------- JSON with stable key order
